@@ -14,7 +14,7 @@ function Shell({ children, title, subtitle }) {
         <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-white/10" />
         <div className="absolute -bottom-32 -left-20 h-96 w-96 rounded-full bg-white/10" />
         <Link to="/" className="relative flex items-center gap-3">
-          <img src="/favicon.svg" className="h-11 w-11 rounded-xl ring-2 ring-white/30" alt="" />
+          <img src="/app-icon.svg" className="h-11 w-11 rounded-xl ring-2 ring-white/30" alt="" />
           <span className="text-2xl font-extrabold tracking-tight">EnglishHub</span>
         </Link>
         <div className="relative my-auto">
@@ -32,7 +32,7 @@ function Shell({ children, title, subtitle }) {
         <div className="w-full max-w-md">
           <Link to="/" className="mb-8 flex items-center justify-center gap-3 lg:hidden">
             <img src="/favicon.svg" className="h-11 w-11" alt="" />
-            <span className="text-2xl font-extrabold tracking-tight">EnglishHub</span>
+            <span className="text-2xl font-extrabold tracking-tight">English<span className="text-violet-600">Hub</span></span>
           </Link>
           <div className="card p-7 shadow-xl shadow-slate-900/5 sm:p-9">
             <h1 className="text-2xl font-extrabold tracking-tight">{title}</h1>

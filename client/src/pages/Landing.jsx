@@ -19,7 +19,7 @@ export default function Landing() {
       <header className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5">
         <div className="flex items-center gap-3">
           <img src="/favicon.svg" className="h-10 w-10" alt="" />
-          <span className="text-xl font-extrabold tracking-tight">EnglishHub</span>
+          <span className="text-xl font-extrabold tracking-tight">English<span className="text-violet-600">Hub</span></span>
         </div>
         <div className="flex gap-2">
           <Link to="/login" className="btn-ghost">Kirish</Link>

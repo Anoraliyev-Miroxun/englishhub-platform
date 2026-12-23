@@ -101,7 +101,7 @@ export default function Layout() {
       <div className="flex items-center gap-3 px-5 py-5">
         <img src="/favicon.svg" className="h-10 w-10" alt="" />
         <div>
-          <div className="text-lg font-extrabold tracking-tight text-slate-900">EnglishHub</div>
+          <div className="text-lg font-extrabold tracking-tight text-slate-900">English<span className="text-violet-600">Hub</span></div>
           <div className="text-xs font-medium text-slate-400">Online English Academy</div>
         </div>
       </div>
@@ -155,7 +155,7 @@ export default function Layout() {
           </button>
           <div className="flex items-center gap-2 lg:hidden">
             <img src="/favicon.svg" className="h-7 w-7" alt="" />
-            <span className="font-extrabold">EnglishHub</span>
+            <span className="font-extrabold">English<span className="text-violet-600">Hub</span></span>
           </div>
           <div className="ml-auto flex items-center gap-3">
             {user.role === 'student' && (

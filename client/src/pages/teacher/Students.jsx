@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Search, MessageCircle, TrendingUp, Users } from 'lucide-react';
+import { Search, MessageCircle, TrendingUp, Users, NotebookPen } from 'lucide-react';
 import { api } from '../../lib/api.js';
 import { useApi, timeAgo } from '../../lib/hooks.js';
 import { LEVELS, SKILL_NAMES } from '../../lib/levels.js';
@@ -35,7 +35,7 @@ function StudentModal({ id, onClose, onChanged }) {
             <button className="btn-primary" disabled={!level || level === data.level} onClick={async () => { await api(`/users/${id}/level`, { method: 'POST', body: { level } }); reload(); onChanged(); }}>Saqlash</button>
           </div>
           <div>
-            <div className="mb-2 font-bold">So'nggi faoliyat</div>
+            <div className="mb-2 flex items-center justify-between"><span className="font-bold">So'nggi faoliyat</span><Link to={`/homework?student=${id}`} className="btn-outline py-1.5 text-sm"><NotebookPen className="h-4 w-4" /> Barcha vazifalari va javoblari</Link></div>
             <div className="max-h-72 divide-y divide-slate-100 overflow-y-auto rounded-xl border border-slate-100">
               {data.recent.length === 0 && <div className="p-4 text-sm text-slate-500">Hali faoliyat yo'q</div>}
               {data.recent.map((r) => (

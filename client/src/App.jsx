@@ -20,6 +20,7 @@ import Announcements from './pages/Announcements.jsx';
 import TeacherHome from './pages/teacher/TeacherHome.jsx';
 import Students from './pages/teacher/Students.jsx';
 import Review from './pages/teacher/Review.jsx';
+import Homework from './pages/teacher/Homework.jsx';
 import Lessons from './pages/teacher/Lessons.jsx';
 import AdminHome from './pages/admin/AdminHome.jsx';
 import Users from './pages/admin/Users.jsx';
@@ -66,6 +67,7 @@ export default function App() {
         <Route path="announcements" element={<Only roles={staff}><Announcements /></Only>} />
         <Route path="students" element={<Only roles={staff}><Students /></Only>} />
         <Route path="review" element={<Only roles={staff}><Review /></Only>} />
+        <Route path="homework" element={<Only roles={staff}><Homework /></Only>} />
         <Route path="lessons" element={<Only roles={staff}><Lessons /></Only>} />
         <Route path="users" element={<Only roles={admins}><Users /></Only>} />
         <Route path="groups" element={<Only roles={admins}><Groups /></Only>} />

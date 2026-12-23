@@ -154,7 +154,7 @@ r.post('/:id/submit', upload.single('audio'), (req, res) => {
     `INSERT INTO progress (user_id, lesson_id, skill, score, max_score, answer, audio_path, status, updated_at)
      VALUES (?,?,?,?,?,?,?,?, datetime('now'))
      ON CONFLICT(user_id, lesson_id, skill) DO UPDATE SET score=excluded.score, max_score=excluded.max_score, answer=excluded.answer,
-       audio_path=excluded.audio_path, status=excluded.status, updated_at=datetime('now')`,
+       audio_path=excluded.audio_path, status=excluded.status, updated_at=datetime('now'), attempts=COALESCE(attempts,1)+1`,
   ).run(req.user.id, lesson.id, skill, score, max, JSON.stringify(answer), audioPath, status);
 
   touchActivity(req.user.id, xp);
@@ -163,6 +163,66 @@ r.post('/:id/submit', upload.single('audio'), (req, res) => {
     if (g?.teacher_id) req.app.get('io')?.to(`user:${g.teacher_id}`).emit('notify', { type: 'submission', text: `${req.user.name}: yangi ${skill} vazifasi` });
   }
   res.json({ ok: true, skill, score, max, status, xp, ...result, course: courseFor(db.prepare('SELECT * FROM users WHERE id = ?').get(req.user.id)) });
+});
+
+// ===== O'qituvchi: o'quvchilarning barcha uy vazifalari =====
+function canSeeStudent(viewer, studentId) {
+  if (viewer.role !== 'teacher') return true;
+  return !!db.prepare("SELECT 1 FROM users u JOIN groups g ON g.id = u.group_id WHERE u.id = ? AND g.teacher_id = ?").get(studentId, viewer.id);
+}
+const pct = (p) => (p.status === 'pending' || !p.max_score ? null : Math.round((100 * p.score) / p.max_score));
+
+r.get('/homework/list', requireRole('teacher', 'admin', 'superadmin'), (req, res) => {
+  const where = [];
+  const args = [];
+  if (req.user.role === 'teacher') { where.push('g.teacher_id = ?'); args.push(req.user.id); }
+  if (req.query.studentId) { where.push('u.id = ?'); args.push(Number(req.query.studentId)); }
+  if (req.query.groupId) { where.push('u.group_id = ?'); args.push(Number(req.query.groupId)); }
+  if (req.query.skill) { where.push('p.skill = ?'); args.push(String(req.query.skill)); }
+  const rows = db.prepare(
+    `SELECT p.id, p.user_id, p.lesson_id, p.skill, p.score, p.max_score, p.status, p.created_at, p.updated_at, p.attempts,
+            u.name AS student_name, u.username AS student_username, g.name AS group_name, l.title AS lesson_title, l.level, l.order_no
+     FROM progress p JOIN users u ON u.id = p.user_id JOIN lessons l ON l.id = p.lesson_id LEFT JOIN groups g ON g.id = u.group_id
+     ${where.length ? 'WHERE ' + where.join(' AND ') : ''} ORDER BY p.updated_at DESC LIMIT 500`,
+  ).all(...args);
+  const list = rows.map((p) => ({ ...p, percent: pct(p) }));
+  const graded = list.filter((x) => x.percent !== null);
+  const avg = (arr) => (arr.length ? Math.round(arr.reduce((a, x) => a + x.percent, 0) / arr.length) : null);
+  const bySkill = {};
+  ['vocabulary', ...SKILLS].forEach((sk) => { bySkill[sk] = avg(graded.filter((x) => x.skill === sk)); });
+  res.json({
+    items: list,
+    summary: { total: list.length, average: avg(graded), pending: list.filter((x) => x.status === 'pending').length, lessons: new Set(list.map((x) => x.lesson_id)).size, bySkill },
+  });
+});
+
+r.get('/homework/:progressId', requireRole('teacher', 'admin', 'superadmin'), (req, res) => {
+  const p = db.prepare(
+    `SELECT p.*, u.name AS student_name, g.name AS group_name, l.data AS lesson_data, l.title AS lesson_title, l.level, l.order_no
+     FROM progress p JOIN users u ON u.id = p.user_id JOIN lessons l ON l.id = p.lesson_id LEFT JOIN groups g ON g.id = u.group_id WHERE p.id = ?`,
+  ).get(req.params.progressId);
+  if (!p) return res.status(404).json({ error: 'Topilmadi' });
+  if (!canSeeStudent(req.user, p.user_id)) return res.status(403).json({ error: "Bu o'quvchi sizning guruhingizda emas" });
+  const d = JSON.parse(p.lesson_data);
+  const answer = p.answer ? JSON.parse(p.answer) : null;
+  const out = { ...p, lesson_data: undefined, answer, percent: pct(p) };
+  if (p.skill === 'reading' || p.skill === 'listening') {
+    const arr = Array.isArray(answer) ? answer : [];
+    out.items = (d[p.skill]?.questions || []).map((q, i) => {
+      const chosen = arr[i] === undefined || arr[i] === null || arr[i] === '' ? null : Number(arr[i]);
+      return { q: q.q, options: q.options, chosen, correct: q.answer, isCorrect: chosen === q.answer, explain: q.explain || '' };
+    });
+    out.text = p.skill === 'reading' ? d.reading?.text : d.listening?.script;
+  } else if (p.skill === 'vocabulary') {
+    const obj = answer && typeof answer === 'object' ? answer : {};
+    out.items = (d.vocabulary || []).map((v) => {
+      const given = (obj[v.word] || '').trim();
+      return { word: v.word, given, correct: v.uz, isCorrect: given.toLowerCase() === v.uz.trim().toLowerCase() };
+    });
+  } else {
+    out.task = d[p.skill];
+  }
+  res.json(out);
 });
 
 // ===== O'qituvchi: tekshirish =====

@@ -1,7 +1,7 @@
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useEffect, useState, useCallback } from 'react';
 import {
-  Home, BookOpen, MessageCircle, Languages, Trophy, Video, Library, LogOut, Users, ClipboardCheck, GraduationCap,
+  Home, BookOpen, MessageCircle, Languages, Trophy, Video, Library, LogOut, Users, ClipboardCheck, NotebookPen, GraduationCap,
   Megaphone, LayoutGrid, BookMarked, BarChart3, Menu, X, UserCircle, Bell,
 } from 'lucide-react';
 import { useAuth } from '../lib/auth.jsx';
@@ -27,6 +27,7 @@ const NAV = {
   teacher: [
     { to: '/', label: 'Bosh sahifa', icon: Home, end: true },
     { to: '/students', label: "O'quvchilarim", icon: Users },
+    { to: '/homework', label: 'Uy vazifalari', icon: NotebookPen },
     { to: '/review', label: 'Tekshirish', icon: ClipboardCheck },
     { to: '/lessons', label: 'Darslar dasturi', icon: GraduationCap },
     { to: '/live', label: 'Jonli darslar', icon: Video, section: 'Muloqot' },
@@ -39,7 +40,8 @@ const NAV = {
     { to: '/', label: 'Boshqaruv paneli', icon: LayoutGrid, end: true },
     { to: '/users', label: 'Foydalanuvchilar', icon: Users, section: 'Boshqaruv' },
     { to: '/groups', label: 'Guruhlar', icon: GraduationCap },
-    { to: '/review', label: 'Tekshirish', icon: ClipboardCheck, section: "O'quv jarayoni" },
+    { to: '/homework', label: 'Uy vazifalari', icon: NotebookPen, section: "O'quv jarayoni" },
+    { to: '/review', label: 'Tekshirish', icon: ClipboardCheck },
     { to: '/lessons', label: 'Darslar dasturi', icon: BookOpen },
     { to: '/chat', label: 'Murojaatlar va chat', icon: MessageCircle, badge: true, section: 'Muloqot' },
     { to: '/announcements', label: "E'lonlar", icon: Megaphone },
@@ -53,11 +55,11 @@ NAV.superadmin = NAV.admin;
 // Mobil pastki navigatsiya (5 ta asosiy bo'lim)
 const BOTTOM = {
   student: ['/', '/course', '/chat', '/words', '/leaderboard'],
-  teacher: ['/', '/students', '/review', '/chat', '/lessons'],
+  teacher: ['/', '/students', '/homework', '/review', '/chat'],
   admin: ['/', '/users', '/groups', '/chat', '/review'],
 };
 BOTTOM.superadmin = BOTTOM.admin;
-const SHORT = { '/': 'Asosiy', '/course': 'Kurs', '/chat': 'Chat', '/words': "Lug'at", '/leaderboard': 'Reyting', '/students': "O'quvchilar", '/review': 'Tekshirish', '/lessons': 'Darslar', '/users': 'Odamlar', '/groups': 'Guruhlar' };
+const SHORT = { '/': 'Asosiy', '/course': 'Kurs', '/chat': 'Chat', '/words': "Lug'at", '/leaderboard': 'Reyting', '/students': "O'quvchilar", '/review': 'Tekshirish', '/homework': 'Vazifalar', '/lessons': 'Darslar', '/users': 'Odamlar', '/groups': 'Guruhlar' };
 
 export default function Layout() {
   const { user, logout } = useAuth();

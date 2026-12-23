@@ -18,11 +18,11 @@ export default function Landing() {
     <div className="gradient-hero min-h-full">
       <header className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5">
         <div className="flex items-center gap-3">
-          <img src="/favicon.svg" className="h-10 w-10" alt="" />
-          <span className="text-xl font-extrabold tracking-tight">English<span className="text-violet-600">Hub</span></span>
+          <img src="/logo-mark.webp" className="h-9 w-auto sm:h-11" alt="" />
+          <span className="text-lg font-extrabold tracking-tight text-[#050b4a] sm:text-xl">English<span className="text-[#5b0be0]">Hub</span></span>
         </div>
         <div className="flex gap-2">
-          <Link to="/login" className="btn-ghost">Kirish</Link>
+          <Link to="/login" className="btn-ghost max-sm:hidden">Kirish</Link>
           <Link to="/register" className="btn-primary">Boshlash</Link>
         </div>
       </header>

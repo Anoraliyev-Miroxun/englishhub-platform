@@ -109,10 +109,10 @@ export default function Layout() {
   const Sidebar = (
     <div className="flex h-full flex-col">
       <div className="flex items-center gap-3 px-5 py-5">
-        <img src="/favicon.svg" className="h-10 w-10" alt="" />
+        <img src="/logo-mark.webp" className="h-10 w-auto shrink-0" alt="" />
         <div>
-          <div className="text-lg font-extrabold tracking-tight text-slate-900">English<span className="text-violet-600">Hub</span></div>
-          <div className="text-xs font-medium text-slate-400">Online English Academy</div>
+          <div className="text-lg font-extrabold tracking-tight text-[#050b4a]">English<span className="text-[#5b0be0]">Hub</span></div>
+          <div className="text-xs font-medium text-slate-400">Learn • Practice • Speak</div>
         </div>
       </div>
       <nav className="scrollbar-thin flex-1 space-y-0.5 overflow-y-auto px-3 pb-3">
@@ -164,8 +164,8 @@ export default function Layout() {
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
           <div className="flex items-center gap-2 lg:hidden">
-            <img src="/favicon.svg" className="h-7 w-7" alt="" />
-            <span className="font-extrabold">English<span className="text-violet-600">Hub</span></span>
+            <img src="/logo-mark.webp" className="h-8 w-auto" alt="" />
+            <span className="font-extrabold text-[#050b4a]">English<span className="text-[#5b0be0]">Hub</span></span>
           </div>
           <div className="ml-auto flex items-center gap-3">
             {user.role === 'student' && (

@@ -39,13 +39,22 @@ Birinchi ishga tushishda superadmin yaratiladi. `SUPERADMIN_PASSWORD` berilmagan
 
 ## Serverga joylash
 
-DNS: `englishhub.adspot.asia` uchun **A yozuvi** → server IP manzili.
-
-Serverda (root):
+Hozirgi server (173.212.254.95) da loyiha Docker konteynerida ishlaydi, HTTPS'ni umumiy Caddy proksi (`/opt/proxy/Caddyfile`) beradi:
 
 ```bash
-git clone https://github.com/Anoraliyev-Miroxun/englishhub-platform.git /var/www/englishhub
-bash /var/www/englishhub/deploy/setup.sh
+git clone https://github.com/Anoraliyev-Miroxun/englishhub-platform.git /opt/englishhub
+bash /opt/englishhub/deploy/docker-deploy.sh        # konteyner: englishhub, host porti 8098
 ```
 
-Skript Node.js, PM2, Nginx (faqat shu subdomen uchun alohida fayl — boshqa saytlarga tegmaydi) va Let's Encrypt SSL ni sozlaydi. Yangilash uchun shu skriptni qayta ishga tushirish kifoya.
+Caddyfile'dagi blok:
+
+```
+englishhub.adspot.asia {
+	import le
+	reverse_proxy host.docker.internal:8098
+}
+```
+
+DNS: `englishhub.adspot.asia` → A yozuvi → server IP. Ma'lumotlar `englishhub-data` Docker volume'ida saqlanadi. Superadmin paroli birinchi ishga tushishda `/data/superadmin-credentials.txt` ga yoziladi (`docker exec englishhub cat /data/superadmin-credentials.txt`).
+
+Docker'siz server uchun muqobil: `deploy/setup.sh` (PM2 + Nginx + Let's Encrypt).

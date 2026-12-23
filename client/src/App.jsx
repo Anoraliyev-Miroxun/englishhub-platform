@@ -21,6 +21,8 @@ import TeacherHome from './pages/teacher/TeacherHome.jsx';
 import Students from './pages/teacher/Students.jsx';
 import Review from './pages/teacher/Review.jsx';
 import Homework from './pages/teacher/Homework.jsx';
+import Rewards from './pages/student/Rewards.jsx';
+import Exchanges from './pages/admin/Exchanges.jsx';
 import Lessons from './pages/teacher/Lessons.jsx';
 import AdminHome from './pages/admin/AdminHome.jsx';
 import Users from './pages/admin/Users.jsx';
@@ -59,6 +61,7 @@ export default function App() {
         <Route path="words" element={<Words />} />
         <Route path="placement" element={<Placement />} />
         <Route path="leaderboard" element={<Leaderboard />} />
+        <Route path="rewards" element={<Only roles={['student']}><Rewards /></Only>} />
         <Route path="chat" element={<Chat />} />
         <Route path="live" element={<Live />} />
         <Route path="materials" element={<Materials />} />
@@ -70,6 +73,7 @@ export default function App() {
         <Route path="homework" element={<Only roles={staff}><Homework /></Only>} />
         <Route path="lessons" element={<Only roles={staff}><Lessons /></Only>} />
         <Route path="users" element={<Only roles={admins}><Users /></Only>} />
+        <Route path="exchanges" element={<Only roles={admins}><Exchanges /></Only>} />
         <Route path="groups" element={<Only roles={admins}><Groups /></Only>} />
         <Route path="login" element={<Navigate to="/" replace />} />
         <Route path="register" element={<Navigate to="/" replace />} />

@@ -2,7 +2,7 @@ import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useEffect, useState, useCallback } from 'react';
 import {
   Home, BookOpen, MessageCircle, Languages, Trophy, Video, Library, LogOut, Users, ClipboardCheck, NotebookPen, GraduationCap,
-  Megaphone, LayoutGrid, BookMarked, BarChart3, Menu, X, UserCircle, Bell,
+  Megaphone, Coins, LayoutGrid, BookMarked, BarChart3, Menu, X, UserCircle, Bell,
 } from 'lucide-react';
 import { useAuth } from '../lib/auth.jsx';
 import { ROLE_NAMES } from '../lib/levels.js';
@@ -22,6 +22,7 @@ const NAV = {
     { to: '/chat', label: 'Chat', icon: MessageCircle, badge: true },
     { to: '/translator', label: 'Tarjimon', icon: Languages, section: 'Vositalar' },
     { to: '/leaderboard', label: 'Reyting', icon: Trophy },
+    { to: '/rewards', label: 'Ballarim', icon: Coins },
     { to: '/materials', label: 'Materiallar', icon: Library },
   ],
   teacher: [
@@ -29,6 +30,7 @@ const NAV = {
     { to: '/students', label: "O'quvchilarim", icon: Users },
     { to: '/homework', label: 'Uy vazifalari', icon: NotebookPen },
     { to: '/review', label: 'Tekshirish', icon: ClipboardCheck },
+    { to: '/leaderboard', label: 'Reyting', icon: Trophy },
     { to: '/lessons', label: 'Darslar dasturi', icon: GraduationCap },
     { to: '/live', label: 'Jonli darslar', icon: Video, section: 'Muloqot' },
     { to: '/chat', label: 'Chat', icon: MessageCircle, badge: true },
@@ -40,14 +42,15 @@ const NAV = {
     { to: '/', label: 'Boshqaruv paneli', icon: LayoutGrid, end: true },
     { to: '/users', label: 'Foydalanuvchilar', icon: Users, section: 'Boshqaruv' },
     { to: '/groups', label: 'Guruhlar', icon: GraduationCap },
+    { to: '/exchanges', label: 'Ball almashtirish', icon: Coins },
     { to: '/homework', label: 'Uy vazifalari', icon: NotebookPen, section: "O'quv jarayoni" },
     { to: '/review', label: 'Tekshirish', icon: ClipboardCheck },
+    { to: '/leaderboard', label: 'Reyting', icon: Trophy },
     { to: '/lessons', label: 'Darslar dasturi', icon: BookOpen },
     { to: '/chat', label: 'Murojaatlar va chat', icon: MessageCircle, badge: true, section: 'Muloqot' },
     { to: '/announcements', label: "E'lonlar", icon: Megaphone },
     { to: '/live', label: 'Jonli darslar', icon: Video },
     { to: '/materials', label: 'Materiallar', icon: Library },
-    { to: '/leaderboard', label: 'Reyting', icon: Trophy },
   ],
 };
 NAV.superadmin = NAV.admin;

@@ -156,11 +156,16 @@ r.delete('/materials/:id', requireRole('teacher', 'admin', 'superadmin'), (req, 
 // ===================== REYTING =====================
 r.get('/leaderboard', (req, res) => {
   const { scope = 'all' } = req.query;
-  let sql = "SELECT u.id, u.name, u.level, u.xp, u.streak, g.name AS group_name FROM users u LEFT JOIN groups g ON g.id = u.group_id WHERE u.role = 'student' AND u.is_active = 1";
+  let sql = `SELECT u.id, u.name, u.level, u.xp, u.streak, MAX(0, u.xp - COALESCE(u.points_spent,0)) AS balance, g.name AS group_name
+             FROM users u LEFT JOIN groups g ON g.id = u.group_id WHERE u.role = 'student' AND u.is_active = 1`;
   const args = [];
   if (scope === 'group' && req.user.group_id) { sql += ' AND u.group_id = ?'; args.push(req.user.group_id); }
   if (scope === 'level' && req.user.level) { sql += ' AND u.level = ?'; args.push(req.user.level); }
-  res.json(db.prepare(sql + ' ORDER BY u.xp DESC, u.streak DESC LIMIT 50').all(...args));
+  if (scope === 'mine' && req.user.role === 'teacher') { sql += ' AND g.teacher_id = ?'; args.push(req.user.id); }
+  const staff = req.user.role !== 'student';
+  const rows = db.prepare(sql + ` ORDER BY u.xp DESC, u.streak DESC LIMIT ${staff ? 300 : 50}`).all(...args);
+  // Balans (sarflanadigan ball) faqat xodimlarga va o'quvchining o'ziga ko'rinadi
+  res.json(rows.map((x, i) => ({ ...x, rank: i + 1, balance: staff || x.id === req.user.id ? x.balance : undefined })));
 });
 
 // ===================== DARAJANI ANIQLASH TESTI =====================

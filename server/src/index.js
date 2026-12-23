@@ -21,6 +21,7 @@ import chatRoutes, { canAccessRoom, saveMessage, roomMembers } from './routes/ch
 import translateRoutes from './routes/translate.js';
 import { startBot } from './telegram.js';
 import rewardsRoutes from './routes/rewards.js';
+import { assignments as assignmentRoutes, plan as planRoutes } from './routes/assignments.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 4000;
@@ -43,6 +44,8 @@ app.use('/api/lessons', lessonRoutes);
 app.use('/api/chat', chatRoutes);
 app.use('/api/tools', translateRoutes);
 app.use('/api/rewards', rewardsRoutes);
+app.use('/api/assignments', assignmentRoutes);
+app.use('/api/plan', planRoutes);
 app.use('/api', schoolRoutes);
 
 // Ovozli javoblar — faqat egasi, uning o'qituvchisi va adminlar uchun

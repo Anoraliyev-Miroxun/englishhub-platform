@@ -23,6 +23,12 @@ import Review from './pages/teacher/Review.jsx';
 import Homework from './pages/teacher/Homework.jsx';
 import Rewards from './pages/student/Rewards.jsx';
 import Exchanges from './pages/admin/Exchanges.jsx';
+import Assignments from './pages/teacher/Assignments.jsx';
+import AssignmentEditor from './pages/teacher/AssignmentEditor.jsx';
+import AssignmentResults from './pages/teacher/AssignmentResults.jsx';
+import DailyPlan from './pages/teacher/DailyPlan.jsx';
+import Tasks from './pages/student/Tasks.jsx';
+import TaskPage from './pages/student/TaskPage.jsx';
 import Lessons from './pages/teacher/Lessons.jsx';
 import AdminHome from './pages/admin/AdminHome.jsx';
 import Users from './pages/admin/Users.jsx';
@@ -71,6 +77,13 @@ export default function App() {
         <Route path="students" element={<Only roles={staff}><Students /></Only>} />
         <Route path="review" element={<Only roles={staff}><Review /></Only>} />
         <Route path="homework" element={<Only roles={staff}><Homework /></Only>} />
+        <Route path="plan" element={<Only roles={staff}><DailyPlan /></Only>} />
+        <Route path="assignments" element={<Only roles={staff}><Assignments /></Only>} />
+        <Route path="assignments/new" element={<Only roles={staff}><AssignmentEditor /></Only>} />
+        <Route path="assignments/:id/edit" element={<Only roles={staff}><AssignmentEditor /></Only>} />
+        <Route path="assignments/:id/results" element={<Only roles={staff}><AssignmentResults /></Only>} />
+        <Route path="tasks" element={<Only roles={['student']}><Tasks /></Only>} />
+        <Route path="tasks/:id" element={<Only roles={['student']}><TaskPage /></Only>} />
         <Route path="lessons" element={<Only roles={staff}><Lessons /></Only>} />
         <Route path="users" element={<Only roles={admins}><Users /></Only>} />
         <Route path="exchanges" element={<Only roles={admins}><Exchanges /></Only>} />

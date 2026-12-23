@@ -13,6 +13,7 @@ export default function StudentHome() {
   const ann = useApi('/announcements');
   const live = useApi('/live');
   const results = useApi('/lessons/me/results');
+  const tasks = useApi('/assignments/my');
   if (course.loading) return <PageLoader />;
   const c = course.data;
   const lvl = levelOf(user.level);
@@ -42,6 +43,14 @@ export default function StudentHome() {
           </ProgressRing>
         </div>
       </div>
+
+      {(tasks.data || []).filter((t) => !t.submission).length > 0 && (
+        <Link to="/tasks" className="flex items-center gap-4 rounded-2xl border border-amber-200 bg-gradient-to-r from-amber-50 to-orange-50 p-4 transition hover:shadow-md">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-500 text-white"><ClipboardList className="h-5 w-5" /></div>
+          <div className="flex-1"><div className="font-bold text-amber-900">{tasks.data.filter((t) => !t.submission).length} ta yangi vazifa</div><div className="text-sm text-amber-800">O'qituvchingiz vazifa berdi — bajarishni unutmang</div></div>
+          <ArrowRight className="h-5 w-5 text-amber-600" />
+        </Link>
+      )}
 
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <Stat icon={Flame} label="Kunlik streak" value={`${user.streak || 0} kun`} tone="amber" />

@@ -2,7 +2,7 @@ import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useEffect, useState, useCallback } from 'react';
 import {
   Home, BookOpen, MessageCircle, Languages, Trophy, Video, Library, LogOut, Users, ClipboardCheck, NotebookPen, GraduationCap,
-  Megaphone, Coins, LayoutGrid, BookMarked, BarChart3, Menu, X, UserCircle, Bell,
+  Megaphone, Coins, ClipboardList, CalendarDays, LayoutGrid, BookMarked, BarChart3, Menu, X, UserCircle, Bell,
 } from 'lucide-react';
 import { useAuth } from '../lib/auth.jsx';
 import { ROLE_NAMES } from '../lib/levels.js';
@@ -16,6 +16,7 @@ const NAV = {
   student: [
     { to: '/', label: 'Bosh sahifa', icon: Home, end: true },
     { to: '/course', label: 'Mening kursim', icon: BookOpen },
+    { to: '/tasks', label: 'Vazifalar', icon: ClipboardList },
     { to: '/words', label: "Lug'atim", icon: BookMarked },
     { to: '/results', label: 'Natijalarim', icon: BarChart3 },
     { to: '/live', label: 'Jonli darslar', icon: Video, section: 'Muloqot' },
@@ -28,6 +29,8 @@ const NAV = {
   teacher: [
     { to: '/', label: 'Bosh sahifa', icon: Home, end: true },
     { to: '/students', label: "O'quvchilarim", icon: Users },
+    { to: '/plan', label: 'Kunlik dastur', icon: CalendarDays },
+    { to: '/assignments', label: 'Vazifalar yaratish', icon: ClipboardList },
     { to: '/homework', label: 'Uy vazifalari', icon: NotebookPen },
     { to: '/review', label: 'Tekshirish', icon: ClipboardCheck },
     { to: '/leaderboard', label: 'Reyting', icon: Trophy },
@@ -43,7 +46,9 @@ const NAV = {
     { to: '/users', label: 'Foydalanuvchilar', icon: Users, section: 'Boshqaruv' },
     { to: '/groups', label: 'Guruhlar', icon: GraduationCap },
     { to: '/exchanges', label: 'Ball almashtirish', icon: Coins },
-    { to: '/homework', label: 'Uy vazifalari', icon: NotebookPen, section: "O'quv jarayoni" },
+    { to: '/plan', label: 'Kunlik dastur', icon: CalendarDays, section: "O'quv jarayoni" },
+    { to: '/assignments', label: 'Vazifalar', icon: ClipboardList },
+    { to: '/homework', label: 'Uy vazifalari', icon: NotebookPen },
     { to: '/review', label: 'Tekshirish', icon: ClipboardCheck },
     { to: '/leaderboard', label: 'Reyting', icon: Trophy },
     { to: '/lessons', label: 'Darslar dasturi', icon: BookOpen },
@@ -57,12 +62,12 @@ NAV.superadmin = NAV.admin;
 
 // Mobil pastki navigatsiya (5 ta asosiy bo'lim)
 const BOTTOM = {
-  student: ['/', '/course', '/chat', '/words', '/leaderboard'],
-  teacher: ['/', '/students', '/homework', '/review', '/chat'],
+  student: ['/', '/course', '/tasks', '/chat', '/leaderboard'],
+  teacher: ['/', '/plan', '/assignments', '/homework', '/chat'],
   admin: ['/', '/users', '/groups', '/chat', '/review'],
 };
 BOTTOM.superadmin = BOTTOM.admin;
-const SHORT = { '/': 'Asosiy', '/course': 'Kurs', '/chat': 'Chat', '/words': "Lug'at", '/leaderboard': 'Reyting', '/students': "O'quvchilar", '/review': 'Tekshirish', '/homework': 'Vazifalar', '/lessons': 'Darslar', '/users': 'Odamlar', '/groups': 'Guruhlar' };
+const SHORT = { '/': 'Asosiy', '/course': 'Kurs', '/chat': 'Chat', '/words': "Lug'at", '/leaderboard': 'Reyting', '/students': "O'quvchilar", '/review': 'Tekshirish', '/homework': 'Natijalar', '/tasks': 'Vazifalar', '/assignments': 'Vazifalar', '/plan': 'Dastur', '/lessons': 'Darslar', '/users': 'Odamlar', '/groups': 'Guruhlar' };
 
 export default function Layout() {
   const { user, logout } = useAuth();
@@ -205,7 +210,7 @@ export default function Layout() {
           })}
         </div>
       </nav>
-      {!loc.pathname.startsWith('/translator') && !loc.pathname.startsWith('/chat') && <TranslatorWidget />}
+      {!loc.pathname.startsWith('/translator') && !loc.pathname.startsWith('/chat') && !/^\/assignments\/(new|\d+\/edit)/.test(loc.pathname) && <TranslatorWidget />}
       <Toast message={toast} onClose={() => setToast('')} />
     </div>
   );

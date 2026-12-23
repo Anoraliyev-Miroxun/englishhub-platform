@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Lock, CheckCircle2, PlayCircle, Clock, BookOpen } from 'lucide-react';
+import { Lock, CheckCircle2, PlayCircle, Clock, BookOpen, ClipboardList } from 'lucide-react';
 import { useAuth } from '../../lib/auth.jsx';
 import { useApi } from '../../lib/hooks.js';
 import { levelOf, LEVELS } from '../../lib/levels.js';
@@ -33,10 +33,11 @@ export default function Course() {
       <div className="relative space-y-3 before:absolute before:bottom-6 before:left-[2.1rem] before:top-6 before:w-0.5 before:bg-slate-200 sm:before:left-[2.35rem]">
         {c.lessons.map((l) => {
           const locked = l.status === 'locked';
+          const skipped = l.status === 'skipped';
           const body = (
             <div className={`card flex items-center gap-4 p-4 transition sm:p-5 ${locked ? 'opacity-60' : 'hover:border-brand-200 hover:shadow-md'}`}>
-              <div className={`relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-lg font-extrabold ring-4 ring-white ${l.status === 'completed' ? 'bg-emerald-500 text-white' : locked ? 'bg-slate-100 text-slate-400' : `bg-gradient-to-br ${lvl.color} text-white shadow-md`}`}>
-                {l.status === 'completed' ? <CheckCircle2 className="h-6 w-6" /> : locked ? <Lock className="h-5 w-5" /> : l.day}
+              <div className={`relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-lg font-extrabold ring-4 ring-white ${l.status === 'completed' ? 'bg-emerald-500 text-white' : skipped ? (l.replacement ? 'bg-amber-500 text-white' : 'bg-slate-200 text-slate-400') : locked ? 'bg-slate-100 text-slate-400' : `bg-gradient-to-br ${lvl.color} text-white shadow-md`}`}>
+                {l.status === 'completed' ? <CheckCircle2 className="h-6 w-6" /> : locked ? <Lock className="h-5 w-5" /> : skipped ? (l.replacement ? <ClipboardList className="h-5 w-5" /> : '—') : l.day}
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
@@ -44,9 +45,11 @@ export default function Course() {
                   {l.cefr && <Badge>{l.cefr}</Badge>}
                 </div>
                 <div className="truncate text-sm text-slate-500">{l.topic} · {l.grammar}</div>
-                {!locked && (
+                {skipped && <div className="mt-1 text-sm font-semibold text-amber-700">{l.replacement ? `O'qituvchi vazifasi: ${l.replacement.title}` : "O'qituvchi bu darsni dasturdan olib tashlagan"}</div>}
+                {l.note && !locked && <div className="mt-1 text-xs text-amber-800">📌 {l.note}</div>}
+                {!locked && !skipped && (
                   <div className="mt-2 flex gap-1.5">
-                    {['reading', 'listening', 'writing', 'speaking'].map((s) => (
+                    {(l.required || ['reading', 'listening', 'writing', 'speaking']).map((s) => (
                       <span key={s} className={`h-1.5 w-8 rounded-full ${l.doneSkills.includes(s) ? 'bg-emerald-500' : 'bg-slate-200'}`} title={s} />
                     ))}
                   </div>
@@ -55,6 +58,8 @@ export default function Course() {
               <div className="hidden shrink-0 sm:block">
                 {locked ? (
                   <Badge><Clock className="h-3 w-3" /> {l.day - c.unlocked} kundan so'ng</Badge>
+                ) : skipped ? (
+                  <Badge color={l.replacement ? 'amber' : 'slate'}>{l.replacement ? 'Vazifa' : "O'tkazildi"}</Badge>
                 ) : l.status === 'completed' ? (
                   <Badge color="green">Tugatildi</Badge>
                 ) : l.status === 'in-progress' ? (
@@ -65,6 +70,7 @@ export default function Course() {
               </div>
             </div>
           );
+          if (skipped) return l.replacement ? <Link key={l.id} to={`/tasks/${l.replacement.id}`} className="block">{body}</Link> : <div key={l.id} className="opacity-70">{body}</div>;
           return locked ? <div key={l.id}>{body}</div> : <Link key={l.id} to={`/lesson/${l.id}`} className="block">{body}</Link>;
         })}
       </div>

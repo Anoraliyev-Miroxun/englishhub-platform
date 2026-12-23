@@ -406,10 +406,15 @@ export default function LessonPage() {
     { id: 'writing', label: 'Writing', icon: PenLine, done: !!merged.writing },
     { id: 'speaking', label: 'Speaking', icon: Mic, done: !!merged.speaking },
   ];
+  const off = lesson.skills_off || [];
+  const visibleTabs = tabs.filter((t) => !off.includes(t.id === 'learn' ? 'vocabulary' : t.id));
+  tabs.length = 0; tabs.push(...visibleTabs);
+  const totalSections = tabs.length;
   if (preview) tabs.push({ id: 'sources', label: 'Manbalar', icon: ShieldCheck });
   const doneCount = tabs.filter((t) => t.done).length;
   const nextTab = tabs[tabs.findIndex((t) => t.id === tab) + 1];
   const lvl = levelOf(lesson.level);
+  if (tabs.length && !tabs.some((t) => t.id === tab)) setTimeout(() => setTab(tabs[0].id));
 
   return (
     <div className="mx-auto max-w-4xl">
@@ -427,8 +432,8 @@ export default function LessonPage() {
             <p className="mt-1 text-sm opacity-90">{lesson.topic} · {lesson.grammar}</p>
           </div>
           {!preview && (
-            <ProgressRing value={(doneCount / 5) * 100} size={84} stroke={8}>
-              <div className="text-center leading-none"><div className="text-xl font-extrabold">{doneCount}/5</div><div className="mt-0.5 text-[10px] font-semibold opacity-90">bo'lim</div></div>
+            <ProgressRing value={(doneCount / Math.max(1, totalSections)) * 100} size={84} stroke={8}>
+              <div className="text-center leading-none"><div className="text-xl font-extrabold">{doneCount}/{totalSections}</div><div className="mt-0.5 text-[10px] font-semibold opacity-90">bo'lim</div></div>
             </ProgressRing>
           )}
         </div>
@@ -448,7 +453,8 @@ export default function LessonPage() {
         })}
       </div>
 
-      {!preview && doneCount === 5 && (
+      {lesson.teacher_note && <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">📌 <b>O'qituvchi izohi:</b> {lesson.teacher_note}</div>}
+      {!preview && totalSections > 0 && doneCount === totalSections && (
         <div className="mt-4 flex items-center gap-4 rounded-2xl border border-emerald-200 bg-gradient-to-r from-emerald-50 to-teal-50 p-4">
           <div className="text-3xl">🎉</div>
           <div className="flex-1">

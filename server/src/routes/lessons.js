@@ -4,6 +4,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { db, LEVELS, parseLesson, UPLOAD_DIR } from '../db.js';
 import { requireAuth, requireRole, touchActivity, today } from '../auth.js';
+import { planFor } from './assignments.js';
 
 const r = Router();
 r.use(requireAuth);
@@ -44,14 +45,22 @@ function courseFor(user) {
   const byLesson = {};
   done.forEach((p) => ((byLesson[p.lesson_id] ||= []).push(p)));
   let todayLesson = null;
+  const plan = planFor(user.group_id);
   const list = lessons.map((l, idx) => {
     const d = JSON.parse(l.data);
     const skills = byLesson[l.id] || [];
+    const pl = plan[l.id] || {};
+    const required = SKILLS.filter((s) => !(pl.skills_off || []).includes(s));
     const doneSkills = SKILLS.filter((s) => skills.some((p) => p.skill === s));
     const locked = idx >= unlocked;
-    const status = locked ? 'locked' : doneSkills.length === 4 ? 'completed' : doneSkills.length ? 'in-progress' : 'available';
-    const item = { id: l.id, order_no: l.order_no, title: l.title, topic: l.topic, grammar: d.grammar, cefr: d.cefr, status, doneSkills, day: idx + 1 };
-    if (!locked && status !== 'completed' && !todayLesson) todayLesson = item;
+    // O'qituvchi darsni yashirgan yoki o'z vazifasi bilan almashtirgan bo'lsa — "skipped"
+    const skipped = pl.hidden || !!pl.replacement || required.length === 0;
+    const status = locked ? 'locked' : skipped ? 'skipped' : required.every((s) => doneSkills.includes(s)) ? 'completed' : doneSkills.length ? 'in-progress' : 'available';
+    const item = {
+      id: l.id, order_no: l.order_no, title: l.title, topic: l.topic, grammar: d.grammar, cefr: d.cefr, status, doneSkills, day: idx + 1,
+      required, note: pl.note || '', replacement: pl.replacement || null,
+    };
+    if (!locked && status !== 'completed' && status !== 'skipped' && !todayLesson) todayLesson = item;
     return item;
   });
   const nextUnlockInDays = unlocked < lessons.length ? 1 : null;
@@ -87,13 +96,15 @@ r.get('/:id', (req, res) => {
   const course = courseFor(req.user);
   const item = course.lessons.find((l) => l.id === lesson.id);
   if (!item || item.status === 'locked') return res.status(403).json({ error: 'Bu dars hali ochilmagan. Har kuni bitta yangi dars ochiladi' });
+  if (item.status === 'skipped') return res.status(403).json({ error: item.replacement ? `O'qituvchingiz bu darsni «${item.replacement.title}» vazifasi bilan almashtirgan` : "O'qituvchingiz bu darsni dasturdan olib tashlagan" });
   const progress = progressFor(req.user.id, lesson.id);
+  const pl = planFor(req.user.group_id)[lesson.id] || {};
   const safe = stripAnswers(lesson);
   // Topshirilgan bo'limlar uchun to'g'ri javoblarni ko'rsatamiz
   ['reading', 'listening'].forEach((s) => {
     if (progress[s]) safe[s] = lesson[s];
   });
-  res.json({ ...safe, progress });
+  res.json({ ...safe, progress, skills_off: pl.skills_off || [], teacher_note: pl.note || '' });
 });
 
 // ===== Topshirish =====
@@ -287,7 +298,8 @@ function lessonData(b) {
   return data;
 }
 
-r.post('/', requireRole('teacher', 'admin', 'superadmin'), (req, res) => {
+// Umumiy dasturga dars qo'shish — faqat admin (o'qituvchilar guruhiga vazifa beradi)
+r.post('/', requireRole('admin', 'superadmin'), (req, res) => {
   const b = req.body || {};
   const err = validateLesson(b);
   if (err) return res.status(400).json({ error: err });

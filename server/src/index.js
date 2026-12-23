@@ -32,6 +32,8 @@ app.use(compression());
 app.use(cors());
 app.use(express.json({ limit: '2mb' }));
 
+app.get('/api/health', (_req, res) => res.json({ ok: true }));
+
 app.use('/api/auth', rateLimit({ windowMs: 15 * 60 * 1000, max: 100 }), authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/lessons', lessonRoutes);
@@ -50,8 +52,6 @@ app.get('/api/uploads/:file', requireAuth, (req, res) => {
   if (u.id !== p.user_id && u.id !== p.teacher_id && !['admin', 'superadmin'].includes(u.role)) return res.status(403).end();
   res.sendFile(path.join(UPLOAD_DIR, file));
 });
-
-app.get('/api/health', (_req, res) => res.json({ ok: true }));
 
 // Frontend (Vite build)
 const clientDist = path.join(__dirname, '..', '..', 'client', 'dist');

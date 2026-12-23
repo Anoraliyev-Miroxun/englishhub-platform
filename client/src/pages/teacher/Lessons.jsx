@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Plus, Eye, ShieldCheck, Trash2, Pencil } from 'lucide-react';
+import { Plus, Eye, ShieldCheck, Trash2, Pencil, GraduationCap } from 'lucide-react';
 import { api } from '../../lib/api.js';
 import { useApi } from '../../lib/hooks.js';
 import { useAuth } from '../../lib/auth.jsx';
@@ -112,7 +112,7 @@ export default function Lessons() {
 
   return (
     <div>
-      <PageHeader title="Darslar dasturi" subtitle="Har bir daraja uchun kunlik darslar. O'quvchiga har kuni bitta dars ochiladi." actions={<button className="btn-primary" onClick={() => setEditor({})}><Plus className="h-4 w-4" /> Dars qo'shish</button>} />
+      <PageHeader icon={GraduationCap} title="Darslar dasturi" subtitle="Har bir daraja uchun kunlik darslar. O'quvchiga har kuni bitta dars ochiladi." actions={<button className="btn-primary" onClick={() => setEditor({})}><Plus className="h-4 w-4" /> Dars qo'shish</button>} />
       <div className="mb-5 flex flex-wrap gap-2">
         {LEVELS.map((l) => <button key={l.id} onClick={() => setLevel(l.id)} className={`rounded-xl px-4 py-2 text-sm font-bold transition ${level === l.id ? `bg-gradient-to-r ${l.color} text-white shadow` : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50'}`}>{l.name}</button>)}
       </div>

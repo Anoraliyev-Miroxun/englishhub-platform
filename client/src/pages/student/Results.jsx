@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { BookOpen, Headphones, PenLine, Mic } from 'lucide-react';
+import { BookOpen, Headphones, PenLine, Mic, BarChart3 } from 'lucide-react';
 import { useApi, timeAgo } from '../../lib/hooks.js';
 import { SKILL_NAMES } from '../../lib/levels.js';
 import { PageLoader, PageHeader, Badge, Empty, Progress } from '../../components/ui.jsx';
@@ -11,7 +11,7 @@ export default function Results() {
   if (loading) return <PageLoader />;
   return (
     <div>
-      <PageHeader title="Natijalarim" subtitle="Ko'nikmalar bo'yicha o'rtacha ko'rsatkich va o'qituvchi izohlari" />
+      <PageHeader icon={BarChart3} title="Natijalarim" subtitle="Ko'nikmalar bo'yicha o'rtacha ko'rsatkich va o'qituvchi izohlari" />
       <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {Object.entries(META).map(([s, [I, c]]) => (
           <div key={s} className="card p-5">

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Lock, CheckCircle2, PlayCircle, Clock } from 'lucide-react';
+import { Lock, CheckCircle2, PlayCircle, Clock, BookOpen } from 'lucide-react';
 import { useAuth } from '../../lib/auth.jsx';
 import { useApi } from '../../lib/hooks.js';
 import { levelOf, LEVELS } from '../../lib/levels.js';
@@ -14,7 +14,7 @@ export default function Course() {
 
   return (
     <div>
-      <PageHeader title="Mening kursim" subtitle={`${lvl.name} (${lvl.cefr}) — har kuni bitta yangi dars ochiladi`} />
+      <PageHeader icon={BookOpen} title="Mening kursim" subtitle={`${lvl.name} (${lvl.cefr}) — har kuni bitta yangi dars ochiladi`} />
 
       <div className="card mb-6 p-5">
         <div className="mb-3 text-sm font-bold text-slate-500">Darajalar yo'li</div>
@@ -30,12 +30,12 @@ export default function Course() {
         </div>
       </div>
 
-      <div className="space-y-3">
+      <div className="relative space-y-3 before:absolute before:bottom-6 before:left-[2.1rem] before:top-6 before:w-0.5 before:bg-slate-200 sm:before:left-[2.35rem]">
         {c.lessons.map((l) => {
           const locked = l.status === 'locked';
           const body = (
             <div className={`card flex items-center gap-4 p-4 transition sm:p-5 ${locked ? 'opacity-60' : 'hover:border-brand-200 hover:shadow-md'}`}>
-              <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-lg font-extrabold ${l.status === 'completed' ? 'bg-emerald-50 text-emerald-600' : locked ? 'bg-slate-100 text-slate-400' : 'bg-brand-50 text-brand-600'}`}>
+              <div className={`relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-lg font-extrabold ring-4 ring-white ${l.status === 'completed' ? 'bg-emerald-500 text-white' : locked ? 'bg-slate-100 text-slate-400' : `bg-gradient-to-br ${lvl.color} text-white shadow-md`}`}>
                 {l.status === 'completed' ? <CheckCircle2 className="h-6 w-6" /> : locked ? <Lock className="h-5 w-5" /> : l.day}
               </div>
               <div className="min-w-0 flex-1">

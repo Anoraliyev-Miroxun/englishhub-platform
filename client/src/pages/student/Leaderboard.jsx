@@ -11,7 +11,7 @@ export default function Leaderboard() {
   const medals = ['🥇', '🥈', '🥉'];
   return (
     <div className="mx-auto max-w-3xl">
-      <PageHeader title="Reyting" subtitle="Eng faol o'quvchilar — XP bo'yicha" />
+      <PageHeader icon={Trophy} title="Reyting" subtitle="Eng faol o'quvchilar — XP bo'yicha" />
       {user.role === 'student' && <div className="mb-5"><Tabs value={scope} onChange={setScope} tabs={[{ id: 'all', label: 'Barcha' }, { id: 'level', label: 'Mening darajam' }, { id: 'group', label: 'Mening guruhim' }]} /></div>}
       {loading ? <PageLoader /> : (
         <div className="card divide-y divide-slate-100">

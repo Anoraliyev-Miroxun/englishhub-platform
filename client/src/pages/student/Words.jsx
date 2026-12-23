@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Volume2, Trash2, Check, RotateCcw, Layers, List } from 'lucide-react';
+import { Volume2, Trash2, Check, RotateCcw, Layers, List, BookMarked } from 'lucide-react';
 import { api } from '../../lib/api.js';
 import { useApi, speak } from '../../lib/hooks.js';
 import { PageLoader, PageHeader, Empty, Tabs } from '../../components/ui.jsx';
@@ -15,7 +15,7 @@ export default function Words() {
 
   return (
     <div>
-      <PageHeader title="Lug'atim" subtitle={`${data.length} ta so'z · ${data.filter((w) => w.learned).length} tasi yodlangan`} />
+      <PageHeader icon={BookMarked} title="Lug'atim" subtitle={`${data.length} ta so'z · ${data.filter((w) => w.learned).length} tasi yodlangan`} />
       <div className="mb-5 max-w-xs"><Tabs value={mode} onChange={setMode} tabs={[{ id: 'list', label: "Ro'yxat", icon: List }, { id: 'cards', label: 'Kartochkalar', icon: Layers }]} /></div>
       {data.length === 0 ? (
         <div className="card"><Empty title="Lug'atingiz bo'sh" text="Dars matnlaridagi so'zlarni bosing yoki tarjimondan foydalanib so'zlarni saqlang." /></div>

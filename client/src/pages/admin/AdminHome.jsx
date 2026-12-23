@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Users, GraduationCap, BookOpen, ClipboardCheck, Activity, UserCog, ArrowRight } from 'lucide-react';
 import { useApi } from '../../lib/hooks.js';
 import { LEVELS } from '../../lib/levels.js';
-import { PageHeader, PageLoader, Stat } from '../../components/ui.jsx';
+import { PageLoader, Stat } from '../../components/ui.jsx';
 
 export default function AdminHome() {
   const { data: s, loading } = useApi('/stats');
@@ -15,8 +15,21 @@ export default function AdminHome() {
   const maxDay = Math.max(1, ...days.map((d) => d.c));
   return (
     <div className="space-y-6">
-      <PageHeader title="Boshqaruv paneli" subtitle="O'quv markazining umumiy ko'rsatkichlari" actions={<><Link to="/users" className="btn-outline"><UserCog className="h-4 w-4" /> Foydalanuvchilar</Link><Link to="/groups" className="btn-primary"><GraduationCap className="h-4 w-4" /> Guruhlar</Link></>} />
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-brand-900 to-violet-800 p-6 text-white shadow-xl sm:p-8">
+        <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-white/5" />
+        <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center">
+          <div className="flex-1">
+            <div className="text-sm font-medium text-white/70">Boshqaruv paneli</div>
+            <div className="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">O'quv markazi ko'rsatkichlari</div>
+            <div className="mt-1 text-sm text-white/70">Bugun {s.activeToday} ta o'quvchi faol · {s.lessons} ta dars dasturda</div>
+          </div>
+          <div className="flex gap-2">
+            <Link to="/users" className="btn bg-white text-slate-900 hover:bg-white/90"><UserCog className="h-4 w-4" /> Foydalanuvchilar</Link>
+            <Link to="/groups" className="btn bg-white/15 text-white hover:bg-white/25"><GraduationCap className="h-4 w-4" /> Guruhlar</Link>
+          </div>
+        </div>
+      </div>
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <Stat icon={Users} label="O'quvchilar" value={s.students} hint={`Bugun faol: ${s.activeToday}`} />
         <Stat icon={UserCog} label="O'qituvchilar" value={s.teachers} tone="green" />
         <Stat icon={GraduationCap} label="Guruhlar" value={s.groups} tone="sky" />

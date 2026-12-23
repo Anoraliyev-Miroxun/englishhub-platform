@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { PenLine, Mic, CheckCircle2 } from 'lucide-react';
+import { PenLine, Mic, CheckCircle2, ClipboardCheck } from 'lucide-react';
 import { api, fileUrl } from '../../lib/api.js';
 import { useApi, timeAgo } from '../../lib/hooks.js';
 import { PageHeader, PageLoader, Avatar, LevelBadge, Tabs, Empty, Badge } from '../../components/ui.jsx';
@@ -60,7 +60,7 @@ export default function Review() {
   const { data, loading, reload } = useApi(`/lessons/review/submissions?status=${status}`);
   return (
     <div className="mx-auto max-w-4xl">
-      <PageHeader title="Vazifalarni tekshirish" subtitle="Writing va Speaking javoblarini baholang — o'quvchi darhol bildirishnoma oladi" />
+      <PageHeader icon={ClipboardCheck} title="Vazifalarni tekshirish" subtitle="Writing va Speaking javoblarini baholang — o'quvchi darhol bildirishnoma oladi" />
       <div className="mb-5 max-w-sm"><Tabs value={status} onChange={setStatus} tabs={[{ id: 'pending', label: 'Kutayotganlar' }, { id: 'reviewed', label: 'Baholanganlar' }]} /></div>
       {loading ? <PageLoader /> : data.length === 0 ? <div className="card"><Empty icon={CheckCircle2} title={status === 'pending' ? 'Tekshiriladigan ish yo\'q 🎉' : "Hali baholangan ishlar yo'q"} /></div> : (
         <div className="space-y-4">{data.map((p) => <ReviewCard key={p.id} p={p} onDone={reload} />)}</div>

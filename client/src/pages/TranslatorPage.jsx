@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { Volume2, BookOpen } from 'lucide-react';
+import { Volume2, BookOpen, Languages } from 'lucide-react';
 import { api } from '../lib/api.js';
 import Translator from '../components/Translator.jsx';
 import { PageHeader, Spinner } from '../components/ui.jsx';
@@ -14,7 +14,7 @@ export default function TranslatorPage() {
   }, []);
   return (
     <div>
-      <PageHeader title="Tarjimon va lug'at" subtitle="Matnni 12 ta tilga tarjima qiling. Inglizcha so'z kiritsangiz — izohli lug'at va talaffuz ham chiqadi." />
+      <PageHeader icon={Languages} title="Tarjimon va lug'at" subtitle="Matnni 12 ta tilga tarjima qiling. Inglizcha so'z kiritsangiz — izohli lug'at va talaffuz ham chiqadi." />
       <div className="card p-5 sm:p-6"><Translator onDefinition={lookup} /></div>
       {(loading || def) && (
         <div className="card mt-6 p-6">

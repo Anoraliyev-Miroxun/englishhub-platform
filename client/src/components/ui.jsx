@@ -38,17 +38,22 @@ export function Badge({ children, color = 'slate', className = '' }) {
 }
 
 export function Stat({ icon: Icon, label, value, hint, tone = 'brand' }) {
-  const tones = { brand: 'bg-brand-50 text-brand-600', green: 'bg-emerald-50 text-emerald-600', amber: 'bg-amber-50 text-amber-600', rose: 'bg-rose-50 text-rose-600', sky: 'bg-sky-50 text-sky-600' };
+  const tones = {
+    brand: ['bg-brand-50 text-brand-600', 'from-brand-500/10'],
+    green: ['bg-emerald-50 text-emerald-600', 'from-emerald-500/10'],
+    amber: ['bg-amber-50 text-amber-600', 'from-amber-500/10'],
+    rose: ['bg-rose-50 text-rose-600', 'from-rose-500/10'],
+    sky: ['bg-sky-50 text-sky-600', 'from-sky-500/10'],
+  };
+  const [chip, glow] = tones[tone];
   return (
-    <div className="card flex items-center gap-4 p-5">
-      <div className={`flex h-12 w-12 items-center justify-center rounded-xl ${tones[tone]}`}>
-        <Icon className="h-6 w-6" />
+    <div className={`card relative overflow-hidden bg-gradient-to-br ${glow} to-white to-60% p-4 sm:p-5`}>
+      <div className="flex items-start justify-between gap-2">
+        <div className="text-[13px] font-semibold leading-snug text-slate-500">{label}</div>
+        <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${chip}`}><Icon className="h-[18px] w-[18px]" /></div>
       </div>
-      <div className="min-w-0">
-        <div className="text-2xl font-extrabold text-slate-900">{value}</div>
-        <div className="truncate text-sm text-slate-500">{label}</div>
-        {hint && <div className="text-xs text-slate-400">{hint}</div>}
-      </div>
+      <div className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-[28px]">{value}</div>
+      {hint && <div className="mt-0.5 text-xs text-slate-400">{hint}</div>}
     </div>
   );
 }
@@ -84,12 +89,15 @@ export function Empty({ icon: Icon = Inbox, title, text, action }) {
   );
 }
 
-export function PageHeader({ title, subtitle, actions }) {
+export function PageHeader({ title, subtitle, actions, icon: Icon }) {
   return (
-    <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-      <div>
-        <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">{title}</h1>
-        {subtitle && <p className="mt-1 text-slate-500">{subtitle}</p>}
+    <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex items-center gap-4">
+        {Icon && <div className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-violet-600 text-white shadow-lg shadow-brand-600/25 sm:flex"><Icon className="h-6 w-6" /></div>}
+        <div>
+          <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-[28px]">{title}</h1>
+          {subtitle && <p className="mt-0.5 text-sm text-slate-500 sm:text-base">{subtitle}</p>}
+        </div>
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
     </div>
@@ -140,8 +148,22 @@ export function Toast({ message, onClose }) {
   }, [message, onClose]);
   if (!message) return null;
   return (
-    <div className="fixed bottom-24 left-1/2 z-[60] -translate-x-1/2 animate-pop rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-xl lg:bottom-6">
+    <div className="fixed bottom-24 left-1/2 z-[60] max-w-[90vw] -translate-x-1/2 animate-pop rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-xl lg:bottom-6">
       {message}
+    </div>
+  );
+}
+
+export function ProgressRing({ value = 0, size = 72, stroke = 7, track = 'rgba(255,255,255,.25)', color = '#fff', children }) {
+  const r = (size - stroke) / 2;
+  const c = 2 * Math.PI * r;
+  return (
+    <div className="relative shrink-0" style={{ width: size, height: size }}>
+      <svg width={size} height={size} className="ring-progress">
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={track} strokeWidth={stroke} />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={color} strokeWidth={stroke} strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - Math.min(100, value) / 100)} style={{ transition: 'stroke-dashoffset .6s ease' }} />
+      </svg>
+      <div className="absolute inset-0 flex items-center justify-center">{children}</div>
     </div>
   );
 }

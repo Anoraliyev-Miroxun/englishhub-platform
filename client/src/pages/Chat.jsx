@@ -90,7 +90,7 @@ export default function Chat() {
   const shown = rooms.filter((r) => r.title.toLowerCase().includes(filter.toLowerCase()));
 
   return (
-    <div className="card flex h-[calc(100vh-4.5rem)] overflow-hidden rounded-none sm:h-[calc(100vh-7rem)] sm:rounded-2xl">
+    <div className="card flex h-[calc(100dvh-8.25rem)] overflow-hidden rounded-none sm:h-[calc(100dvh-10rem)] sm:rounded-2xl lg:h-[calc(100vh-7rem)]">
       <div className={`w-full shrink-0 flex-col border-r border-slate-100 sm:w-80 ${active ? 'hidden sm:flex' : 'flex'}`}>
         <div className="border-b border-slate-100 p-4">
           <div className="mb-3 text-lg font-extrabold">Suhbatlar</div>

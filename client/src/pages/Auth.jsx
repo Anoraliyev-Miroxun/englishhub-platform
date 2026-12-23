@@ -8,16 +8,36 @@ import { Field } from '../components/ui.jsx';
 
 function Shell({ children, title, subtitle }) {
   return (
-    <div className="gradient-hero flex min-h-full items-center justify-center px-4 py-10">
-      <div className="w-full max-w-md">
-        <Link to="/" className="mb-8 flex items-center justify-center gap-3">
-          <img src="/favicon.svg" className="h-11 w-11" alt="" />
+    <div className="flex min-h-full">
+      <div className="relative hidden w-[46%] overflow-hidden bg-gradient-to-br from-brand-600 via-violet-600 to-fuchsia-600 p-12 text-white lg:flex lg:flex-col">
+        <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-white/10" />
+        <div className="absolute -bottom-32 -left-20 h-96 w-96 rounded-full bg-white/10" />
+        <Link to="/" className="relative flex items-center gap-3">
+          <img src="/favicon.svg" className="h-11 w-11 rounded-xl ring-2 ring-white/30" alt="" />
           <span className="text-2xl font-extrabold tracking-tight">EnglishHub</span>
         </Link>
-        <div className="card p-7 sm:p-8">
-          <h1 className="text-2xl font-extrabold">{title}</h1>
-          <p className="mb-6 mt-1 text-sm text-slate-500">{subtitle}</p>
-          {children}
+        <div className="relative my-auto">
+          <h2 className="text-4xl font-extrabold leading-tight">Har kuni bir qadam —<br />ingliz tilida erkin gapirishgacha.</h2>
+          <p className="mt-4 max-w-md text-white/80">Beginner dan IELTS gacha 6 daraja, kunlik darslar va o'qituvchingiz bilan doimiy aloqa.</p>
+          <div className="mt-8 grid max-w-md grid-cols-2 gap-3">
+            {[['📚', 'Kunlik darslar'], ['🎧', '4 ko\'nikma'], ['💬', "O'qituvchi bilan chat"], ['🏆', 'XP va reyting']].map(([e, t]) => (
+              <div key={t} className="rounded-2xl bg-white/15 px-4 py-3 text-sm font-semibold backdrop-blur">{e} {t}</div>
+            ))}
+          </div>
+        </div>
+        <div className="relative text-xs text-white/60">CEFR · Cambridge English Profile · IELTS formatiga asoslangan dastur</div>
+      </div>
+      <div className="gradient-hero flex flex-1 items-center justify-center px-4 py-10">
+        <div className="w-full max-w-md">
+          <Link to="/" className="mb-8 flex items-center justify-center gap-3 lg:hidden">
+            <img src="/favicon.svg" className="h-11 w-11" alt="" />
+            <span className="text-2xl font-extrabold tracking-tight">EnglishHub</span>
+          </Link>
+          <div className="card p-7 shadow-xl shadow-slate-900/5 sm:p-9">
+            <h1 className="text-2xl font-extrabold tracking-tight">{title}</h1>
+            <p className="mb-6 mt-1 text-sm text-slate-500">{subtitle}</p>
+            {children}
+          </div>
         </div>
       </div>
     </div>

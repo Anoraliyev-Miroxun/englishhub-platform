@@ -3,7 +3,7 @@ import { BookOpen, Headphones, PenLine, Mic, Flame, Star, CheckCircle2, Lock, Ar
 import { useAuth } from '../../lib/auth.jsx';
 import { useApi, timeAgo, toDate } from '../../lib/hooks.js';
 import { levelOf } from '../../lib/levels.js';
-import { PageLoader, Stat, Progress, Avatar, Empty } from '../../components/ui.jsx';
+import { PageLoader, Stat, Avatar, Empty, ProgressRing } from '../../components/ui.jsx';
 
 const SKILL_ICON = { reading: BookOpen, listening: Headphones, writing: PenLine, speaking: Mic };
 
@@ -24,31 +24,37 @@ export default function StudentHome() {
 
   return (
     <div className="space-y-6">
-      <div className={`relative overflow-hidden rounded-3xl bg-gradient-to-br ${lvl.color} p-6 text-white sm:p-8`}>
-        <div className="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-white/10" />
-        <div className="absolute -bottom-16 right-24 h-40 w-40 rounded-full bg-white/10" />
-        <div className="relative">
-          <div className="text-sm font-medium opacity-90">{greet}, {user.name.split(' ')[0]}! 👋</div>
-          <div className="mt-1 text-2xl font-extrabold sm:text-3xl">{lvl.name} · {lvl.cefr}</div>
-          <div className="mt-4 flex max-w-md items-center gap-3">
-            <Progress value={pct} className="bg-white/25" color="bg-white" />
-            <span className="text-sm font-bold">{pct}%</span>
+      <div className={`relative overflow-hidden rounded-3xl bg-gradient-to-br ${lvl.color} p-6 text-white shadow-xl shadow-brand-900/10 sm:p-8`}>
+        <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-white/10" />
+        <div className="absolute -bottom-20 right-32 h-44 w-44 rounded-full bg-white/10" />
+        <div className="relative flex items-center gap-4 sm:gap-6">
+          <div className="min-w-0 flex-1">
+            <div className="text-sm font-medium opacity-90">{greet}, {user.name.split(' ')[0]}! 👋</div>
+            <div className="mt-1 text-2xl font-extrabold tracking-tight sm:text-4xl">{lvl.name}</div>
+            <div className="mt-0.5 text-sm font-medium opacity-90">{lvl.cefr} · {done} / {c.total} dars tugatildi</div>
+            <div className="mt-5 flex flex-wrap gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1.5 text-sm font-bold backdrop-blur"><Flame className="h-4 w-4" /> {user.streak || 0} kunlik streak</span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1.5 text-sm font-bold backdrop-blur"><Star className="h-4 w-4" /> {user.xp || 0} XP</span>
+            </div>
           </div>
-          <div className="mt-1 text-sm opacity-90">{done} / {c.total} dars tugatildi · {c.unlocked} ta dars ochiq</div>
+          <ProgressRing value={pct} size={window.innerWidth < 640 ? 84 : 112} stroke={window.innerWidth < 640 ? 8 : 10}>
+            <div className="text-center"><div className="text-xl font-extrabold sm:text-2xl">{pct}%</div><div className="text-[11px] font-semibold opacity-90">daraja</div></div>
+          </ProgressRing>
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <Stat icon={Flame} label="Kunlik streak" value={`${user.streak || 0} kun`} tone="amber" />
         <Stat icon={Star} label="Jami XP" value={user.xp || 0} tone="brand" />
         <Stat icon={CheckCircle2} label="Tugatilgan darslar" value={done} tone="green" />
         <Stat icon={ClipboardList} label="Tekshiruvdagi ishlar" value={(results.data?.results || []).filter((r) => r.status === 'pending').length} tone="sky" />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-3">
-        <div className="space-y-6 lg:col-span-2">
+      <div className="grid gap-6 xl:grid-cols-3">
+        <div className="space-y-6 xl:col-span-2">
           {c.today ? (
             <div className="card overflow-hidden">
+              <div className="h-1.5 bg-gradient-to-r from-brand-500 via-violet-500 to-fuchsia-500" />
               <div className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center">
                 <div className="flex-1">
                   <div className="text-xs font-bold uppercase tracking-wider text-brand-600">Bugungi dars · {c.today.day}-kun</div>
@@ -59,12 +65,12 @@ export default function StudentHome() {
                   {c.today.status === 'in-progress' ? 'Davom ettirish' : 'Boshlash'} <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
-              <div className="grid grid-cols-2 border-t border-slate-100 sm:grid-cols-4">
+              <div className="grid grid-cols-2 border-t border-slate-100 bg-slate-50/50 sm:grid-cols-4">
                 {['reading', 'listening', 'writing', 'speaking'].map((s) => {
                   const I = SKILL_ICON[s];
                   const ok = c.today.doneSkills.includes(s);
                   return (
-                    <div key={s} className="flex items-center gap-2 border-slate-100 p-4 text-sm font-semibold capitalize [&:not(:last-child)]:border-r">
+                    <div key={s} className="flex items-center gap-2 border-b border-slate-100 p-4 text-sm font-semibold capitalize odd:border-r sm:border-b-0 sm:[&:not(:last-child)]:border-r">
                       <I className={`h-4 w-4 shrink-0 ${ok ? 'text-emerald-500' : 'text-slate-400'}`} /> {s}
                       {ok && <CheckCircle2 className="ml-auto h-4 w-4 text-emerald-500" />}
                     </div>
@@ -101,7 +107,7 @@ export default function StudentHome() {
           </div>
         </div>
 
-        <div className="space-y-6">
+        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-1 xl:content-start">
           <div className="card p-5">
             <div className="mb-3 text-sm font-bold text-slate-500">Mening o'qituvchim</div>
             {teacher ? (

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Search, MessageCircle, TrendingUp } from 'lucide-react';
+import { Search, MessageCircle, TrendingUp, Users } from 'lucide-react';
 import { api } from '../../lib/api.js';
 import { useApi, timeAgo } from '../../lib/hooks.js';
 import { LEVELS, SKILL_NAMES } from '../../lib/levels.js';
@@ -61,7 +61,7 @@ export default function Students() {
   const list = data.filter((s) => s.name.toLowerCase().includes(q.toLowerCase()) || s.username.includes(q.toLowerCase()));
   return (
     <div>
-      <PageHeader title="O'quvchilarim" subtitle={`${data.length} ta o'quvchi`} />
+      <PageHeader icon={Users} title="O'quvchilarim" subtitle={`${data.length} ta o'quvchi`} />
       <div className="relative mb-4 max-w-sm">
         <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
         <input className="input pl-9" placeholder="Ism yoki login..." value={q} onChange={(e) => setQ(e.target.value)} />

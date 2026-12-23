@@ -16,7 +16,7 @@ export default function Announcements() {
   const targetName = (t) => (t === 'all' ? 'Hammaga' : t.startsWith('level:') ? LEVELS.find((l) => `level:${l.id}` === t)?.name : (groups.data || []).find((g) => `group:${g.id}` === t)?.name || t);
   return (
     <div className="mx-auto max-w-4xl">
-      <PageHeader title="E'lonlar" subtitle="O'quvchilarga xabar va yangiliklar yuboring" />
+      <PageHeader icon={Megaphone} title="E'lonlar" subtitle="O'quvchilarga xabar va yangiliklar yuboring" />
       <form className="card mb-6 space-y-4 p-6" onSubmit={async (e) => { e.preventDefault(); setErr(''); try { await api('/announcements', { method: 'POST', body: f }); setF({ ...f, title: '', body: '' }); reload(); } catch (e) { setErr(e.message); } }}>
         <div className="grid gap-3 sm:grid-cols-3">
           <div className="sm:col-span-2"><Field label="Sarlavha"><input className="input" required value={f.title} onChange={(e) => setF({ ...f, title: e.target.value })} /></Field></div>

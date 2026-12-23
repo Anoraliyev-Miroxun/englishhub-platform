@@ -17,9 +17,9 @@ const NAV = {
     { to: '/course', label: 'Mening kursim', icon: BookOpen },
     { to: '/words', label: "Lug'atim", icon: BookMarked },
     { to: '/results', label: 'Natijalarim', icon: BarChart3 },
-    { to: '/live', label: 'Jonli darslar', icon: Video },
+    { to: '/live', label: 'Jonli darslar', icon: Video, section: 'Muloqot' },
     { to: '/chat', label: 'Chat', icon: MessageCircle, badge: true },
-    { to: '/translator', label: 'Tarjimon', icon: Languages },
+    { to: '/translator', label: 'Tarjimon', icon: Languages, section: 'Vositalar' },
     { to: '/leaderboard', label: 'Reyting', icon: Trophy },
     { to: '/materials', label: 'Materiallar', icon: Library },
   ],
@@ -28,19 +28,19 @@ const NAV = {
     { to: '/students', label: "O'quvchilarim", icon: Users },
     { to: '/review', label: 'Tekshirish', icon: ClipboardCheck },
     { to: '/lessons', label: 'Darslar dasturi', icon: GraduationCap },
-    { to: '/live', label: 'Jonli darslar', icon: Video },
+    { to: '/live', label: 'Jonli darslar', icon: Video, section: 'Muloqot' },
     { to: '/chat', label: 'Chat', icon: MessageCircle, badge: true },
     { to: '/announcements', label: "E'lonlar", icon: Megaphone },
-    { to: '/materials', label: 'Materiallar va manbalar', icon: Library },
+    { to: '/materials', label: 'Materiallar va manbalar', icon: Library, section: 'Vositalar' },
     { to: '/translator', label: 'Tarjimon', icon: Languages },
   ],
   admin: [
     { to: '/', label: 'Boshqaruv paneli', icon: LayoutGrid, end: true },
-    { to: '/users', label: 'Foydalanuvchilar', icon: Users },
+    { to: '/users', label: 'Foydalanuvchilar', icon: Users, section: 'Boshqaruv' },
     { to: '/groups', label: 'Guruhlar', icon: GraduationCap },
-    { to: '/review', label: 'Tekshirish', icon: ClipboardCheck },
+    { to: '/review', label: 'Tekshirish', icon: ClipboardCheck, section: "O'quv jarayoni" },
     { to: '/lessons', label: 'Darslar dasturi', icon: BookOpen },
-    { to: '/chat', label: 'Murojaatlar va chat', icon: MessageCircle, badge: true },
+    { to: '/chat', label: 'Murojaatlar va chat', icon: MessageCircle, badge: true, section: 'Muloqot' },
     { to: '/announcements', label: "E'lonlar", icon: Megaphone },
     { to: '/live', label: 'Jonli darslar', icon: Video },
     { to: '/materials', label: 'Materiallar', icon: Library },
@@ -48,6 +48,15 @@ const NAV = {
   ],
 };
 NAV.superadmin = NAV.admin;
+
+// Mobil pastki navigatsiya (5 ta asosiy bo'lim)
+const BOTTOM = {
+  student: ['/', '/course', '/chat', '/words', '/leaderboard'],
+  teacher: ['/', '/students', '/review', '/chat', '/lessons'],
+  admin: ['/', '/users', '/groups', '/chat', '/review'],
+};
+BOTTOM.superadmin = BOTTOM.admin;
+const SHORT = { '/': 'Asosiy', '/course': 'Kurs', '/chat': 'Chat', '/words': "Lug'at", '/leaderboard': 'Reyting', '/students': "O'quvchilar", '/review': 'Tekshirish', '/lessons': 'Darslar', '/users': 'Odamlar', '/groups': 'Guruhlar' };
 
 export default function Layout() {
   const { user, logout } = useAuth();
@@ -94,20 +103,22 @@ export default function Layout() {
           <div className="text-xs font-medium text-slate-400">Online English Academy</div>
         </div>
       </div>
-      <nav className="scrollbar-thin flex-1 space-y-1 overflow-y-auto px-3">
+      <nav className="scrollbar-thin flex-1 space-y-0.5 overflow-y-auto px-3 pb-3">
         {items.map((it) => (
+          <div key={it.to}>
+          {it.section && <div className="px-3 pb-1.5 pt-5 text-[11px] font-bold uppercase tracking-wider text-slate-400">{it.section}</div>}
           <NavLink
-            key={it.to}
             to={it.to}
             end={it.end}
             className={({ isActive }) =>
-              `group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition ${isActive ? 'bg-brand-600 text-white shadow-md shadow-brand-600/25' : 'text-slate-600 hover:bg-slate-100'}`
+              `group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition ${isActive ? 'bg-gradient-to-r from-brand-600 to-violet-600 text-white shadow-md shadow-brand-600/25' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}`
             }
           >
             <it.icon className="h-5 w-5" />
             <span className="flex-1">{it.label}</span>
             {it.badge && unread > 0 && <span className="rounded-full bg-rose-500 px-2 py-0.5 text-[11px] font-bold text-white">{unread}</span>}
           </NavLink>
+          </div>
         ))}
       </nav>
       <div className="m-3 rounded-2xl bg-slate-50 p-3">
@@ -127,7 +138,7 @@ export default function Layout() {
 
   return (
     <div className="flex h-full">
-      <aside className="hidden w-72 shrink-0 border-r border-slate-200/70 bg-white lg:block">{Sidebar}</aside>
+      <aside className="hidden w-64 shrink-0 border-r border-slate-200/70 bg-white lg:block xl:w-72">{Sidebar}</aside>
 
       {open && (
         <div className="fixed inset-0 z-40 bg-slate-900/40 lg:hidden" onClick={() => setOpen(false)}>
@@ -161,13 +172,33 @@ export default function Layout() {
             </button>
           </div>
         </header>
-        <main className="flex-1 overflow-y-auto">
+        <main className="app-bg flex-1 overflow-y-auto pb-20 lg:pb-0">
           <div className={`mx-auto w-full ${loc.pathname.startsWith('/chat') ? 'max-w-7xl p-0 sm:p-4 lg:p-6' : 'max-w-7xl px-4 py-6 lg:px-8 lg:py-8'}`}>
             <Outlet />
           </div>
         </main>
       </div>
-      {!loc.pathname.startsWith('/translator') && <TranslatorWidget />}
+      <nav className="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-slate-200/80 bg-white/95 backdrop-blur lg:hidden">
+        <div className="grid grid-cols-5">
+          {(BOTTOM[user.role] || BOTTOM.student).map((to) => {
+            const it = items.find((x) => x.to === to);
+            if (!it) return null;
+            return (
+              <NavLink key={to} to={to} end={it.end} className={({ isActive }) => `relative flex flex-col items-center gap-0.5 py-2.5 text-[10.5px] font-semibold ${isActive ? 'text-brand-600' : 'text-slate-500'}`}>
+                {({ isActive }) => (
+                  <>
+                    {isActive && <span className="absolute top-0 h-0.5 w-8 rounded-full bg-brand-600" />}
+                    <it.icon className="h-[22px] w-[22px]" strokeWidth={isActive ? 2.4 : 2} />
+                    <span className="max-w-full truncate px-1">{SHORT[to] || it.label}</span>
+                    {it.badge && unread > 0 && <span className="absolute right-[26%] top-1.5 h-2 w-2 rounded-full bg-rose-500 ring-2 ring-white" />}
+                  </>
+                )}
+              </NavLink>
+            );
+          })}
+        </div>
+      </nav>
+      {!loc.pathname.startsWith('/translator') && !loc.pathname.startsWith('/chat') && <TranslatorWidget />}
       <Toast message={toast} onClose={() => setToast('')} />
     </div>
   );

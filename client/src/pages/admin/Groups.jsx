@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Plus, Pencil, Trash2, UserPlus, Users } from 'lucide-react';
+import { Plus, Pencil, Trash2, UserPlus, Users, GraduationCap } from 'lucide-react';
 import { api } from '../../lib/api.js';
 import { useApi } from '../../lib/hooks.js';
 import { LEVELS } from '../../lib/levels.js';
@@ -60,7 +60,7 @@ export default function Groups() {
 
   return (
     <div>
-      <PageHeader title="Guruhlar" subtitle="O'qituvchiga guruh va o'quvchilarni biriktiring" actions={<button className="btn-primary" onClick={() => setForm({})}><Plus className="h-4 w-4" /> Yangi guruh</button>} />
+      <PageHeader icon={GraduationCap} title="Guruhlar" subtitle="O'qituvchiga guruh va o'quvchilarni biriktiring" actions={<button className="btn-primary" onClick={() => setForm({})}><Plus className="h-4 w-4" /> Yangi guruh</button>} />
       {loading ? <PageLoader /> : data.length === 0 ? <div className="card"><Empty icon={Users} title="Guruhlar yo'q" text="Birinchi guruhni yarating va o'qituvchini biriktiring." /></div> : (
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {data.map((g) => (

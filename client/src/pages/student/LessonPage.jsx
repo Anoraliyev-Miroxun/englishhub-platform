@@ -2,12 +2,13 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import {
   BookOpen, Headphones, PenLine, Mic, Lightbulb, Volume2, Square, Play, Pause, CheckCircle2, XCircle, ArrowLeft, Send,
-  Eye, ExternalLink, ShieldCheck, Languages, RotateCcw, Loader2, BookmarkPlus,
+  Eye, ExternalLink, ShieldCheck, Languages, RotateCcw, Loader2, BookmarkPlus, ArrowRight,
 } from 'lucide-react';
 import { api, fileUrl } from '../../lib/api.js';
 import { useApi, speak, stopSpeaking } from '../../lib/hooks.js';
 import { useAuth } from '../../lib/auth.jsx';
-import { PageLoader, Tabs, Badge, LevelBadge, Toast } from '../../components/ui.jsx';
+import { PageLoader, Toast, ProgressRing } from '../../components/ui.jsx';
+import { levelOf } from '../../lib/levels.js';
 
 function Feedback({ p }) {
   if (!p) return null;
@@ -406,21 +407,58 @@ export default function LessonPage() {
     { id: 'speaking', label: 'Speaking', icon: Mic, done: !!merged.speaking },
   ];
   if (preview) tabs.push({ id: 'sources', label: 'Manbalar', icon: ShieldCheck });
+  const doneCount = tabs.filter((t) => t.done).length;
+  const nextTab = tabs[tabs.findIndex((t) => t.id === tab) + 1];
+  const lvl = levelOf(lesson.level);
 
   return (
     <div className="mx-auto max-w-4xl">
-      <Link to={preview ? '/lessons' : '/course'} className="btn-ghost -ml-3 mb-3"><ArrowLeft className="h-4 w-4" /> Orqaga</Link>
-      <div className="mb-5">
-        <div className="flex flex-wrap items-center gap-2">
-          <LevelBadge level={lesson.level} />
-          {lesson.cefr && <Badge>CEFR {lesson.cefr}</Badge>}
-          <Badge color="brand">{lesson.order_no}-dars</Badge>
+      <Link to={preview ? '/lessons' : '/course'} className="btn-ghost -ml-3 mb-3"><ArrowLeft className="h-4 w-4" /> {preview ? 'Darslar dasturi' : 'Mening kursim'}</Link>
+      <div className={`relative overflow-hidden rounded-3xl bg-gradient-to-br ${lvl.color} p-6 text-white shadow-lg sm:p-7`}>
+        <div className="absolute -right-12 -top-12 h-44 w-44 rounded-full bg-white/10" />
+        <div className="relative flex items-center gap-5">
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
+              <span className="rounded-full bg-white/20 px-2.5 py-1">{lvl.name}</span>
+              {lesson.cefr && <span className="rounded-full bg-white/20 px-2.5 py-1">CEFR {lesson.cefr}</span>}
+              <span className="rounded-full bg-white/20 px-2.5 py-1">{lesson.order_no}-dars</span>
+            </div>
+            <h1 className="mt-3 text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">{lesson.title}</h1>
+            <p className="mt-1 text-sm opacity-90">{lesson.topic} · {lesson.grammar}</p>
+          </div>
+          {!preview && (
+            <ProgressRing value={(doneCount / 5) * 100} size={84} stroke={8}>
+              <div className="text-center leading-none"><div className="text-xl font-extrabold">{doneCount}/5</div><div className="mt-0.5 text-[10px] font-semibold opacity-90">bo'lim</div></div>
+            </ProgressRing>
+          )}
         </div>
-        <h1 className="mt-2 text-3xl font-extrabold tracking-tight">{lesson.title}</h1>
-        <p className="text-slate-500">{lesson.topic}</p>
       </div>
-      <Tabs tabs={tabs} value={tab} onChange={setTab} />
-      <div className="card mt-4 p-5 sm:p-7">
+
+      <div className="scrollbar-thin -mx-4 mt-5 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
+        {tabs.map((t, i) => {
+          const on = tab === t.id;
+          return (
+            <button key={t.id} onClick={() => setTab(t.id)} className={`flex shrink-0 items-center gap-2.5 rounded-2xl border px-3.5 py-2.5 text-left text-sm font-semibold transition ${on ? 'border-brand-500 bg-white text-brand-700 shadow-md shadow-brand-600/10 ring-4 ring-brand-500/10' : 'border-slate-200 bg-white/70 text-slate-600 hover:border-slate-300 hover:bg-white'}`}>
+              <span className={`flex h-7 w-7 items-center justify-center rounded-lg ${t.done ? 'bg-emerald-500 text-white' : on ? 'bg-brand-600 text-white' : 'bg-slate-100 text-slate-500'}`}>
+                {t.done ? <CheckCircle2 className="h-4 w-4" /> : <t.icon className="h-4 w-4" />}
+              </span>
+              <span>{i + 1}. {t.label}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {!preview && doneCount === 5 && (
+        <div className="mt-4 flex items-center gap-4 rounded-2xl border border-emerald-200 bg-gradient-to-r from-emerald-50 to-teal-50 p-4">
+          <div className="text-3xl">🎉</div>
+          <div className="flex-1">
+            <div className="font-bold text-emerald-900">Dars tugatildi! Barakalla!</div>
+            <div className="text-sm text-emerald-800">Ertaga yangi dars ochiladi. Writing va Speaking bahosini o'qituvchingiz qo'yadi.</div>
+          </div>
+          <Link to="/course" className="btn-primary hidden sm:inline-flex">Kursga</Link>
+        </div>
+      )}
+      <div className="card mt-4 p-5 sm:p-8">
         {tab === 'learn' && <VocabSection lesson={lesson} progress={progress.vocabulary} onSubmitted={handleResult('vocabulary')} preview={preview} />}
         {tab === 'reading' && (
           <div className="space-y-6">
@@ -455,6 +493,13 @@ export default function LessonPage() {
                 {lesson.extra.map((e) => <a key={e.url} href={e.url} target="_blank" rel="noreferrer" className="flex items-center gap-2 py-1 text-sm font-medium text-brand-600 hover:underline"><ExternalLink className="h-3.5 w-3.5" />{e.title}</a>)}
               </div>
             )}
+          </div>
+        )}
+        {nextTab && (
+          <div className="mt-8 flex justify-end border-t border-slate-100 pt-5">
+            <button className="btn-outline" onClick={() => { setTab(nextTab.id); window.scrollTo({ top: 0, behavior: 'smooth' }); document.querySelector('main')?.scrollTo({ top: 0, behavior: 'smooth' }); }}>
+              Keyingi bo'lim: {nextTab.label} <ArrowRight className="h-4 w-4" />
+            </button>
           </div>
         )}
       </div>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Plus, Search, Pencil, Trash2, Ban, CheckCircle2 } from 'lucide-react';
+import { Plus, Search, Pencil, Trash2, Ban, CheckCircle2, UserCog } from 'lucide-react';
 import { api } from '../../lib/api.js';
 import { useApi } from '../../lib/hooks.js';
 import { useAuth } from '../../lib/auth.jsx';
@@ -58,7 +58,7 @@ export default function Users() {
 
   return (
     <div>
-      <PageHeader title="Foydalanuvchilar" subtitle={user.role === 'superadmin' ? "Administratorlar, o'qituvchilar va o'quvchilarni boshqarish" : "O'qituvchilar va o'quvchilarni boshqarish"} actions={<button className="btn-primary" onClick={() => setForm({ role })}><Plus className="h-4 w-4" /> Qo'shish</button>} />
+      <PageHeader icon={UserCog} title="Foydalanuvchilar" subtitle={user.role === 'superadmin' ? "Administratorlar, o'qituvchilar va o'quvchilarni boshqarish" : "O'qituvchilar va o'quvchilarni boshqarish"} actions={<button className="btn-primary" onClick={() => setForm({ role })}><Plus className="h-4 w-4" /> Qo'shish</button>} />
       <div className="mb-4 flex flex-col gap-3 sm:flex-row">
         <div className="sm:w-96"><Tabs value={role} onChange={setRole} tabs={roles.map((r) => ({ id: r, label: ROLE_NAMES[r] }))} /></div>
         <div className="relative max-w-sm flex-1">

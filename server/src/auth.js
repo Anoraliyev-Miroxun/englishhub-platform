@@ -11,8 +11,8 @@ export function signToken(user) {
 
 export function publicUser(u) {
   if (!u) return null;
-  const { password_hash, ...rest } = u;
-  return rest;
+  const { password_hash, telegram_id, ...rest } = u;
+  return { ...rest, telegram_linked: !!telegram_id };
 }
 
 export function userFromToken(token) {

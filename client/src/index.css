@@ -30,3 +30,7 @@ body { @apply bg-[#f6f7fb] text-slate-800 antialiased; }
 .prose-lesson p { @apply mb-3 leading-relaxed; }
 @keyframes pop { 0% { transform: scale(.95); opacity: 0 } 100% { transform: scale(1); opacity: 1 } }
 .animate-pop { animation: pop .18s ease-out; }
+
+/* Telegram Mini App: telefon pastki qismi va tanlashni boshqarish */
+html.tg-app body { overscroll-behavior: none; }
+html.tg-app .safe-bottom { padding-bottom: max(env(safe-area-inset-bottom), var(--tg-safe-area-inset-bottom, 0px)); }

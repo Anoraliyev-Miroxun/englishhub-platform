@@ -4,6 +4,9 @@ import { BrowserRouter } from 'react-router-dom';
 import App from './App.jsx';
 import { AuthProvider } from './lib/auth.jsx';
 import './index.css';
+import { initTelegram } from './lib/telegram.js';
+
+initTelegram();
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

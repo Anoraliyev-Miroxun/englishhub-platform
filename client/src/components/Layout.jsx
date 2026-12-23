@@ -10,6 +10,7 @@ import { getSocket } from '../lib/socket.js';
 import { api } from '../lib/api.js';
 import { Avatar, LevelBadge, Toast } from './ui.jsx';
 import TranslatorWidget from './TranslatorWidget.jsx';
+import { syncBackButton } from '../lib/telegram.js';
 
 const NAV = {
   student: [
@@ -70,6 +71,7 @@ export default function Layout() {
   const loadUnread = useCallback(() => api('/chat/unread').then((d) => setUnread(d.total)).catch(() => {}), []);
 
   useEffect(() => setOpen(false), [loc.pathname]);
+  useEffect(() => syncBackButton(loc.pathname, () => nav(-1)), [loc.pathname, nav]);
   useEffect(() => {
     loadUnread();
     const s = getSocket();

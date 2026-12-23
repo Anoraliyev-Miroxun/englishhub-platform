@@ -1,3 +1,4 @@
+import { openExternal } from '../lib/telegram.js';
 import { useState } from 'react';
 import { Video, Plus, Trash2, Calendar, Clock } from 'lucide-react';
 import { api } from '../lib/api.js';
@@ -17,7 +18,7 @@ export default function Live() {
 
   const join = (l) => {
     const url = `https://meet.jit.si/${l.room_code}#userInfo.displayName=${encodeURIComponent(JSON.stringify(user.name))}`;
-    window.open(url, '_blank', 'noopener');
+    openExternal(url);
   };
 
   const now = Date.now();

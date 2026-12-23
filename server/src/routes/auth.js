@@ -2,6 +2,7 @@ import { Router } from 'express';
 import bcrypt from 'bcryptjs';
 import { db, LEVELS } from '../db.js';
 import { signToken, publicUser, requireAuth, touchActivity } from '../auth.js';
+import { verifyInitData } from '../telegram.js';
 
 const r = Router();
 
@@ -30,6 +31,30 @@ r.post('/login', (req, res) => {
   if (!user.is_active) return res.status(403).json({ error: 'Hisobingiz bloklangan. Administratorga murojaat qiling' });
   touchActivity(user.id);
   res.json({ token: signToken(user), user: publicUser(db.prepare('SELECT * FROM users WHERE id = ?').get(user.id)) });
+});
+
+// Telegram Mini App: bog'langan hisob bilan avtomatik kirish
+r.post('/telegram', (req, res) => {
+  const tg = verifyInitData(req.body?.initData);
+  if (!tg?.id) return res.status(401).json({ error: "Telegram ma'lumoti tasdiqlanmadi" });
+  const user = db.prepare('SELECT * FROM users WHERE telegram_id = ?').get(String(tg.id));
+  if (!user) return res.json({ linked: false });
+  if (!user.is_active) return res.status(403).json({ error: 'Hisobingiz bloklangan. Administratorga murojaat qiling' });
+  touchActivity(user.id);
+  res.json({ linked: true, token: signToken(user) });
+});
+
+r.post('/telegram/link', requireAuth, (req, res) => {
+  const tg = verifyInitData(req.body?.initData);
+  if (!tg?.id) return res.status(401).json({ error: "Telegram ma'lumoti tasdiqlanmadi" });
+  db.prepare('UPDATE users SET telegram_id = NULL WHERE telegram_id = ?').run(String(tg.id));
+  db.prepare('UPDATE users SET telegram_id = ? WHERE id = ?').run(String(tg.id), req.user.id);
+  res.json({ ok: true });
+});
+
+r.delete('/telegram/link', requireAuth, (req, res) => {
+  db.prepare('UPDATE users SET telegram_id = NULL WHERE id = ?').run(req.user.id);
+  res.json({ ok: true });
 });
 
 r.get('/me', requireAuth, (req, res) => {

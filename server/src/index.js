@@ -19,6 +19,7 @@ import schoolRoutes from './routes/school.js';
 import lessonRoutes from './routes/lessons.js';
 import chatRoutes, { canAccessRoom, saveMessage, roomMembers } from './routes/chat.js';
 import translateRoutes from './routes/translate.js';
+import { startBot } from './telegram.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 4000;
@@ -27,7 +28,8 @@ ensureSeed();
 
 const app = express();
 app.set('trust proxy', 1);
-app.use(helmet({ contentSecurityPolicy: false, crossOriginEmbedderPolicy: false }));
+// frameguard o'chirilgan: Telegram Web mini ilovani iframe ichida ochadi
+app.use(helmet({ contentSecurityPolicy: false, crossOriginEmbedderPolicy: false, frameguard: false }));
 app.use(compression());
 app.use(cors());
 app.use(express.json({ limit: '2mb' }));
@@ -118,4 +120,7 @@ io.on('connection', (socket) => {
   });
 });
 
-server.listen(PORT, () => console.log(`EnglishHub server: http://localhost:${PORT}`));
+server.listen(PORT, () => {
+  console.log(`EnglishHub server: http://localhost:${PORT}`);
+  startBot();
+});

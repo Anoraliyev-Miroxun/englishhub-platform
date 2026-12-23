@@ -1,3 +1,4 @@
+import { isTelegram } from '../lib/telegram.js';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { LogIn, UserPlus, Eye, EyeOff } from 'lucide-react';
@@ -82,6 +83,7 @@ export function Login() {
         <Field label="Login"><input className="input" value={f.username} onChange={(e) => setF({ ...f, username: e.target.value })} autoComplete="username" required /></Field>
         <Field label="Parol"><PasswordInput value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} autoComplete="current-password" required /></Field>
         {err && <div className="rounded-xl bg-rose-50 px-3 py-2 text-sm text-rose-700">{err}</div>}
+        {isTelegram && <div className="rounded-xl bg-sky-50 px-3 py-2 text-sm text-sky-800">✈️ Bir marta kiring — keyingi safar Telegram orqali avtomatik kirasiz.</div>}
         <button className="btn-primary w-full py-3" disabled={busy}><LogIn className="h-4 w-4" /> Kirish</button>
       </form>
       <p className="mt-6 text-center text-sm text-slate-500">

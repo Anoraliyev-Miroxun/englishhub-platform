@@ -1,0 +1,161 @@
+import { lesson } from './helpers.js';
+
+const extra = [
+  { title: 'LearnEnglish — A1–A2 grammar', url: 'https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar' },
+  { title: 'Cambridge A2 Key — free practice', url: 'https://www.cambridgeenglish.org/exams-and-tests/key/preparation/' },
+];
+
+export default [
+  lesson({
+    key: 'elementary-01', title: 'What are you doing now?', topic: 'Actions happening now', cefr: 'A1–A2',
+    grammar: 'Present Continuous vs Present Simple',
+    grammarNote: "Present Continuous (am/is/are + -ing) — hozir, ayni paytda bo'layotgan ish: I am reading now. Present Simple — odatiy ish: I read every day. Signal so'zlar: now, at the moment, look! (continuous); every day, usually, often (simple).",
+    examples: ["She is cooking dinner now.", 'She cooks dinner every evening.', "Look! It's snowing."],
+    vocab: [['at the moment', 'ayni paytda', "I'm busy at the moment."], ['wait', 'kutmoq', "I'm waiting for the bus."], ['wear', 'kiymoq (kiyib yurmoq)', "He's wearing a blue shirt."], ['talk', 'gaplashmoq', "They're talking on the phone."], ['busy', 'band', 'My father is always busy.'], ['right now', 'xuddi hozir', "I'm doing my homework right now."]],
+    reading: {
+      title: 'A message from Istanbul',
+      text: `Hi Madina! I'm writing to you from Istanbul. I'm sitting in a small café near the sea. The weather is wonderful and the sun is shining. My parents are walking in the old market and buying souvenirs. Usually I don't drink coffee, but today I'm drinking Turkish coffee. It's very strong! We are flying home on Sunday. See you soon, Kamila.`,
+      q: [['Where is Kamila now?', ['at the market', 'in a café near the sea', 'at the airport', 'at home'], 1], ['What are her parents doing?', ['drinking coffee', 'swimming', 'walking in the market', 'sleeping'], 2], ['Does Kamila usually drink coffee?', ['Yes, every day.', "No, she doesn't.", 'Only Turkish coffee.', 'Only in the morning.'], 1]],
+    },
+    listening: {
+      script: `Dad: Hello, Sarvar? Where are you? Sarvar: I'm at the library, Dad. Dad: What are you doing there? Sarvar: I'm studying for my English test. Dilshod is helping me. Dad: OK. Your mum is cooking plov. Come home at seven. Sarvar: OK, Dad. See you.`,
+      q: [['Where is Sarvar?', ['at home', 'at school', 'at the library', 'at the gym'], 2], ['What is he doing?', ['reading a novel', 'studying for a test', 'playing games', 'cooking'], 1], ['What is his mother doing?', ['working', 'shopping', 'cooking plov', 'sleeping'], 2]],
+    },
+    writing: { prompt: 'Imagine you are on holiday. Write a short message to a friend: where you are and what people are doing.', uz: "Ta'tildasiz deb tasavvur qiling. Do'stingizga xabar yozing: qayerdasiz, atrofda nima bo'lyapti.", min: 50 },
+    speaking: { prompt: 'Describe what your family members are probably doing right now.', uz: "Hozir oila a'zolaringiz nima qilayotgani haqida gapiring.", questions: ['What are you doing at the moment?', 'What do you usually do at this time?', 'What is your best friend doing now?'] },
+    sources: ['cefr', 'egp', 'evp', 'learnEnglish'], extra,
+  }),
+  lesson({
+    key: 'elementary-02', title: 'Last weekend', topic: 'Past events', cefr: 'A2',
+    grammar: 'Past Simple: regular & irregular verbs',
+    grammarNote: "O'tgan zamon: to'g'ri fe'llarga -ed qo'shiladi (play → played, visit → visited). Noto'g'ri fe'llarni yodlash kerak: go → went, see → saw, have → had, eat → ate. Inkor va savol: didn't + oddiy fe'l (I didn't go), Did you go?",
+    examples: ['I visited my grandparents last Sunday.', 'We went to the cinema.', "She didn't see the film."],
+    vocab: [['yesterday', 'kecha', 'I called you yesterday.'], ['last week', "o'tgan hafta", 'We moved last week.'], ['visit', 'tashrif buyurmoq', 'We visited Khiva.'], ['ago', 'oldin', 'I started English two months ago.'], ['enjoy', 'zavqlanmoq', 'Did you enjoy the party?'], ['tired', 'charchagan', 'I was very tired after work.']],
+    reading: {
+      title: 'A trip to Samarkand',
+      text: `Last weekend my family and I went to Samarkand by the Afrosiyob train. The journey took only two hours. First, we visited the Registan. It was amazing! Then we had lunch in a traditional restaurant and ate Samarkand plov. In the afternoon we saw the Gur-e Amir mausoleum. In the evening we were very tired, but happy. We didn't want to go home!`,
+      q: [['How did they travel to Samarkand?', ['by car', 'by plane', 'by train', 'by bus'], 2], ['What did they do first?', ['had lunch', 'visited the Registan', 'saw Gur-e Amir', 'went shopping'], 1], ['How did they feel in the evening?', ['bored', 'tired but happy', 'angry', 'hungry'], 1]],
+    },
+    listening: {
+      script: `Aziza: Hi Rustam! How was your weekend? Rustam: It was great, thanks. On Saturday I played football with my friends and on Sunday I watched a film at the cinema. Aziza: What film did you see? Rustam: A comedy. It was very funny. What about you? Aziza: I stayed at home. I had a cold.`,
+      q: [['What did Rustam do on Saturday?', ['watched a film', 'played football', 'stayed at home', 'visited friends'], 1], ['What kind of film did he see?', ['a horror film', 'a cartoon', 'a comedy', 'a drama'], 2], ['Why did Aziza stay at home?', ['She was busy.', 'She had a cold.', 'It was raining.', 'She had no money.'], 1]],
+    },
+    writing: { prompt: 'Write about your last weekend or a memorable trip. Use the past simple.', uz: "O'tgan dam olish kuningiz yoki esda qolarli safaringiz haqida yozing.", min: 60, tips: ['first, then, after that, in the end'] },
+    speaking: { prompt: 'Tell about what you did yesterday.', uz: 'Kecha nima qilganingizni gapirib bering.', questions: ['What did you do last weekend?', 'Where did you go on your last holiday?', 'What did you eat yesterday?'] },
+    sources: ['cefr', 'egp', 'evp', 'coreInventory'], extra,
+  }),
+  lesson({
+    key: 'elementary-03', title: 'Shopping', topic: 'Shopping & prices', cefr: 'A2',
+    grammar: 'How much / How many; countable & uncountable nouns',
+    grammarNote: "How many — sanaladigan otlar uchun (How many apples?), How much — sanalmaydigan otlar va narx uchun (How much water? How much is it?). some — darak gapda, any — inkor va savolda: I have some milk. Do you have any eggs?",
+    examples: ['How much is this jacket?', 'How many eggs do we need?', "We don't have any sugar."],
+    vocab: [['price', 'narx', 'The price is too high.'], ['cheap', 'arzon', 'This bag is cheap.'], ['expensive', 'qimmat', 'Phones are expensive.'], ['size', "o'lcham", 'What size are you?'], ['try on', 'kiyib ko\'rmoq', 'Can I try on this coat?'], ['receipt', 'chek', 'Can I have the receipt, please?']],
+    reading: {
+      title: 'Shopping lists',
+      text: `On Saturday Nigora went to Korzinka with a shopping list. She needed a kilo of tomatoes, some cheese, six eggs and two bottles of water. Tomatoes were cheap — only 12,000 sum a kilo. But cheese was expensive. She didn't buy any meat because there was some in the fridge. In total she spent 95,000 sum.`,
+      q: [['How many eggs did Nigora need?', ['two', 'six', 'ten', 'twelve'], 1], ['What was expensive?', ['tomatoes', 'water', 'cheese', 'eggs'], 2], ["Why didn't she buy meat?", ['It was expensive.', 'There was some at home.', "She doesn't eat meat.", 'The shop had none.'], 1]],
+    },
+    listening: {
+      script: `Assistant: Can I help you? Customer: Yes, I'm looking for a jacket. Assistant: What size are you? Customer: Medium. Assistant: How about this black one? Customer: Can I try it on? Assistant: Of course. The changing rooms are over there. Customer: It's perfect. How much is it? Assistant: It's 350,000 sum. Customer: OK, I'll take it. Can I pay by card?`,
+      q: [['What is the customer looking for?', ['shoes', 'a jacket', 'a shirt', 'a bag'], 1], ['What size is the customer?', ['small', 'medium', 'large', 'extra large'], 1], ['How will the customer pay?', ['by card', 'in cash', 'by phone', "He doesn't buy it."], 0]],
+    },
+    writing: { prompt: 'Write a dialogue between a shop assistant and a customer.', uz: "Sotuvchi va xaridor o'rtasidagi suhbatni yozing.", min: 60 },
+    speaking: { prompt: 'Talk about where and how you like to shop.', uz: "Qayerda va qanday xarid qilishni yoqtirasiz?", questions: ['Do you like shopping?', 'Do you prefer shopping online or in shops?', 'What was the last thing you bought?'] },
+    sources: ['cefr', 'egp', 'evp', 'cambridge'], extra,
+  }),
+  lesson({
+    key: 'elementary-04', title: 'Bigger, better, the best', topic: 'Comparing things', cefr: 'A2',
+    grammar: 'Comparatives and superlatives',
+    grammarNote: "Qisqa sifatlar: tall → taller → the tallest. Uzun sifatlar: beautiful → more beautiful → the most beautiful. Noto'g'ri: good → better → the best, bad → worse → the worst. Taqqoslashda 'than' ishlatiladi: Tashkent is bigger than Bukhara.",
+    examples: ['My brother is older than me.', 'This is the most interesting book.', 'Today is worse than yesterday.'],
+    vocab: [['crowded', 'gavjum', 'The metro is crowded in the morning.'], ['quiet', 'sokin, tinch', 'Villages are quieter than cities.'], ['modern', 'zamonaviy', 'Tashkent has many modern buildings.'], ['ancient', 'qadimiy', 'Bukhara is an ancient city.'], ['population', 'aholi', 'Tashkent has the biggest population.'], ['compare', 'solishtirmoq', 'Let\'s compare these two phones.']],
+    reading: {
+      title: 'City or village?',
+      text: `My cousin lives in a village near Andijan and I live in Tashkent. Life in the city is faster and more exciting. There are more shops, cafés and universities. But the city is also noisier and more crowded than the village. The air in the village is cleaner and people are friendlier. For me, the best place is the city, but my cousin thinks the village is the most beautiful place in the world.`,
+      q: [['Where does the writer live?', ['in a village', 'in Andijan', 'in Tashkent', 'in Bukhara'], 2], ['What is better in the village?', ['more shops', 'cleaner air', 'more universities', 'faster life'], 1], ['What does the cousin think?', ['The city is the best.', 'The village is the most beautiful place.', 'Both are bad.', 'He wants to move.'], 1]],
+    },
+    listening: {
+      script: `Salesman: This phone is cheaper, but that one is better. Customer: Why is it better? Salesman: It has a bigger screen and the camera is the best in our shop. Customer: Is it heavier? Salesman: No, it's lighter. But it's more expensive — 4 million sum. Customer: Hmm, I'll take the cheaper one.`,
+      q: [['Which phone has a bigger screen?', ['the cheaper one', 'the better one', 'both', 'neither'], 1], ['Is the better phone heavier?', ["Yes", "No, it's lighter", 'The same', 'We don\'t know'], 1], ['Which phone does the customer buy?', ['the better one', 'the cheaper one', 'none', 'both'], 1]],
+    },
+    writing: { prompt: 'Compare two cities or two places you know.', uz: "O'zingiz bilgan ikki shahar yoki joyni solishtiring.", min: 60 },
+    speaking: { prompt: 'Compare yourself with a member of your family.', uz: "O'zingizni oila a'zolaringizdan biri bilan solishtiring.", questions: ['Who is the oldest in your family?', 'Is your city bigger than your parents\' hometown?', 'What is the best season? Why?'] },
+    sources: ['cefr', 'egp', 'evp'], extra,
+  }),
+  lesson({
+    key: 'elementary-05', title: 'Weather and clothes', topic: 'Weather & clothes', cefr: 'A2',
+    grammar: 'Adverbs of frequency: always, usually, often, sometimes, never',
+    grammarNote: "Takrorlanish ravishlari odatda asosiy fe'ldan oldin, lekin 'to be'dan keyin turadi: I always wear a coat in winter. It is often cold in January. Tartib: always (100%) > usually > often > sometimes > rarely > never (0%).",
+    examples: ['It never snows in summer.', 'I usually wear jeans.', 'It is sometimes windy in spring.'],
+    vocab: [['sunny', 'quyoshli', "It's sunny today."], ['cloudy', 'bulutli', 'Yesterday it was cloudy.'], ['freezing', 'qahraton sovuq', "It's freezing outside!"], ['coat', 'palto', 'Put on your coat.'], ['umbrella', 'soyabon', "Don't forget your umbrella."], ['season', 'fasl', 'Spring is my favourite season.']],
+    reading: {
+      title: 'Seasons in Uzbekistan',
+      text: `Uzbekistan has four seasons. Summer is very hot and dry. The temperature is often above 40 degrees, so people usually wear light clothes and hats. Autumn is warm and pleasant. Winter is cold, and it sometimes snows in December and January. Spring is the most beautiful season — the trees are green and it often rains. It never snows in summer, of course!`,
+      q: [['What is summer like?', ['cold and wet', 'hot and dry', 'warm and rainy', 'snowy'], 1], ['When does it sometimes snow?', ['in spring', 'in October', 'in December and January', 'in summer'], 2], ['Which season does the writer call the most beautiful?', ['summer', 'autumn', 'winter', 'spring'], 3]],
+    },
+    listening: {
+      script: `Good morning! Here is the weather for today. In Tashkent it will be cloudy in the morning, but sunny in the afternoon, with a temperature of 18 degrees. In Samarkand it will rain all day, so take your umbrella. In Nukus it will be windy and cold — only 8 degrees. Have a nice day!`,
+      q: [['What will the weather be like in Tashkent in the afternoon?', ['rainy', 'sunny', 'snowy', 'windy'], 1], ['Where should you take an umbrella?', ['Tashkent', 'Samarkand', 'Nukus', 'Bukhara'], 1], ['What is the temperature in Nukus?', ['18 degrees', '8 degrees', '12 degrees', '0 degrees'], 1]],
+    },
+    writing: { prompt: 'Describe the weather in your city in different seasons and what you usually wear.', uz: "Shahringizdagi fasllar va siz kiyadigan kiyimlar haqida yozing.", min: 60 },
+    speaking: { prompt: 'Talk about your favourite season and why you like it.', uz: "Sevimli faslingiz haqida gapiring.", questions: ['What is the weather like today?', 'What do you usually wear in winter?', 'What do you often do in summer?'] },
+    sources: ['cefr', 'egp', 'evp'], extra,
+  }),
+  lesson({
+    key: 'elementary-06', title: 'Future plans', topic: 'Plans & intentions', cefr: 'A2',
+    grammar: 'be going to for plans; will for quick decisions',
+    grammarNote: "be going to — oldindan rejalashtirilgan ish: I'm going to study medicine. will — gapirayotgan paytda qabul qilingan qaror yoki taxmin: It's cold. I'll close the window. Savol: Are you going to travel? What will you do?",
+    examples: ["I'm going to visit my aunt next week.", "We're going to buy a new car.", "I'm tired. I think I'll go to bed."],
+    vocab: [['plan', 'reja', 'What are your plans for the summer?'], ['tomorrow', 'ertaga', "I'm going to call her tomorrow."], ['next year', 'keyingi yil', "She's going to start university next year."], ['save money', "pul yig'moq", "I'm saving money for a laptop."], ['abroad', 'chet elda', 'He wants to study abroad.'], ['dream', 'orzu', 'My dream is to visit Japan.']],
+    reading: {
+      title: 'Summer plans',
+      text: `School finishes next week and everyone in our class has plans. Doniyor is going to work in his uncle's shop because he wants to save money for a new phone. Sabina is going to visit her grandparents in Khorezm. I'm going to take an English course every morning, because I'm going to take the IELTS exam next year. In August we're all going to go camping in the mountains near Chimgan.`,
+      q: [['Why is Doniyor going to work?', ['to help his uncle', 'to save money for a phone', 'to learn English', 'to travel'], 1], ['Where is Sabina going?', ['to Chimgan', 'to Khorezm', 'to Tashkent', 'abroad'], 1], ['What are they all going to do in August?', ['take an exam', 'work', 'go camping', 'visit grandparents'], 2]],
+    },
+    listening: {
+      script: `Mother: What are you going to do after university, Jamshid? Jamshid: I'm going to look for a job in IT. I want to be a programmer. Mother: Are you going to stay in Tashkent? Jamshid: Yes, for two years. Then I'm going to study for a master's degree in Korea. Mother: That's a great plan!`,
+      q: [['What job does Jamshid want?', ['teacher', 'doctor', 'programmer', 'engineer'], 2], ['How long is he going to stay in Tashkent?', ['one year', 'two years', 'five years', 'forever'], 1], ['Where is he going to study later?', ['Japan', 'Korea', 'the USA', 'Germany'], 1]],
+    },
+    writing: { prompt: 'Write about your plans for next year and your dreams for the future.', uz: "Keyingi yilgi rejalaringiz va kelajakdagi orzularingiz haqida yozing.", min: 70 },
+    speaking: { prompt: 'Talk about your plans for the next holiday.', uz: "Keyingi ta'tilga rejalaringiz haqida gapiring.", questions: ['What are you going to do this weekend?', 'What are your plans for next year?', 'Where are you going to travel in the future?'] },
+    sources: ['cefr', 'egp', 'evp', 'coreInventory'], extra,
+  }),
+  lesson({
+    key: 'elementary-07', title: 'At the doctor\'s', topic: 'Health & the body', cefr: 'A2',
+    grammar: 'should / shouldn\'t for advice',
+    grammarNote: "should — maslahat berish uchun: You should drink more water (ko'proq suv ichishingiz kerak). shouldn't — qilmaslik maslahati: You shouldn't eat fast food. Should'dan keyin fe'l oddiy shaklda keladi.",
+    examples: ['You should see a doctor.', "You shouldn't go to school today.", 'Should I take this medicine?'],
+    vocab: [['headache', "bosh og'rig'i", 'I have a terrible headache.'], ['fever', 'isitma', 'She has a high fever.'], ['cough', "yo'tal", 'He has a bad cough.'], ['medicine', 'dori', 'Take this medicine twice a day.'], ['rest', 'dam olmoq', 'You should rest for a few days.'], ['healthy', "sog'lom", 'Fruit is healthy.']],
+    reading: {
+      title: 'Tips for a healthy life',
+      text: `Do you want to be healthy? Here are some simple tips. You should sleep for seven or eight hours every night. You should drink a lot of water and eat fruit and vegetables every day. You shouldn't eat too much sugar or fast food. You should walk or do sport for at least thirty minutes a day. And you shouldn't look at your phone before bed — it's bad for your sleep!`,
+      q: [['How many hours should you sleep?', ['5–6', '7–8', '9–10', '4'], 1], ['What shouldn\'t you eat too much of?', ['vegetables', 'fruit', 'sugar and fast food', 'bread'], 2], ['Why shouldn\'t you use your phone before bed?', ["It's expensive.", "It's bad for your sleep.", "It's bad for your eyes only.", 'It wastes time.'], 1]],
+    },
+    listening: {
+      script: `Doctor: Good morning. What's the matter? Patient: I have a headache and a sore throat. Doctor: Do you have a fever? Patient: Yes, a little. 37.8. Doctor: I think it's a cold. You should stay at home for three days and drink hot tea with lemon. Take this medicine twice a day. You shouldn't go to work. Patient: Thank you, doctor.`,
+      q: [["What's the patient's problem?", ['a stomachache', 'a headache and sore throat', 'a broken arm', 'toothache'], 1], ['How many days should the patient stay at home?', ['one', 'two', 'three', 'seven'], 2], ['How often should the patient take the medicine?', ['once a day', 'twice a day', 'three times a day', 'every hour'], 1]],
+    },
+    writing: { prompt: 'Your friend is always tired. Write an email with advice using should / shouldn\'t.', uz: "Do'stingiz doim charchaydi. Unga maslahatlar bilan email yozing.", min: 70 },
+    speaking: { prompt: 'Give advice to someone who wants to be healthier.', uz: "Sog'lomroq bo'lishni istagan odamga maslahat bering.", questions: ['What do you do to stay healthy?', 'What should people do when they have a cold?', 'Do you think you sleep enough?'] },
+    sources: ['cefr', 'egp', 'evp'], extra,
+  }),
+  lesson({
+    key: 'elementary-08', title: 'Have you ever...?', topic: 'Life experiences', cefr: 'A2',
+    grammar: 'Present Perfect for experiences (ever / never)',
+    grammarNote: "Present Perfect (have/has + V3) — hayotdagi tajriba, vaqt aniq emas: I have visited Turkey. Have you ever eaten sushi? — Yes, I have / No, I haven't. I've never been to London. Aniq vaqt bo'lsa (last year, in 2020) Past Simple ishlatiladi.",
+    examples: ['I have never flown on a plane.', 'Have you ever met a famous person?', 'She has been to Dubai twice.'],
+    vocab: [['ever', 'hech (qachondir)', 'Have you ever been to Khiva?'], ['been to', 'borgan (bo\'lgan)', "I've been to Moscow."], ['experience', 'tajriba', 'It was a great experience.'], ['famous', 'mashhur', 'Have you ever met anyone famous?'], ['try', 'tatib ko\'rmoq, urinmoq', "I've never tried Korean food."], ['once', 'bir marta', "I've been there once."]],
+    reading: {
+      title: 'Adventurous Akbar',
+      text: `Akbar is only 25, but he has had many adventures. He has visited twelve countries. He has climbed the highest mountain in Uzbekistan and he has swum in three different seas. He has tried snake soup in China! But there is one thing he has never done: he has never been on a plane. He always travels by train, bus or car. "I'm afraid of flying," he says.`,
+      q: [['How many countries has Akbar visited?', ['three', 'twelve', 'twenty-five', 'two'], 1], ['What unusual food has he tried?', ['horse meat', 'snake soup', 'insects', 'sushi'], 1], ['What has he never done?', ['climbed a mountain', 'swum in a sea', 'been on a plane', 'travelled by train'], 2]],
+    },
+    listening: {
+      script: `A: Have you ever been to Europe? B: Yes, I have. I've been to Germany and Italy. A: Wow! When did you go to Italy? B: I went there in 2023 with my sister. A: Have you ever seen the Colosseum? B: Yes! It was amazing. Have you ever travelled abroad? A: No, I haven't. But I'm going to go to Turkey next summer.`,
+      q: [['Which countries has B been to?', ['France and Spain', 'Germany and Italy', 'Turkey and Italy', 'only Germany'], 1], ['When did B go to Italy?', ['2021', '2023', '2024', 'last month'], 1], ['Has A ever travelled abroad?', ['Yes, to Turkey.', "No, A hasn't.", 'Yes, many times.', 'Yes, to Italy.'], 1]],
+    },
+    writing: { prompt: 'Write about interesting things you have done and things you have never done.', uz: "Qilgan qiziqarli ishlaringiz va hech qachon qilmagan ishlaringiz haqida yozing.", min: 70 },
+    speaking: { prompt: 'Ask and answer "Have you ever...?" questions about yourself.', uz: '"Have you ever...?" savollariga o\'zingiz haqingizda javob bering.', questions: ['Have you ever been abroad?', 'Have you ever eaten something unusual?', 'What is the most interesting place you have visited?'] },
+    sources: ['cefr', 'egp', 'evp', 'cambridge'], extra,
+  }),
+];

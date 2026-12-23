@@ -1,0 +1,162 @@
+import { lesson } from './helpers.js';
+
+const extraA1 = [
+  { title: 'LearnEnglish — A1 grammar', url: 'https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar' },
+  { title: 'BBC Learning English — Pronunciation', url: 'https://www.bbc.co.uk/learningenglish' },
+];
+
+export default [
+  lesson({
+    key: 'beginner-01', title: 'Hello! Nice to meet you', topic: 'Greetings & introductions', cefr: 'Pre-A1',
+    grammar: 'Verb "to be": I am / You are / He is',
+    grammarNote: "\"to be\" fe'li o'zbek tilidagi \"-man, -san, -dir\" qo'shimchalariga o'xshaydi. I → am, he/she/it → is, you/we/they → are. Qisqartma: I'm, you're, he's.",
+    examples: ["I am Aziz. → Men Azizman.", "She is a teacher. → U o'qituvchi.", "We are from Uzbekistan. → Biz O'zbekistondanmiz."],
+    vocab: [['hello', 'salom', 'Hello, my name is Malika.'], ['name', 'ism', 'What is your name?'], ['nice', 'yoqimli', 'Nice to meet you!'], ['meet', 'tanishmoq, uchrashmoq', 'Nice to meet you, too.'], ['from', '-dan (qayerdan)', 'I am from Tashkent.'], ['teacher', "o'qituvchi", 'My teacher is very kind.']],
+    reading: {
+      title: 'A new student',
+      text: `Hello! My name is Dilnoza. I am 17 years old. I am from Bukhara. I am a student. This is my friend. His name is Jasur. He is from Tashkent. He is 18. We are in the same English class. Our teacher is Mrs. Brown. She is from London.`,
+      q: [['Where is Dilnoza from?', ['Tashkent', 'Bukhara', 'London', 'Samarkand'], 1], ['How old is Jasur?', ['17', '16', '18', '19'], 2], ['Who is Mrs. Brown?', ['a student', 'a doctor', 'a teacher', "Jasur's sister"], 2]],
+    },
+    listening: {
+      title: 'At the language centre',
+      script: `A: Hello! I'm Kamola. What's your name? B: Hi, Kamola. I'm Timur. Nice to meet you. A: Nice to meet you, too. Where are you from, Timur? B: I'm from Namangan. And you? A: I'm from Fergana. Are you a new student? B: Yes, I am.`,
+      q: [["What is the boy's name?", ['Kamola', 'Timur', 'Tom', 'Jasur'], 1], ['Where is Kamola from?', ['Namangan', 'Fergana', 'Andijan', 'Tashkent'], 1], ['Is Timur a new student?', ['Yes, he is.', "No, he isn't.", "We don't know.", 'He is a teacher.'], 0]],
+    },
+    writing: { prompt: 'Write about yourself: your name, age, city and job/study. Use "I am...".', uz: "O'zingiz haqingizda yozing: ism, yosh, shahar va o'qish/ish.", min: 25, tips: ['Har bir gapni bosh harf bilan boshlang', 'I am / I\'m dan foydalaning'] },
+    speaking: { prompt: 'Introduce yourself to the class.', uz: "Guruhga o'zingizni tanishtiring (30–60 soniya).", questions: ['What is your name?', 'How old are you?', 'Where are you from?'], seconds: 60 },
+    sources: ['cefr', 'egp', 'evp', 'learnEnglish'], extra: extraA1,
+  }),
+  lesson({
+    key: 'beginner-02', title: 'My family', topic: 'Family members', cefr: 'A1',
+    grammar: 'Possessive adjectives: my, your, his, her, our, their',
+    grammarNote: "Egalik so'zlari otdan oldin keladi: my (mening), your (sening/sizning), his (uning — erkak), her (uning — ayol), our (bizning), their (ularning).",
+    examples: ['My mother is a doctor.', 'His name is Bobur.', 'Their house is big.'],
+    vocab: [['mother', 'ona', 'My mother is a nurse.'], ['father', 'ota', 'His father is tall.'], ['brother', 'aka/uka', 'I have one brother.'], ['sister', 'opa/singil', 'Her sister is a student.'], ['grandmother', 'buvi', 'Our grandmother lives with us.'], ['family', 'oila', 'This is my family.']],
+    reading: {
+      title: "Sardor's family",
+      text: `This is Sardor's family. His father is Akmal. He is a driver. His mother is Nodira. She is a doctor. Sardor has one sister and one brother. His sister's name is Madina. She is 10. His brother is Ulug'bek. He is 20 and he is a university student. Their grandmother lives with them. She is very kind.`,
+      q: [["What is Sardor's mother's job?", ['driver', 'teacher', 'doctor', 'student'], 2], ['How old is Madina?', ['20', '10', '12', '15'], 1], ['Who lives with the family?', ['their grandfather', 'their aunt', 'their grandmother', 'their cousin'], 2]],
+    },
+    listening: {
+      script: `Hi, I'm Lola. There are five people in my family. My father's name is Rustam. He is an engineer. My mother is a teacher. I have two brothers. Their names are Aziz and Anvar. Aziz is 12 and Anvar is 7. I love my family.`,
+      q: [['How many people are in Lola\'s family?', ['four', 'five', 'six', 'three'], 1], ["What is Lola's father's job?", ['teacher', 'doctor', 'engineer', 'driver'], 2], ['How old is Anvar?', ['12', '7', '10', '5'], 1]],
+    },
+    writing: { prompt: 'Write about your family. Who are they? What are their names and jobs?', uz: "Oilangiz haqida yozing: kimlar, ismlari, kasblari.", min: 30 },
+    speaking: { prompt: 'Talk about your family.', uz: 'Oilangiz haqida gapiring.', questions: ['How many people are in your family?', 'What does your father/mother do?', 'Do you have brothers or sisters?'], seconds: 60 },
+    sources: ['cefr', 'egp', 'evp', 'coreInventory'], extra: extraA1,
+  }),
+  lesson({
+    key: 'beginner-03', title: 'Numbers, days and time', topic: 'Numbers & time', cefr: 'A1',
+    grammar: 'What time is it? It\'s ... o\'clock / half past',
+    grammarNote: "Vaqtni aytish: It's seven o'clock (soat 7). It's half past seven (7:30). It's quarter past seven (7:15). It's quarter to eight (7:45). Hafta kunlari doim bosh harf bilan yoziladi: Monday, Tuesday...",
+    examples: ["It's nine o'clock.", "The lesson is on Monday at half past four.", "I get up at seven."],
+    vocab: [['Monday', 'dushanba', 'I have English on Monday.'], ['weekend', 'dam olish kunlari', 'I relax at the weekend.'], ['morning', 'ertalab', 'I study in the morning.'], ['o\'clock', 'soat (aniq)', "It's six o'clock."], ['half past', 'yarim (…dan o\'tdi)', "It's half past two."], ['today', 'bugun', 'Today is Friday.']],
+    reading: {
+      title: "Anvar's week",
+      text: `Anvar is a student. On Monday, Wednesday and Friday he has English lessons. The lessons start at half past four and finish at six o'clock. On Tuesday and Thursday he plays football. On Saturday he helps his father at the shop. Sunday is his favourite day. He sleeps late and watches films with his family.`,
+      q: [['When does Anvar have English?', ['Tuesday and Thursday', 'Monday, Wednesday and Friday', 'Every day', 'Saturday'], 1], ['What time do the lessons start?', ['4:00', '4:30', '6:00', '5:30'], 1], ['What does he do on Saturday?', ['plays football', 'sleeps late', 'helps his father', 'watches films'], 2]],
+    },
+    listening: {
+      script: `Receptionist: Good afternoon, English Centre. Student: Hello. When is the beginner class? Receptionist: It's on Tuesday and Thursday. Student: What time? Receptionist: At quarter past five. Student: And how long is the lesson? Receptionist: Ninety minutes. Student: Great, thank you!`,
+      q: [['What days is the class?', ['Monday and Wednesday', 'Tuesday and Thursday', 'Friday', 'Saturday and Sunday'], 1], ['What time is the class?', ['5:15', '5:45', '5:00', '4:15'], 0], ['How long is the lesson?', ['60 minutes', '45 minutes', '90 minutes', '2 hours'], 2]],
+    },
+    writing: { prompt: 'Write about your week. What do you do every day?', uz: 'Haftangiz haqida yozing: har kuni nima qilasiz?', min: 30 },
+    speaking: { prompt: 'Describe your favourite day of the week.', uz: "Haftaning eng sevimli kuningiz haqida gapiring.", questions: ['What is your favourite day?', 'What time do you get up?', 'What do you do at the weekend?'] },
+    sources: ['cefr', 'egp', 'evp'], extra: extraA1,
+  }),
+  lesson({
+    key: 'beginner-04', title: 'My daily routine', topic: 'Daily routines', cefr: 'A1',
+    grammar: 'Present Simple (I work / He works)',
+    grammarNote: "Present Simple doimiy, har kungi ishlar uchun ishlatiladi. He/She/It bilan fe'lga -s qo'shiladi: I work → he works, I go → she goes. Inkor: I don't work, he doesn't work.",
+    examples: ['I get up at 7.', 'She goes to school by bus.', "He doesn't drink coffee."],
+    vocab: [['get up', "o'rnidan turmoq", 'I get up at 6:30.'], ['breakfast', 'nonushta', 'I have breakfast at 7.'], ['go to work', 'ishga bormoq', 'My father goes to work by car.'], ['usually', 'odatda', 'I usually walk to school.'], ['never', 'hech qachon', 'She never eats meat.'], ['go to bed', 'uxlagani yotmoq', 'I go to bed at 11.']],
+    reading: {
+      title: 'A day in the life of a doctor',
+      text: `Zarina is a doctor. She gets up at six o'clock every day. She has breakfast with her children and then she drives to the hospital. She starts work at eight. She usually has lunch at the hospital. She finishes work at five and goes home. In the evening she cooks dinner and reads books. She never watches TV. She goes to bed at ten.`,
+      q: [['What time does Zarina get up?', ['5:00', '6:00', '7:00', '8:00'], 1], ['How does she go to work?', ['by bus', 'on foot', 'by car', 'by metro'], 2], ['What does she never do?', ['read books', 'cook dinner', 'watch TV', 'have breakfast'], 2]],
+    },
+    listening: {
+      script: `My name is Otabek and I'm a taxi driver. I work at night. I start work at eight in the evening and I finish at four in the morning. I go to bed at five and I get up at one in the afternoon. I have breakfast at two! In the afternoon I go to the gym.`,
+      q: [['What is Otabek\'s job?', ['doctor', 'taxi driver', 'teacher', 'cook'], 1], ['When does he finish work?', ['at 8 pm', 'at 4 am', 'at 5 am', 'at 1 pm'], 1], ['What does he do in the afternoon?', ['sleeps', 'works', 'goes to the gym', 'cooks'], 2]],
+    },
+    writing: { prompt: 'Describe your typical day from morning to night.', uz: "Odatiy kuningizni ertalabdan kechgacha tasvirlab bering.", min: 40, tips: ['first, then, after that, finally so\'zlaridan foydalaning'] },
+    speaking: { prompt: 'Talk about your daily routine.', uz: 'Kundalik tartibingiz haqida gapiring.', questions: ['What time do you get up?', 'What do you usually have for breakfast?', 'What do you do in the evening?'] },
+    sources: ['cefr', 'egp', 'evp', 'coreInventory'], extra: extraA1,
+  }),
+  lesson({
+    key: 'beginner-05', title: 'Food I like', topic: 'Food & drinks', cefr: 'A1',
+    grammar: 'like / don\'t like + noun; a / an / some',
+    grammarNote: "Yoqtirish: I like apples. I don't like fish. Does she like rice? Sanaladigan birlik otdan oldin a/an (an — unli tovush oldidan: an apple), sanalmaydigan otlar bilan some: some water, some bread.",
+    examples: ['I like plov.', "She doesn't like milk.", 'I want an apple and some tea.'],
+    vocab: [['bread', 'non', 'We eat bread every day.'], ['rice', 'guruch', 'Plov is made with rice.'], ['vegetables', 'sabzavotlar', 'Vegetables are healthy.'], ['delicious', 'mazali', 'This soup is delicious!'], ['hungry', 'och (qorni)', "I'm hungry. Let's eat."], ['meal', 'ovqat (taom)', 'Breakfast is my favourite meal.']],
+    reading: {
+      title: 'Uzbek food',
+      text: `People in Uzbekistan love food. The most famous dish is plov. It has rice, meat, carrots and onions. People cook it for weddings and holidays. Uzbek people also like samsa, shashlik and lagman. We drink a lot of green tea. In summer we eat watermelons and melons. Uzbek bread, called non, is round and very delicious.`,
+      q: [['What is in plov?', ['rice, meat, carrots, onions', 'only rice', 'fish and rice', 'potatoes and meat'], 0], ['What do people drink a lot of?', ['coffee', 'juice', 'green tea', 'milk'], 2], ['What shape is Uzbek bread?', ['square', 'round', 'long', 'small'], 1]],
+    },
+    listening: {
+      script: `Waiter: Hello! What would you like? Customer: I'd like a bowl of lagman, please. Waiter: Anything to drink? Customer: Some green tea, please. Waiter: Would you like some bread? Customer: Yes, please. And a salad. Waiter: OK. That's forty-five thousand sum.`,
+      q: [['What food does the customer order?', ['plov', 'lagman', 'samsa', 'shashlik'], 1], ['What does the customer drink?', ['black tea', 'coffee', 'water', 'green tea'], 3], ['How much is it?', ['40,000 sum', '45,000 sum', '54,000 sum', '15,000 sum'], 1]],
+    },
+    writing: { prompt: 'Write about the food you like and don\'t like.', uz: "Qaysi ovqatlarni yoqtirasiz va yoqtirmaysiz? Yozing.", min: 35 },
+    speaking: { prompt: 'Describe your favourite dish.', uz: "Sevimli taomingizni tasvirlab bering.", questions: ['What is your favourite food?', 'Who cooks in your family?', 'What do you usually eat for lunch?'] },
+    sources: ['cefr', 'egp', 'evp'], extra: extraA1,
+  }),
+  lesson({
+    key: 'beginner-06', title: 'My home', topic: 'House & furniture', cefr: 'A1',
+    grammar: 'There is / There are; prepositions of place (in, on, under, next to)',
+    grammarNote: "There is — birlik uchun (There is a sofa), There are — ko'plik uchun (There are two chairs). Joy predloglari: in (ichida), on (ustida), under (tagida), next to (yonida), between (orasida).",
+    examples: ['There is a table in the kitchen.', 'There are three bedrooms.', 'The cat is under the bed.'],
+    vocab: [['kitchen', 'oshxona', 'My mother is in the kitchen.'], ['bedroom', 'yotoqxona', 'My bedroom is small.'], ['sofa', 'divan', 'There is a sofa in the living room.'], ['window', 'deraza', 'Open the window, please.'], ['upstairs', 'yuqori qavatda', 'The bathroom is upstairs.'], ['garden', "bog', hovli", 'We have a big garden.']],
+    reading: {
+      title: 'Our new flat',
+      text: `We have a new flat in Chilonzor. It is on the fifth floor. There are three rooms: a living room and two bedrooms. There is a big sofa and a TV in the living room. The kitchen is small but nice. There is a fridge next to the window. There isn't a garden, but there is a balcony with lots of flowers.`,
+      q: [['Which floor is the flat on?', ['third', 'fifth', 'first', 'ninth'], 1], ['How many bedrooms are there?', ['one', 'two', 'three', 'four'], 1], ['Where is the fridge?', ['in the bedroom', 'next to the window', 'on the balcony', 'under the TV'], 1]],
+    },
+    listening: {
+      script: `Mum: Rayhona, where is my phone? Rayhona: Is it on the table in the kitchen? Mum: No, it isn't. Rayhona: Look in your bag. Mum: It isn't there. Rayhona: Oh, here it is! It's under the sofa in the living room.`,
+      q: [['What is Mum looking for?', ['her bag', 'her keys', 'her phone', 'her book'], 2], ['Where is it?', ['on the table', 'in her bag', 'under the sofa', 'in the kitchen'], 2], ['Which room is it in?', ['kitchen', 'bedroom', 'living room', 'bathroom'], 2]],
+    },
+    writing: { prompt: 'Describe your house or flat. Use "there is / there are".', uz: "Uyingizni tasvirlab bering: xonalar, jihozlar.", min: 40 },
+    speaking: { prompt: 'Describe your room.', uz: 'Xonangizni tasvirlab bering.', questions: ['Do you live in a house or a flat?', 'How many rooms are there?', 'What is in your room?'] },
+    sources: ['cefr', 'egp', 'evp', 'coreInventory'], extra: extraA1,
+  }),
+  lesson({
+    key: 'beginner-07', title: 'I can swim!', topic: 'Abilities & hobbies', cefr: 'A1',
+    grammar: 'can / can\'t for ability',
+    grammarNote: "can — qila olmoq. Barcha shaxslar uchun bir xil: I can, he can (he cans emas!). Inkor: can't. Savol: Can you swim? — Yes, I can / No, I can't. Can'dan keyin fe'l oddiy shaklda: She can speak English.",
+    examples: ['I can play the piano.', "My brother can't swim.", 'Can you ride a bike?'],
+    vocab: [['swim', 'suzmoq', 'I can swim very well.'], ['draw', 'rasm chizmoq', 'She can draw animals.'], ['ride a bike', 'velosiped haymoq', 'Can you ride a bike?'], ['cook', 'ovqat pishirmoq', 'My father can cook plov.'], ['play chess', "shaxmat o'ynamoq", 'We play chess on Sundays.'], ['hobby', 'qiziqish, xobbi', 'My hobby is photography.']],
+    reading: {
+      title: 'Talented friends',
+      text: `My friends are very talented. Shahzoda can sing beautifully and she can play the guitar. Bekzod can't sing, but he can play football very well. He is in the school team. Nilufar can speak three languages: Uzbek, Russian and English. And me? I can draw and I can cook! My hobby is drawing pictures of nature.`,
+      q: [['What can Shahzoda do?', ['play football', 'sing and play the guitar', 'draw', 'cook'], 1], ['How many languages can Nilufar speak?', ['two', 'three', 'four', 'one'], 1], ["What is the writer's hobby?", ['singing', 'football', 'drawing', 'reading'], 2]],
+    },
+    listening: {
+      script: `Interviewer: Can you speak English? Alisher: Yes, I can. I can speak English and Russian. Interviewer: Can you use a computer? Alisher: Yes, of course. Interviewer: Can you drive? Alisher: No, I can't. But I can ride a bike. Interviewer: Good. Can you work on Saturdays? Alisher: Yes, I can.`,
+      q: [['What languages can Alisher speak?', ['English and Uzbek only', 'English and Russian', 'only Russian', 'German'], 1], ['Can he drive?', ['Yes, he can.', "No, he can't.", 'He can drive a bus.', 'We don\'t know.'], 1], ['Can he work on Saturdays?', ['Yes', 'No', 'Only in the morning', "He doesn't say"], 0]],
+    },
+    writing: { prompt: 'What can you do? What can\'t you do? Write about your abilities and hobbies.', uz: 'Nimalarni qila olasiz va qila olmaysiz? Xobbilaringiz haqida yozing.', min: 40 },
+    speaking: { prompt: 'Talk about your hobbies and talents.', uz: "Qiziqishlaringiz va qobiliyatlaringiz haqida gapiring.", questions: ['What can you do well?', "What can't you do?", 'What is your hobby?'] },
+    sources: ['cefr', 'egp', 'evp'], extra: extraA1,
+  }),
+  lesson({
+    key: 'beginner-08', title: 'In the city', topic: 'Places in town & directions', cefr: 'A1',
+    grammar: 'Imperatives: Go straight, Turn left',
+    grammarNote: "Buyruq gap fe'lning oddiy shakli bilan boshlanadi: Go straight (to'g'ri yuring), Turn left/right (chapga/o'ngga buriling), Don't cross here (bu yerdan o'tmang). Joy so'rash: Excuse me, where is the bank?",
+    examples: ['Go straight on.', 'Turn right at the bank.', "It's opposite the park."],
+    vocab: [['bank', 'bank', 'The bank is next to the post office.'], ['pharmacy', 'dorixona', 'Is there a pharmacy near here?'], ['turn left', 'chapga burilmoq', 'Turn left at the traffic lights.'], ['straight on', "to'g'riga", 'Go straight on for 200 metres.'], ['opposite', "ro'parasida", 'The café is opposite the school.'], ['near', 'yaqinida', 'Is the metro near here?']],
+    reading: {
+      title: 'Welcome to our town',
+      text: `Our town is small but beautiful. In the centre there is a big park with a fountain. Opposite the park there is a museum. The bank is next to the museum. There are two supermarkets and a pharmacy on Navoi Street. The bus station is near the river. There isn't a cinema, but there is a new sports centre.`,
+      q: [['What is in the centre of the town?', ['a museum', 'a park with a fountain', 'a cinema', 'a bank'], 1], ['Where is the bank?', ['opposite the park', 'next to the museum', 'near the river', 'on Navoi Street'], 1], ['Is there a cinema?', ['Yes, there is.', "No, there isn't.", 'There are two.', 'It is new.'], 1]],
+    },
+    listening: {
+      script: `Tourist: Excuse me, where is the post office? Local: Go straight on, then turn left at the traffic lights. The post office is on the right, next to the bank. Tourist: Is it far? Local: No, it's about five minutes on foot. Tourist: Thank you very much! Local: You're welcome.`,
+      q: [['Where does the tourist want to go?', ['the bank', 'the post office', 'the station', 'the hotel'], 1], ['Where should he turn left?', ['at the bank', 'at the traffic lights', 'at the park', 'at the corner shop'], 1], ['How far is it?', ['5 minutes on foot', '15 minutes', '5 kilometres', '2 minutes by bus'], 0]],
+    },
+    writing: { prompt: 'Describe your town or district. What places are there?', uz: "Shahringiz yoki mahallangizni tasvirlab bering.", min: 40 },
+    speaking: { prompt: 'Explain how to get from your home to the nearest shop.', uz: "Uyingizdan eng yaqin do'konga qanday borishni tushuntiring.", questions: ['What is near your house?', 'Is there a park in your town?', 'How do you get to school/work?'] },
+    sources: ['cefr', 'egp', 'evp', 'coreInventory'], extra: extraA1,
+  }),
+];

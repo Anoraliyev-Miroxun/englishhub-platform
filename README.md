@@ -1,98 +1,51 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# EnglishHub — ingliz tilini onlayn o'rganish platformasi
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+O'quv markazlari va o'qituvchilar uchun platforma: o'qituvchi o'z o'quvchilarini masofadan o'qitadi, platforma esa har bir o'quvchiga **har kuni** uning darajasiga mos dars beradi.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+**Darajalar:** Beginner → Elementary → Pre-Intermediate → Intermediate → Pre-IELTS → IELTS
 
-## Description
+## Imkoniyatlar
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+| Rol | Nimalar qila oladi |
+|---|---|
+| **Super admin** | Hammasi + administratorlarni yaratish/boshqarish |
+| **Admin** | O'qituvchi va o'quvchilarni qo'shish, guruhlar, statistika, murojaatlarga javob, e'lonlar |
+| **O'qituvchi** | O'z o'quvchilari, Writing/Speaking tekshirish (baho + izoh), darajani o'zgartirish, o'z darslarini qo'shish, jonli dars, guruhga e'lon, materiallar (manbasi bilan) |
+| **O'quvchi** | Kunlik dars (Reading, Listening, Writing, Speaking + grammatika va lug'at), natijalar, XP/streak/reyting, shaxsiy lug'at va kartochkalar, daraja testi |
 
-## Project setup
+- **Kunlik darslar:** har darajada 8 ta tayyor dars (jami 48). Har kuni bitta yangi dars ochiladi. Reading va Listening avtomatik tekshiriladi; Writing va Speaking (ovoz yozib yuboriladi) o'qituvchiga boradi.
+- **Chatlar (real vaqt, Socket.io):** o'qituvchi ↔ o'quvchi, guruh chati, administratsiyaga murojaat, barcha o'quvchilar uchun umumiy chat. Har bir xabarni bir bosishda tarjima qilish mumkin.
+- **Tarjimon:** 12 til, izohli inglizcha lug'at va talaffuz; dars matnidagi istalgan so'zni bosib tarjimasini ko'rish va lug'atga saqlash.
+- **Jonli darslar:** Jitsi Meet orqali guruh video darslari.
+- **Manbalar:** dars matnlari platforma uchun original yozilgan; daraja, grammatika va IELTS formatlari CEFR, Cambridge English Profile, British Council va IELTS rasmiy manbalariga asoslangan. O'qituvchilar har darsning "Manbalar" bo'limida va "Materiallar → Dastur manbalari" sahifasida ko'radi. O'qituvchi qo'shgan har bir material/dars uchun manba ko'rsatish majburiy.
 
-```bash
-$ npm install
-```
+## Texnologiyalar
 
-## Compile and run the project
+- Backend: Node.js 20, Express, Socket.io, SQLite (better-sqlite3), JWT
+- Frontend: React 19, Vite, Tailwind CSS v4, lucide-react
+
+## Lokal ishga tushirish
 
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+npm run install:all
+cp server/.env.example server/.env   # JWT_SECRET ni o'zgartiring
+npm run build                        # frontendni yig'ish
+npm start                            # http://localhost:4000
 ```
 
-## Run tests
+Ishlab chiqish rejimi: `npm run dev:server` va `npm run dev:client` (http://localhost:5173).
+
+Birinchi ishga tushishda superadmin yaratiladi. `SUPERADMIN_PASSWORD` berilmagan bo'lsa, tasodifiy parol `server/data/superadmin-credentials.txt` fayliga yoziladi. Kirgach parolni Profil sahifasida o'zgartiring.
+
+## Serverga joylash
+
+DNS: `englishhub.adspot.asia` uchun **A yozuvi** → server IP manzili.
+
+Serverda (root):
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+git clone https://github.com/Anoraliyev-Miroxun/englishhub-platform.git /var/www/englishhub
+bash /var/www/englishhub/deploy/setup.sh
 ```
 
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
-
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
-```
-
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
-
-## Resources
-
-Check out a few resources that may come in handy when working with NestJS:
-
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
-
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+Skript Node.js, PM2, Nginx (faqat shu subdomen uchun alohida fayl — boshqa saytlarga tegmaydi) va Let's Encrypt SSL ni sozlaydi. Yangilash uchun shu skriptni qayta ishga tushirish kifoya.

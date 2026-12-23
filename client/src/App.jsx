@@ -1,0 +1,78 @@
+import { Routes, Route, Navigate } from 'react-router-dom';
+import { useAuth } from './lib/auth.jsx';
+import Layout from './components/Layout.jsx';
+import { PageLoader } from './components/ui.jsx';
+import Landing from './pages/Landing.jsx';
+import { Login, Register } from './pages/Auth.jsx';
+import StudentHome from './pages/student/StudentHome.jsx';
+import Course from './pages/student/Course.jsx';
+import LessonPage from './pages/student/LessonPage.jsx';
+import Results from './pages/student/Results.jsx';
+import Words from './pages/student/Words.jsx';
+import Leaderboard from './pages/student/Leaderboard.jsx';
+import Placement from './pages/student/Placement.jsx';
+import Chat from './pages/Chat.jsx';
+import Live from './pages/Live.jsx';
+import Materials from './pages/Materials.jsx';
+import TranslatorPage from './pages/TranslatorPage.jsx';
+import Profile from './pages/Profile.jsx';
+import Announcements from './pages/Announcements.jsx';
+import TeacherHome from './pages/teacher/TeacherHome.jsx';
+import Students from './pages/teacher/Students.jsx';
+import Review from './pages/teacher/Review.jsx';
+import Lessons from './pages/teacher/Lessons.jsx';
+import AdminHome from './pages/admin/AdminHome.jsx';
+import Users from './pages/admin/Users.jsx';
+import Groups from './pages/admin/Groups.jsx';
+
+const Only = ({ roles, children }) => {
+  const { user } = useAuth();
+  return roles.includes(user.role) ? children : <Navigate to="/" replace />;
+};
+
+export default function App() {
+  const { user, loading } = useAuth();
+  if (loading) return <div className="flex h-full items-center justify-center"><PageLoader /></div>;
+
+  if (!user)
+    return (
+      <Routes>
+        <Route path="/" element={<Landing />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="*" element={<Navigate to="/login" replace />} />
+      </Routes>
+    );
+
+  const home = { student: <StudentHome />, teacher: <TeacherHome />, admin: <AdminHome />, superadmin: <AdminHome /> }[user.role];
+  const staff = ['teacher', 'admin', 'superadmin'];
+  const admins = ['admin', 'superadmin'];
+
+  return (
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={home} />
+        <Route path="course" element={<Only roles={['student']}><Course /></Only>} />
+        <Route path="lesson/:id" element={<LessonPage />} />
+        <Route path="results" element={<Only roles={['student']}><Results /></Only>} />
+        <Route path="words" element={<Words />} />
+        <Route path="placement" element={<Placement />} />
+        <Route path="leaderboard" element={<Leaderboard />} />
+        <Route path="chat" element={<Chat />} />
+        <Route path="live" element={<Live />} />
+        <Route path="materials" element={<Materials />} />
+        <Route path="translator" element={<TranslatorPage />} />
+        <Route path="profile" element={<Profile />} />
+        <Route path="announcements" element={<Only roles={staff}><Announcements /></Only>} />
+        <Route path="students" element={<Only roles={staff}><Students /></Only>} />
+        <Route path="review" element={<Only roles={staff}><Review /></Only>} />
+        <Route path="lessons" element={<Only roles={staff}><Lessons /></Only>} />
+        <Route path="users" element={<Only roles={admins}><Users /></Only>} />
+        <Route path="groups" element={<Only roles={admins}><Groups /></Only>} />
+        <Route path="login" element={<Navigate to="/" replace />} />
+        <Route path="register" element={<Navigate to="/" replace />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Route>
+    </Routes>
+  );
+}

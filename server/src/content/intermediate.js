@@ -1,0 +1,162 @@
+import { lesson } from './helpers.js';
+
+const extra = [
+  { title: 'LearnEnglish — B1–B2 grammar', url: 'https://learnenglish.britishcouncil.org/grammar/b1-b2-grammar' },
+  { title: 'BBC Learning English — 6 Minute English', url: 'https://www.bbc.co.uk/learningenglish' },
+  { title: 'Cambridge B2 First — preparation', url: 'https://www.cambridgeenglish.org/exams-and-tests/first/preparation/' },
+];
+
+export default [
+  lesson({
+    key: 'intermediate-01', title: 'If I were a millionaire', topic: 'Imaginary situations', cefr: 'B1+',
+    grammar: 'Second Conditional (If + past simple, would + verb)',
+    grammarNote: "Ikkinchi shart gap — hozirgi yoki kelajakdagi real bo'lmagan, xayoliy holat: If I had a million dollars, I would travel the world. 'to be' bilan rasmiy shakl: If I were you, I'd apologise (maslahat). Birinchi shartdan farqi: ehtimoli juda past yoki imkonsiz.",
+    examples: ["If I lived by the sea, I'd swim every day.", "What would you do if you lost your job?", "If I were you, I wouldn't buy that car."],
+    vocab: [['afford', "qurbi yetmoq", "I can't afford a new car."], ['charity', 'xayriya tashkiloti', 'He gives money to charity.'], ['invest', 'sarmoya kiritmoq', 'I would invest in education.'], ['imagine', 'tasavvur qilmoq', 'Imagine you could fly.'], ['retire', 'nafaqaga chiqmoq', "If I were rich, I'd retire early."], ['luxury', 'hashamat', 'They live a life of luxury.']],
+    reading: {
+      title: 'Would money make you happy?',
+      text: `Researchers have asked thousands of people what they would do if they suddenly became rich. Most people said they would buy a house, pay off their debts and help their families. Interestingly, very few said they would stop working completely. Studies of lottery winners show that money changes people's lives less than they expect. If you won the lottery tomorrow, you would probably feel extremely happy for a few months, but after a year you would return to your normal level of happiness. Psychologists call this "hedonic adaptation". What really makes people happier, they say, is spending money on experiences and on other people, not on things.`,
+      q: [['What did most people say they would do?', ['stop working', 'buy a house and help their family', 'travel the world', 'buy a car'], 1], ['What happens to lottery winners after about a year?', ['They become poor.', 'They return to their normal level of happiness.', 'They become much happier.', 'They stop working.'], 1], ['What makes people happier, according to psychologists?', ['buying things', 'saving money', 'spending on experiences and other people', 'investing'], 2], ['"Hedonic adaptation" means...', ['getting used to a new situation', 'winning the lottery', 'buying luxury goods', 'feeling sad'], 0]],
+    },
+    listening: {
+      script: `Presenter: Today's question is: if you could live in any period of history, which would you choose? Let's hear from our listeners. Caller one, Zuhra: I'd choose the time of Ulugbek in Samarkand. If I lived then, I'd study astronomy at his observatory. Presenter: Fascinating! Caller two, Davron: I wouldn't go back in time at all. If I lived in the past, I wouldn't have modern medicine. I'd rather go to the future — I'd love to see what cities look like in 2200!`,
+      q: [['Which period would Zuhra choose?', ["Amir Temur's time", "the time of Ulugbek", 'the Soviet period', 'the future'], 1], ['What would she study?', ['medicine', 'mathematics', 'astronomy', 'poetry'], 2], ["Why wouldn't Davron go to the past?", ['no modern medicine', "it's boring", 'no internet', 'too dangerous'], 0]],
+    },
+    writing: { prompt: 'If you could change one thing in your city, what would it be and why?', uz: "Shahringizda bitta narsani o'zgartira olsangiz, nimani va nima uchun o'zgartirardingiz?", min: 140, tips: ['Kirish — asosiy fikr — xulosa', 'Second conditional dan kamida 4 marta foydalaning'] },
+    speaking: { prompt: 'What would you do if you had one free year with unlimited money?', uz: "Bir yil bo'sh vaqtingiz va cheksiz pulingiz bo'lsa nima qilardingiz?", questions: ['If you could live in another country, where would you go?', 'What would you do if you saw someone stealing?', 'If you were the president, what would you change?'], seconds: 120 },
+    sources: ['cefr', 'egp', 'evp', 'coreInventory'], extra,
+  }),
+  lesson({
+    key: 'intermediate-02', title: 'She said that...', topic: 'News & reporting', cefr: 'B1+',
+    grammar: 'Reported speech (statements & questions)',
+    grammarNote: "O'zlashtirma gapda zamon bir pog'ona orqaga suriladi: \"I am tired\" → She said (that) she was tired. Present Perfect → Past Perfect, will → would, can → could. Savollar: \"Where do you live?\" → He asked me where I lived (so'z tartibi darak gapdagidek!). Yes/No savollarda if/whether: She asked if I was ready.",
+    examples: ['"I will call you." → He said he would call me.', '"Do you like jazz?" → She asked if I liked jazz.', 'He told me that he had lost his keys.'],
+    vocab: [['claim', "da'vo qilmoq", 'He claimed he was innocent.'], ['announce', "e'lon qilmoq", 'The company announced new prices.'], ['according to', "...ga ko'ra", 'According to the report, prices rose.'], ['deny', 'rad etmoq', 'She denied breaking the window.'], ['admit', "tan olmoq", 'He admitted he was wrong.'], ['headline', 'sarlavha', 'Did you read the headlines?']],
+    reading: {
+      title: 'The interview',
+      text: `Last week I had my first job interview at an IT company. The manager asked me why I wanted to work for them. I said that I had followed their projects for years and that I admired their work. Then she asked whether I could work in a team. I told her that I had worked on three group projects at university. She asked what my biggest weakness was. I admitted that I sometimes spent too long on small details. At the end, she said they would contact me within a week. Yesterday they called and said that I had got the job!`,
+      q: [['Why did the writer want to work there?', ['high salary', 'admired their work', 'near home', 'friends work there'], 1], ['What weakness did the writer admit?', ['being late', 'spending too long on details', 'not working in a team', 'poor English'], 1], ['What happened yesterday?', ['They rejected him.', 'He got the job.', 'He had another interview.', 'He called the company.'], 1]],
+    },
+    listening: {
+      script: `News reader: And now local news. The mayor of Tashkent announced yesterday that the city would open five new metro stations next year. She said the project had cost over two hundred million dollars. Journalists asked whether ticket prices would rise. The mayor replied that prices would stay the same until 2027. She also said that the new stations would have free Wi-Fi.`,
+      q: [['How many new metro stations will open?', ['two', 'five', 'ten', 'fifteen'], 1], ['What did journalists ask?', ['when the stations would open', 'if ticket prices would rise', 'who paid for it', 'where the stations would be'], 1], ['What will the new stations have?', ['shops', 'free Wi-Fi', 'cafés', 'parking'], 1]],
+    },
+    writing: { prompt: 'Report a conversation you had recently with a friend or family member using reported speech.', uz: "Yaqinda kimdir bilan bo'lgan suhbatingizni o'zlashtirma gap bilan yozing.", min: 140 },
+    speaking: { prompt: 'Retell a piece of news you heard recently.', uz: "Yaqinda eshitgan yangilikni qayta gapirib bering.", questions: ['What did your teacher tell you last lesson?', 'What advice did your parents give you?', 'Where do you usually get news from?'], seconds: 120 },
+    sources: ['cefr', 'egp', 'evp', 'bbc'], extra,
+  }),
+  lesson({
+    key: 'intermediate-03', title: 'Mysteries of the past', topic: 'History & mysteries', cefr: 'B2',
+    grammar: 'Past Perfect & narrative tenses',
+    grammarNote: "Past Perfect (had + V3) — o'tmishdagi boshqa harakatdan OLDIN tugagan harakat: When I arrived, the train had already left. Hikoyada: Past Simple (asosiy voqealar), Past Continuous (fon), Past Perfect (undan oldingi voqealar).",
+    examples: ['By the time the police arrived, the thief had escaped.', 'She realised she had forgotten her passport.', 'They had been married for 20 years when they moved.'],
+    vocab: [['discover', 'kashf qilmoq', 'Archaeologists discovered an ancient city.'], ['ruins', 'xarobalar', 'We visited the ruins of Afrasiyab.'], ['evidence', 'dalil', 'There is no evidence of this.'], ['disappear', "g'oyib bo'lmoq", 'The ship disappeared in 1872.'], ['remains', 'qoldiqlar', 'Human remains were found.'], ['theory', 'nazariya', 'There are many theories about it.']],
+    reading: {
+      title: 'The lost city under the sand',
+      text: `In 1920, a group of shepherds in the Karakum desert found some strange pieces of pottery. Nobody paid attention until 1972, when the archaeologist Viktor Sarianidi started digging at the site called Gonur Depe. What he found amazed the world. Thousands of years before the Silk Road existed, people had built a large city with palaces, temples and a sophisticated water system. They had traded with Mesopotamia and India. But by around 1500 BC, the river that had fed the city had changed its course, and the inhabitants had left. For thousands of years, the sand had hidden one of the oldest civilisations of Central Asia.`,
+      q: [['Who first found pottery at the site?', ['archaeologists', 'shepherds', 'traders', 'soldiers'], 1], ['When did Sarianidi start digging?', ['1920', '1972', '1500 BC', '1990'], 1], ['Why did the inhabitants leave?', ['war', 'disease', 'the river changed its course', 'an earthquake'], 2], ['What does the text suggest about the civilisation?', ['It was very primitive.', 'It was older than the Silk Road.', 'It was built by Greeks.', 'It never traded.'], 1]],
+    },
+    listening: {
+      script: `Guide: This is the famous Kalyan Minaret in Bukhara. It was built in 1127. There's an interesting legend about it. When Genghis Khan arrived in 1220, his army had already destroyed most of the city. He looked up at the minaret and his hat fell off. He bent down to pick it up and said, "This tower made me bow. It must stay." So the minaret survived, even though almost everything around it had been burned.`,
+      q: [['When was the minaret built?', ['1127', '1220', '1720', '1027'], 0], ['What had the army done before Genghis Khan saw the minaret?', ['built a palace', 'destroyed most of the city', 'left the city', 'climbed the tower'], 1], ['Why did the minaret survive, according to the legend?', ['It was too tall to destroy.', 'His hat fell off and he bowed to it.', 'The people paid money.', 'It was made of stone.'], 1]],
+    },
+    writing: { prompt: 'Write a story about a mysterious event. Use past simple, past continuous and past perfect.', uz: "Sirli voqea haqida hikoya yozing (uch o'tgan zamondan foydalaning).", min: 150 },
+    speaking: { prompt: 'Tell a historical legend or story from your region.', uz: "Viloyatingizga oid tarixiy afsona yoki hikoyani gapirib bering.", questions: ['Which historical period interests you most?', 'Have you visited any ancient places?', 'Why is it important to study history?'], seconds: 120 },
+    sources: ['cefr', 'egp', 'evp', 'coreInventory'], extra,
+  }),
+  lesson({
+    key: 'intermediate-04', title: 'It must be true!', topic: 'Deduction & speculation', cefr: 'B2',
+    grammar: 'Modals of deduction: must, might, could, can\'t',
+    grammarNote: "Taxmin modallari: must — deyarli aniq (90%): He must be tired. might/could/may — balki (50%): She might be at home. can't — aniq emas (imkonsiz): That can't be true. O'tmish uchun: must have / might have / can't have + V3: He must have forgotten.",
+    examples: ["The lights are off. They must be asleep.", "She isn't answering — she might be driving.", "You can't have seen him — he's in London."],
+    vocab: [['clue', 'iz, ishora', 'The detective found a clue.'], ['suspect', "gumon qilmoq / gumondor", 'The police suspect the neighbour.'], ['obviously', 'shubhasiz', "He's obviously upset."], ['puzzled', 'hayron', 'I was puzzled by her answer.'], ['conclusion', 'xulosa', "Don't jump to conclusions."], ['witness', 'guvoh', 'There were no witnesses.']],
+    reading: {
+      title: 'The empty office',
+      text: `When Inspector Yusupov arrived at the office on Monday morning, the door was open and the safe was empty. There were no signs that anyone had broken in, so the thief must have had a key. Only three people had keys: the director, the accountant and the cleaner. The director had been in Dubai all weekend, so he can't have done it. The cleaner said she had worked on Saturday, but the security camera showed nobody had entered that day. "She might be lying," thought the inspector, "or the camera could have been switched off." Then he noticed a coffee cup on the desk — still warm. Someone must have been there only minutes before.`,
+      q: [['Why did the inspector think the thief had a key?', ['There was a witness.', 'There were no signs of breaking in.', 'The key was missing.', 'The camera showed it.'], 1], ['Why can\'t the director have done it?', ['He had no key.', 'He was in Dubai.', 'He was at home.', 'He is honest.'], 1], ['What did the warm coffee cup suggest?', ['The cleaner was innocent.', 'Someone had been there minutes before.', 'The theft happened on Saturday.', 'The director returned.'], 1]],
+    },
+    listening: {
+      script: `A: Look at that man over there. He's been standing at the bus stop for an hour. B: He must be waiting for someone. A: But he's holding flowers. B: Then he might be waiting for his girlfriend. A: Or she could have forgotten about the date! B: She can't have forgotten — look, here she comes, running! She must have been stuck in traffic.`,
+      q: [['How long has the man been waiting?', ['10 minutes', 'half an hour', 'an hour', 'two hours'], 2], ['What is he holding?', ['a bag', 'flowers', 'a phone', 'a book'], 1], ['Why was the woman probably late?', ['She forgot.', 'She was stuck in traffic.', 'She was at work.', 'She missed the bus.'], 1]],
+    },
+    writing: { prompt: 'Look around your room. Describe three objects and speculate about a stranger who might own them.', uz: "Xonangizdagi uchta buyumni tasvirlab, ularning egasi haqida taxmin qiling.", min: 140 },
+    speaking: { prompt: 'Describe a photo of people you don\'t know and guess who they are and what they are doing.', uz: "Notanish odamlar rasmini tasvirlab, ular kimligi haqida taxmin qiling.", questions: ['Why might someone be late for an important meeting?', 'What must life have been like 100 years ago?', 'Who do you think will be the next big inventor?'], seconds: 120 },
+    sources: ['cefr', 'egp', 'evp', 'cambridge'], extra,
+  }),
+  lesson({
+    key: 'intermediate-05', title: 'I\'ve been working all day', topic: 'Work–life balance', cefr: 'B2',
+    grammar: 'Present Perfect Continuous vs Present Perfect Simple',
+    grammarNote: "Present Perfect Continuous (have been + -ing) — jarayon va davomiylikka urg'u: I've been studying for three hours (va hali ham). Present Perfect Simple — natija va miqdorga urg'u: I've studied three chapters. Holat fe'llari (know, like, believe) continuous bo'lmaydi.",
+    examples: ["She's been working here since May.", "I'm tired because I've been running.", "I've written five emails this morning."],
+    vocab: [['burnout', 'tolиqish (kasbiy charchoq)', 'Many doctors suffer from burnout.'], ['overtime', "qo'shimcha ish vaqti", 'He works a lot of overtime.'], ['flexible', 'moslashuvchan', 'I have flexible working hours.'], ['commute', 'ishga qatnamoq', 'My commute takes an hour.'], ['productive', 'samarali', 'I am more productive in the morning.'], ['work remotely', 'masofadan ishlamoq', 'She has been working remotely since 2020.']],
+    reading: {
+      title: 'The four-day week',
+      text: `Several companies around the world have been testing a four-day working week. In one well-known trial in the UK, about sixty companies took part over six months. Employees worked 80% of their usual hours for 100% of their pay, as long as productivity stayed the same. The results were surprising: most companies said productivity had stayed the same or even improved, and the number of staff who reported burnout fell significantly. Since the trial ended, the majority of the companies have kept the shorter week. Critics, however, have been arguing that it cannot work in every industry — hospitals and schools, for example, need people every day.`,
+      q: [['What did employees receive in the trial?', ['80% pay', '100% pay for 80% hours', 'extra holidays', 'more overtime'], 1], ['What happened to burnout?', ['It increased.', 'It fell significantly.', 'It stayed the same.', 'It was not measured.'], 1], ['What do critics argue?', ['It is too expensive.', 'It cannot work in every industry.', 'Workers are lazy.', 'Productivity falls.'], 1]],
+    },
+    listening: {
+      script: `Kamol: You look exhausted, Dilfuza. Dilfuza: I am. I've been working on this report since six this morning. Kamol: How much have you done? Dilfuza: I've finished four sections, but there are two more. And my phone has been ringing all day. Kamol: You've been doing too much lately. Why don't you take a break and go for a walk? Dilfuza: Maybe you're right. I haven't been outside for two days.`,
+      q: [['Since when has Dilfuza been working?', ['6 am', '8 am', 'noon', 'yesterday'], 0], ['How many sections has she finished?', ['two', 'four', 'six', 'none'], 1], ['What does Kamol suggest?', ['to finish quickly', 'to take a break and walk', 'to turn off her phone', 'to ask the boss'], 1]],
+    },
+    writing: { prompt: 'Should companies in Uzbekistan introduce a four-day working week? Give arguments for and against.', uz: "O'zbekistondagi kompaniyalar 4 kunlik ish haftasiga o'tishi kerakmi? Ijobiy va salbiy dalillar keltiring.", min: 160, tips: ['On the one hand... On the other hand...', 'In conclusion, I believe...'] },
+    speaking: { prompt: 'Talk about what you have been doing recently to improve yourself.', uz: "So'nggi paytda o'zingizni rivojlantirish uchun nimalar qilayotganingiz haqida gapiring.", questions: ['How long have you been learning English?', 'What have you been doing lately in your free time?', 'Do you think you have a good work–life balance?'], seconds: 120 },
+    sources: ['cefr', 'egp', 'evp', 'bbc'], extra,
+  }),
+  lesson({
+    key: 'intermediate-06', title: 'Regrets and wishes', topic: 'Regrets', cefr: 'B2',
+    grammar: 'Third Conditional; I wish / If only',
+    grammarNote: "Uchinchi shart — o'tmishdagi bo'lmagan holat va uning natijasi: If I had studied, I would have passed (o'qiganimda o'tgan bo'lardim). I wish + past simple — hozirgi istak: I wish I spoke French. I wish + past perfect — o'tmishdagi afsus: I wish I had listened to you.",
+    examples: ["If we had left earlier, we wouldn't have missed the flight.", "I wish I had more free time.", "If only I hadn't said that!"],
+    vocab: [['regret', 'afsuslanmoq', 'I regret not studying harder.'], ['opportunity', 'imkoniyat', "Don't miss this opportunity."], ['decision', 'qaror', 'It was a difficult decision.'], ['mistake', 'xato', 'Everyone makes mistakes.'], ['take a risk', 'tavakkal qilmoq', 'Sometimes you have to take a risk.'], ['in hindsight', 'orqaga nazar tashlab', 'In hindsight, it was the right choice.']],
+    reading: {
+      title: 'What people regret most',
+      text: `A nurse who worked with elderly patients for many years wrote down the regrets they shared with her. The most common was: "I wish I had lived a life true to myself, not the life others expected of me." Many men said, "I wish I hadn't worked so hard," because they had missed their children growing up. Others regretted losing touch with old friends. Interestingly, people rarely regretted the risks they had taken — they regretted the chances they hadn't taken. As one patient said, "If I had been braver, I would have travelled more and worried less."`,
+      q: [['What was the most common regret?', ["not earning money", "not living a life true to themselves", "not having children", "travelling too much"], 1], ['Why did many men regret working hard?', ['They got ill.', 'They missed their children growing up.', 'They were poor.', 'They hated their jobs.'], 1], ['What did people rarely regret?', ['risks they had taken', 'chances they missed', 'losing friends', 'working hard'], 0]],
+    },
+    listening: {
+      script: `Laziz: I wish I hadn't bought this car. Sevara: Why? It looks great. Laziz: It uses so much petrol! If I had read the reviews, I would have chosen a hybrid. Sevara: Well, if you hadn't bought it, we wouldn't have been able to drive to the mountains last weekend. Laziz: True. But I wish it were a bit cheaper to run!`,
+      q: [['What does Laziz regret?', ['selling his car', 'buying his car', 'going to the mountains', 'reading reviews'], 1], ['What is the problem with the car?', ["It's ugly.", 'It uses a lot of petrol.', "It's too small.", 'It breaks down.'], 1], ['What would he have chosen?', ['a bike', 'a hybrid', 'a bigger car', 'a used car'], 1]],
+    },
+    writing: { prompt: 'Write about a decision in your life. What would have happened if you had chosen differently?', uz: "Hayotingizdagi bir qaror haqida yozing. Boshqacha tanlaganingizda nima bo'lardi?", min: 160 },
+    speaking: { prompt: 'Talk about something you wish you could change about your life or the world.', uz: "Hayotingizda yoki dunyoda o'zgartirishni istagan narsangiz haqida gapiring.", questions: ['Do you regret anything you did at school?', 'What do you wish you had learned earlier?', 'What would you have done differently last year?'], seconds: 120 },
+    sources: ['cefr', 'egp', 'evp', 'coreInventory'], extra,
+  }),
+  lesson({
+    key: 'intermediate-07', title: 'Our planet', topic: 'Environment', cefr: 'B2',
+    grammar: 'Quantifiers & articles (a few / few, a little / little, the)',
+    grammarNote: "a few / a little — biroz (ijobiy): I have a few friends. few / little — juda kam (salbiy): Few people know this. Many/few — sanaladigan, much/little — sanalmaydigan. Artikl 'the' — ma'lum, yagona narsalar: the Aral Sea, the environment, the Earth.",
+    examples: ['There is little water left in the Aral Sea.', 'A few volunteers came to help.', 'Too much plastic ends up in the ocean.'],
+    vocab: [['pollution', 'ifloslanish', 'Air pollution is a problem in big cities.'], ['drought', "qurg'oqchilik", 'The region suffers from drought.'], ['recycle', 'qayta ishlash', 'We should recycle plastic bottles.'], ['renewable', 'qayta tiklanuvchi', 'Solar power is renewable energy.'], ['species', 'tur (hayvon/o\'simlik)', 'Many species are endangered.'], ['consequence', 'oqibat', 'Climate change has serious consequences.']],
+    reading: {
+      title: 'The tragedy of the Aral Sea',
+      text: `In the 1960s, the Aral Sea was the fourth largest lake in the world. Fishing towns like Moynaq were full of life. Then, to grow more cotton, huge amounts of water were taken from the Amu Darya and Syr Darya rivers. Within a few decades, the sea had lost most of its water. Few fish survived, and the fishing industry collapsed. Today, ships lie rusting in the desert, and dust storms carry salt and chemicals across the region, causing health problems. However, there is a little hope: the northern part of the sea has partly recovered thanks to a dam, and millions of saxaul trees have been planted on the dry seabed to stop the dust.`,
+      q: [['Why was water taken from the rivers?', ['for drinking', 'to grow cotton', 'for factories', 'for electricity'], 1], ['What happened to the fishing industry?', ['It grew.', 'It collapsed.', 'It moved to Moynaq.', 'It stayed the same.'], 1], ['What is being planted on the dry seabed?', ['cotton', 'saxaul trees', 'grass', 'fruit trees'], 1], ['What is the tone of the last sentence?', ['completely hopeless', 'slightly hopeful', 'angry', 'humorous'], 1]],
+    },
+    listening: {
+      script: `Lecturer: Let's talk about plastic. Every year, the world produces over 400 million tonnes of plastic, but only a small percentage is recycled. Much of the rest ends up in landfills or the ocean. What can we do? Well, a few simple changes help: carrying a reusable bag, refusing plastic straws, and buying products with little packaging. Some cities, including Tashkent, have started introducing recycling bins. It's a small step, but every step counts.`,
+      q: [['How much plastic is produced every year?', ['4 million tonnes', '40 million tonnes', 'over 400 million tonnes', '4 billion tonnes'], 2], ['How much is recycled?', ['most of it', 'about half', 'a small percentage', 'none'], 2], ['Which is NOT mentioned as a simple change?', ['reusable bags', 'refusing straws', 'buying an electric car', 'less packaging'], 2]],
+    },
+    writing: { prompt: 'What are the biggest environmental problems in your region, and how can they be solved?', uz: "Hududingizdagi eng katta ekologik muammolar va ularning yechimlari haqida yozing.", min: 170 },
+    speaking: { prompt: 'Talk about what you personally do to protect the environment.', uz: "Atrof-muhitni himoya qilish uchun shaxsan nima qilasiz?", questions: ['Is pollution a problem where you live?', 'Should plastic bags be banned?', 'What will the environment be like in 50 years?'], seconds: 120 },
+    sources: ['cefr', 'egp', 'evp', 'bbc'], extra,
+  }),
+  lesson({
+    key: 'intermediate-08', title: 'Getting things done', topic: 'Services & causative', cefr: 'B2',
+    grammar: 'Causative: have / get something done',
+    grammarNote: "Ishni o'zimiz emas, boshqa odam bizga qilib berganda: I had my hair cut (sochimni oldirdim — sartarosh oldi). I'm going to get my car repaired. Tuzilishi: have/get + ob'ekt + V3. Salbiy holatlarda ham: She had her phone stolen.",
+    examples: ['We had our flat painted last month.', 'You should get your eyes tested.', 'He had his passport stolen in Rome.'],
+    vocab: [['repair', "ta'mirlamoq", 'I need to get my laptop repaired.'], ['deliver', 'yetkazib bermoq', 'We had the sofa delivered.'], ['appointment', 'qabul (uchrashuv vaqti)', 'I have an appointment at the dentist.'], ['install', "o'rnatmoq", 'We had air conditioning installed.'], ['service', 'xizmat', 'The service was excellent.'], ['complaint', 'shikoyat', 'I want to make a complaint.']],
+    reading: {
+      title: 'The gig economy in Tashkent',
+      text: `Ten years ago, if you wanted to have food delivered in Tashkent, you had few options. Today, with just a few taps on your phone, you can have almost anything done for you. People get their groceries delivered, have their clothes cleaned, and even have a mechanic come to their home to get their car fixed. This "gig economy" has created thousands of jobs, especially for young people who want flexible hours. However, many couriers say the pay is low and they have no insurance if they are injured. Experts argue that new laws are needed to protect these workers.`,
+      q: [['What has changed in the last ten years?', ['Food is more expensive.', 'You can have many services done via your phone.', 'There are fewer jobs.', 'People cook more.'], 1], ['Who often does gig work?', ['retired people', 'young people wanting flexible hours', 'doctors', 'students only'], 1], ['What problem do couriers mention?', ['too much work', 'low pay and no insurance', 'bad customers', 'traffic'], 1]],
+    },
+    listening: {
+      script: `Customer: Hello, I'd like to make a complaint. I had my washing machine repaired by your company last week, but it's broken again. Operator: I'm sorry to hear that. When did you have it repaired? Customer: Last Tuesday. Operator: OK, it's still under guarantee. We'll send a technician tomorrow morning, and you won't have to pay anything. Customer: Thank you. Can he come before ten? Operator: Yes, between eight and ten.`,
+      q: [['What is the customer complaining about?', ['a fridge', 'a washing machine', 'a TV', 'a car'], 1], ['When was it repaired?', ['yesterday', 'last Tuesday', 'last month', 'last year'], 1], ['Will the customer have to pay?', ['yes, half', 'yes, the full price', 'no, nothing', 'only for parts'], 2]],
+    },
+    writing: { prompt: 'Write a formal email of complaint about a service you received.', uz: "Olgan xizmatingiz bo'yicha rasmiy shikoyat xati yozing.", min: 160, tips: ['Dear Sir or Madam,', 'I am writing to complain about...', 'I look forward to hearing from you.'] },
+    speaking: { prompt: 'Talk about services you use regularly and which ones you would like to have.', uz: "Muntazam foydalanadigan xizmatlaringiz haqida gapiring.", questions: ['Where do you get your hair cut?', 'Have you ever had something stolen?', 'Do you prefer to do things yourself or pay someone?'], seconds: 120 },
+    sources: ['cefr', 'egp', 'evp', 'cambridge'], extra,
+  }),
+];

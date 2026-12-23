@@ -1,0 +1,23 @@
+// Darajani aniqlash testi: 20 ta savol, osondan qiyinga (A1 → C1)
+export const PLACEMENT_TEST = [
+  { q: 'My name ___ Ali.', options: ['am', 'is', 'are', 'be'], answer: 1, cefr: 'A1' },
+  { q: 'They ___ students.', options: ['is', 'am', 'are', 'be'], answer: 2, cefr: 'A1' },
+  { q: 'I ___ tea every morning.', options: ['drinks', 'drink', 'drinking', 'am drink'], answer: 1, cefr: 'A1' },
+  { q: '___ you like football?', options: ['Does', 'Are', 'Do', 'Is'], answer: 2, cefr: 'A1' },
+  { q: 'There ___ two books on the table.', options: ['is', 'are', 'be', 'has'], answer: 1, cefr: 'A1' },
+  { q: 'Yesterday I ___ to the market.', options: ['go', 'goes', 'went', 'gone'], answer: 2, cefr: 'A2' },
+  { q: 'She is ___ than her brother.', options: ['tall', 'taller', 'tallest', 'more tall'], answer: 1, cefr: 'A2' },
+  { q: 'Look! It ___ outside.', options: ['rains', 'is raining', 'rain', 'rained'], answer: 1, cefr: 'A2' },
+  { q: "We're ___ visit Samarkand next summer.", options: ['going to', 'will', 'go', 'going'], answer: 0, cefr: 'A2' },
+  { q: 'I have lived here ___ 2015.', options: ['for', 'since', 'from', 'during'], answer: 1, cefr: 'B1' },
+  { q: 'If it rains tomorrow, we ___ at home.', options: ['stay', 'would stay', 'will stay', 'stayed'], answer: 2, cefr: 'B1' },
+  { q: 'You ___ wear a seatbelt. It is the law.', options: ['must', 'might', 'could', 'would'], answer: 0, cefr: 'B1' },
+  { q: 'The bridge ___ in 1990.', options: ['built', 'was built', 'has built', 'is building'], answer: 1, cefr: 'B1' },
+  { q: 'If I ___ more time, I would learn Japanese.', options: ['have', 'had', 'will have', 'would have'], answer: 1, cefr: 'B1' },
+  { q: 'She asked me where I ___.', options: ['live', 'lived', 'do live', 'am living'], answer: 1, cefr: 'B2' },
+  { q: 'By the time we arrived, the film ___.', options: ['started', 'has started', 'had started', 'was starting'], answer: 2, cefr: 'B2' },
+  { q: 'I wish I ___ that comment yesterday.', options: ["didn't make", "hadn't made", "wouldn't make", "haven't made"], answer: 1, cefr: 'B2' },
+  { q: 'The new policy had a significant ___ on unemployment.', options: ['affect', 'effect', 'effort', 'efficiency'], answer: 1, cefr: 'B2' },
+  { q: 'Not only ___ the exam, but she also got the highest score.', options: ['she passed', 'did she pass', 'she did pass', 'passed she'], answer: 1, cefr: 'C1' },
+  { q: 'The data ___ a sharp decline in birth rates over the decade.', options: ['illustrates', 'tells', 'says', 'speaks'], answer: 0, cefr: 'C1' },
+];

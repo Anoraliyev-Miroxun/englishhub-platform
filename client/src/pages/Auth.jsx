@@ -1,0 +1,118 @@
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { LogIn, UserPlus, Eye, EyeOff } from 'lucide-react';
+import { api } from '../lib/api.js';
+import { useAuth } from '../lib/auth.jsx';
+import { LEVELS } from '../lib/levels.js';
+import { Field } from '../components/ui.jsx';
+
+function Shell({ children, title, subtitle }) {
+  return (
+    <div className="gradient-hero flex min-h-full items-center justify-center px-4 py-10">
+      <div className="w-full max-w-md">
+        <Link to="/" className="mb-8 flex items-center justify-center gap-3">
+          <img src="/favicon.svg" className="h-11 w-11" alt="" />
+          <span className="text-2xl font-extrabold tracking-tight">EnglishHub</span>
+        </Link>
+        <div className="card p-7 sm:p-8">
+          <h1 className="text-2xl font-extrabold">{title}</h1>
+          <p className="mb-6 mt-1 text-sm text-slate-500">{subtitle}</p>
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function PasswordInput(props) {
+  const [show, setShow] = useState(false);
+  return (
+    <div className="relative">
+      <input {...props} type={show ? 'text' : 'password'} className="input pr-10" />
+      <button type="button" onClick={() => setShow((s) => !s)} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400" tabIndex={-1}>
+        {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+      </button>
+    </div>
+  );
+}
+
+export function Login() {
+  const { login } = useAuth();
+  const nav = useNavigate();
+  const [f, setF] = useState({ username: '', password: '' });
+  const [err, setErr] = useState('');
+  const [busy, setBusy] = useState(false);
+  const submit = async (e) => {
+    e.preventDefault();
+    setBusy(true);
+    setErr('');
+    try {
+      const r = await api('/auth/login', { method: 'POST', body: f });
+      await login(r.token);
+      nav('/');
+    } catch (e) {
+      setErr(e.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <Shell title="Xush kelibsiz! 👋" subtitle="Hisobingizga kiring va bugungi darsni boshlang">
+      <form onSubmit={submit} className="space-y-4">
+        <Field label="Login"><input className="input" value={f.username} onChange={(e) => setF({ ...f, username: e.target.value })} autoComplete="username" required /></Field>
+        <Field label="Parol"><PasswordInput value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} autoComplete="current-password" required /></Field>
+        {err && <div className="rounded-xl bg-rose-50 px-3 py-2 text-sm text-rose-700">{err}</div>}
+        <button className="btn-primary w-full py-3" disabled={busy}><LogIn className="h-4 w-4" /> Kirish</button>
+      </form>
+      <p className="mt-6 text-center text-sm text-slate-500">
+        Hisobingiz yo'qmi? <Link to="/register" className="font-semibold text-brand-600">Ro'yxatdan o'ting</Link>
+      </p>
+    </Shell>
+  );
+}
+
+export function Register() {
+  const { login } = useAuth();
+  const nav = useNavigate();
+  const [f, setF] = useState({ name: '', username: '', phone: '', password: '', level: 'placement' });
+  const [err, setErr] = useState('');
+  const [busy, setBusy] = useState(false);
+  const submit = async (e) => {
+    e.preventDefault();
+    setBusy(true);
+    setErr('');
+    try {
+      const r = await api('/auth/register', { method: 'POST', body: { ...f, level: f.level === 'placement' ? 'beginner' : f.level } });
+      await login(r.token);
+      nav(f.level === 'placement' ? '/placement' : '/');
+    } catch (e) {
+      setErr(e.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+  const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
+  return (
+    <Shell title="Ro'yxatdan o'tish" subtitle="Bir daqiqada hisob yarating — darslar bugundan boshlanadi">
+      <form onSubmit={submit} className="space-y-4">
+        <Field label="Ism familiya"><input className="input" value={f.name} onChange={set('name')} required /></Field>
+        <div className="grid grid-cols-2 gap-3">
+          <Field label="Login"><input className="input" value={f.username} onChange={set('username')} placeholder="masalan: aziz_01" required /></Field>
+          <Field label="Telefon"><input className="input" value={f.phone} onChange={set('phone')} placeholder="+998" /></Field>
+        </div>
+        <Field label="Parol" hint="Kamida 6 belgi"><PasswordInput value={f.password} onChange={set('password')} autoComplete="new-password" required minLength={6} /></Field>
+        <Field label="Darajangiz">
+          <select className="input" value={f.level} onChange={set('level')}>
+            <option value="placement">Bilmayman — test orqali aniqlayman</option>
+            {LEVELS.map((l) => <option key={l.id} value={l.id}>{l.name} ({l.cefr})</option>)}
+          </select>
+        </Field>
+        {err && <div className="rounded-xl bg-rose-50 px-3 py-2 text-sm text-rose-700">{err}</div>}
+        <button className="btn-primary w-full py-3" disabled={busy}><UserPlus className="h-4 w-4" /> Hisob yaratish</button>
+      </form>
+      <p className="mt-6 text-center text-sm text-slate-500">
+        Hisobingiz bormi? <Link to="/login" className="font-semibold text-brand-600">Kirish</Link>
+      </p>
+    </Shell>
+  );
+}

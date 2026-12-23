@@ -1,0 +1,161 @@
+import { lesson } from './helpers.js';
+
+const extra = [
+  { title: 'LearnEnglish — B1 grammar', url: 'https://learnenglish.britishcouncil.org/grammar/b1-b2-grammar' },
+  { title: 'Cambridge B1 Preliminary — preparation', url: 'https://www.cambridgeenglish.org/exams-and-tests/preliminary/preparation/' },
+];
+
+export default [
+  lesson({
+    key: 'pre-intermediate-01', title: 'When I was a child', topic: 'Childhood memories', cefr: 'A2–B1',
+    grammar: 'used to + verb',
+    grammarNote: "used to — o'tmishda odat bo'lgan, hozir esa yo'q ishlar: I used to play in the street every day (bolaligimda har kuni ko'chada o'ynardim). Inkor: didn't use to. Savol: Did you use to...? Hozirgi odat uchun 'usually' ishlatiladi, 'use to' emas.",
+    examples: ['I used to be afraid of dogs.', "We didn't use to have a car.", 'Did you use to wear a uniform?'],
+    vocab: [['childhood', 'bolalik', 'I had a happy childhood.'], ['grow up', "o'smoq, katta bo'lmoq", 'I grew up in Jizzakh.'], ['neighbour', "qo'shni", 'Our neighbours were very friendly.'], ['remember', 'eslamoq', 'I remember my first teacher.'], ['naughty', "sho'x", 'I was a naughty child.'], ['strict', "qattiqqo'l", 'My grandfather was strict but fair.']],
+    reading: {
+      title: 'Life without smartphones',
+      text: `My grandmother often tells me about her childhood in the 1970s. "We didn't use to have a television at home," she says. "In the evenings, all the children in the mahalla used to play outside until it got dark. We used to read a lot of books and write letters to our relatives in other cities. Now you send a message in one second, but we used to wait two weeks for a reply!" She thinks life was slower but people used to spend more time together.`,
+      q: [['When was the grandmother a child?', ['the 1950s', 'the 1970s', 'the 1990s', 'the 2000s'], 1], ['What did children use to do in the evenings?', ['watch TV', 'play outside', 'do homework online', 'go to the cinema'], 1], ['How long did they wait for a letter reply?', ['one day', 'one week', 'two weeks', 'one month'], 2], ['What does she think about life in the past?', ['It was faster.', 'It was slower but people spent more time together.', 'It was boring.', 'It was more expensive.'], 1]],
+    },
+    listening: {
+      script: `Interviewer: Mr. Karimov, you're a famous chef now. What were you like as a child? Chef: Well, I used to be very shy. I didn't use to talk much at school. But I loved being in the kitchen with my mother. She used to let me cut vegetables and make bread. Interviewer: Did you use to want to be a chef? Chef: No! I used to want to be a pilot.`,
+      q: [['What was the chef like as a child?', ['very shy', 'very loud', 'lazy', 'naughty'], 0], ['What did his mother use to let him do?', ['cook plov', 'cut vegetables and make bread', 'wash dishes', 'go shopping'], 1], ['What did he use to want to be?', ['a chef', 'a teacher', 'a pilot', 'a doctor'], 2]],
+    },
+    writing: { prompt: 'Write about how your life has changed since you were a child. What did you use to do?', uz: "Bolaligingizdan beri hayotingiz qanday o'zgardi? Nimalar qilardingiz?", min: 90 },
+    speaking: { prompt: 'Describe a happy memory from your childhood.', uz: "Bolaligingizdan baxtli bir xotirani gapirib bering.", questions: ['Where did you grow up?', 'What games did you use to play?', 'Who was your best friend when you were a child?'], seconds: 90 },
+    sources: ['cefr', 'egp', 'evp', 'coreInventory'], extra,
+  }),
+  lesson({
+    key: 'pre-intermediate-02', title: 'A story to tell', topic: 'Narratives', cefr: 'B1',
+    grammar: 'Past Continuous vs Past Simple (while / when)',
+    grammarNote: "Past Continuous (was/were + -ing) — o'tmishda davom etayotgan fon harakati; Past Simple — uni bo'lgan qisqa harakat: I was walking home when it started to rain. While — ikki davomli harakat bir vaqtda: While I was cooking, he was watching TV.",
+    examples: ['I was having dinner when the phone rang.', 'While we were driving, we saw an accident.', 'What were you doing at 8 pm yesterday?'],
+    vocab: [['suddenly', "to'satdan", 'Suddenly, the lights went out.'], ['accident', 'baxtsiz hodisa', 'He had an accident on his bike.'], ['notice', 'payqamoq', "I didn't notice the sign."], ['drop', 'tushirib yubormoq', 'She dropped her phone.'], ['lucky', 'omadli', 'You were lucky!'], ['happen', "sodir bo'lmoq", 'What happened?']],
+    reading: {
+      title: 'The lost wallet',
+      text: `Last Friday I was waiting for the metro at Amir Temur Square when I noticed a wallet on the floor. While I was picking it up, the train arrived. I looked inside the wallet and found an ID card, 500,000 sum and a photo of a little girl. I decided to go to the police. While I was walking to the police station, my phone rang. It was a man called Bahodir. He was crying with happiness — his business card was in the wallet, and the police had called him. That evening, he invited me to his home for dinner.`,
+      q: [['Where was the writer when he found the wallet?', ['on a bus', 'at a metro station', 'in a shop', 'in a park'], 1], ['What happened while he was picking it up?', ['his phone rang', 'the train arrived', 'a man shouted', 'it started to rain'], 1], ['Where did the writer decide to go?', ['home', 'to the police', 'to the bank', 'to work'], 1], ['What did Bahodir do in the end?', ['gave him money', 'invited him to dinner', 'called the police', 'sent him a photo'], 1]],
+    },
+    listening: {
+      script: `I'll never forget my first day at work. I was very nervous. While I was walking to the office, I was practising what to say. Suddenly a car drove through a big puddle and the water went all over my white shirt! I was standing there, wet and angry, when a woman stopped and gave me a tissue. When I arrived at the office, I found out she was my new boss!`,
+      q: [['How did the speaker feel that morning?', ['excited', 'nervous', 'bored', 'tired'], 1], ['What happened to his shirt?', ['he spilled coffee', 'a car splashed water on it', 'it rained', 'it was torn'], 1], ['Who was the woman?', ['his sister', 'a doctor', 'his new boss', 'a teacher'], 2]],
+    },
+    writing: { prompt: 'Write a short story that begins: "It was a cold evening and I was walking home when..."', uz: "Shu gap bilan boshlanuvchi qisqa hikoya yozing.", min: 100, tips: ['Past Continuous va Past Simple ni aralashtiring', 'suddenly, while, when, in the end'] },
+    speaking: { prompt: 'Tell a story about something surprising that happened to you.', uz: "Siz bilan bo'lgan kutilmagan voqeani gapirib bering.", questions: ['What were you doing when you heard some good news?', 'Have you ever lost something important?', 'Tell me about a funny moment.'], seconds: 120 },
+    sources: ['cefr', 'egp', 'evp', 'cambridge'], extra,
+  }),
+  lesson({
+    key: 'pre-intermediate-03', title: 'Rules and duties', topic: 'Work & obligations', cefr: 'B1',
+    grammar: 'must / have to / don\'t have to / mustn\'t',
+    grammarNote: "must — so'zlovchining fikricha zarurat yoki qoida: I must call my mum. have to — tashqi majburiyat: I have to wear a uniform at work. mustn't — taqiqlangan: You mustn't smoke here. don't have to — shart emas: You don't have to come on Saturday. Diqqat: mustn't ≠ don't have to!",
+    examples: ['Students must be on time.', 'Doctors have to work at night.', "You don't have to pay — it's free."],
+    vocab: [['rule', 'qoida', 'Every school has rules.'], ['allowed', 'ruxsat etilgan', 'Phones are not allowed in class.'], ['uniform', 'forma', 'Pilots have to wear a uniform.'], ['shift', 'smena', 'Nurses work long shifts.'], ['deadline', "muddat (oxirgi kun)", 'The deadline is Friday.'], ['responsible', "mas'uliyatli", 'A manager must be responsible.']],
+    reading: {
+      title: 'A day as a flight attendant',
+      text: `Being a flight attendant looks glamorous, but it's a hard job. We have to arrive at the airport two hours before the flight. We must check all the safety equipment before passengers get on. During the flight we have to serve food, help passengers and stay calm in any situation. We mustn't sleep on duty, even on night flights. The good thing is that we don't have to pay for our flights when we travel on holiday!`,
+      q: [['When do flight attendants have to arrive?', ['one hour before', 'two hours before', '30 minutes before', 'three hours before'], 1], ['What must they check?', ['tickets', 'passports', 'safety equipment', 'luggage'], 2], ["What mustn't they do?", ['serve food', 'sleep on duty', 'help passengers', 'travel on holiday'], 1], ["What don't they have to do?", ['pay for holiday flights', 'stay calm', 'wear a uniform', 'arrive early'], 0]],
+    },
+    listening: {
+      script: `Manager: Welcome to the team, Laylo. Let me tell you the rules. You have to start at nine, but you don't have to come on Saturdays. You must wear your ID card all the time. You mustn't use your personal phone at the reception desk. Lunch is from one to two. Oh, and you don't have to bring food — the company café is free for staff.`,
+      q: [['What time does Laylo have to start?', ['8:00', '9:00', '10:00', '1:00'], 1], ['What must she wear all the time?', ['a uniform', 'her ID card', 'a badge', 'a tie'], 1], ['Why doesn\'t she have to bring food?', ['Lunch is not allowed.', 'The company café is free.', 'She works only half a day.', 'There is a shop nearby.'], 1]],
+    },
+    writing: { prompt: 'Describe the rules at your school, university or workplace. Do you agree with them?', uz: "Maktabingiz, universitetingiz yoki ish joyingizdagi qoidalarni tasvirlang. Ularga qo'shilasizmi?", min: 100 },
+    speaking: { prompt: 'Talk about a job you would like to do and its responsibilities.', uz: "Qilishni istagan kasbingiz va uning majburiyatlari haqida gapiring.", questions: ['What do you have to do at home?', 'What rules did your school have?', "What job wouldn't you like to do? Why?"], seconds: 90 },
+    sources: ['cefr', 'egp', 'evp', 'coreInventory'], extra,
+  }),
+  lesson({
+    key: 'pre-intermediate-04', title: 'If it rains...', topic: 'Possibilities & consequences', cefr: 'B1',
+    grammar: 'First Conditional (If + present, will + verb)',
+    grammarNote: "Birinchi shart gap — real, bo'lishi mumkin bo'lgan holat: If it rains tomorrow, we will stay at home. If qismida 'will' ishlatilmaydi! Unless = if not: Unless you hurry, you'll miss the bus. Vaqt so'zlari bilan ham xuddi shunday: When I finish, I'll call you.",
+    examples: ['If you study hard, you will pass the exam.', "If I don't sleep, I'll be tired.", "I'll call you when I arrive."],
+    vocab: [['pass an exam', "imtihondan o'tmoq", "If you practise, you'll pass the exam."], ['fail', 'yiqilmoq (imtihondan)', "If he doesn't study, he'll fail."], ['miss', "o'tkazib yubormoq", "Hurry or you'll miss the train."], ['unless', '...masa/mаса (agar...maslik)', "Unless you leave now, you'll be late."], ['probably', 'ehtimol', "It'll probably rain."], ['improve', 'yaxshilamoq', 'Reading will improve your vocabulary.']],
+    reading: {
+      title: 'How to learn English faster',
+      text: `Many students ask: "How can I learn English faster?" The answer is simple: practise every day. If you read for fifteen minutes a day, you will learn hundreds of new words in a year. If you watch films in English with subtitles, your listening will improve quickly. If you don't speak, you won't become fluent — so find a speaking partner. And unless you make mistakes, you won't learn. Mistakes are a normal part of learning!`,
+      q: [['What will happen if you read 15 minutes a day?', ["You'll pass IELTS.", "You'll learn hundreds of new words.", "You'll speak fluently.", "You'll be tired."], 1], ['What improves listening?', ['writing essays', 'films with subtitles', 'grammar books', 'sleeping'], 1], ['What does the writer say about mistakes?', ['Avoid them.', 'They are a normal part of learning.', 'They are bad.', 'Only beginners make them.'], 1]],
+    },
+    listening: {
+      script: `Brother: Are you going to the concert on Saturday? Sister: I don't know. If I finish my project, I'll go. Brother: If you go, can I come with you? Sister: Only if you buy the tickets! Brother: OK. If they're not too expensive, I'll buy two. Sister: Great. But if it rains, they'll probably cancel it — it's outside.`,
+      q: [['When will the sister go to the concert?', ['if she finishes her project', 'if it rains', 'if her brother pays', 'on Sunday'], 0], ['What will the brother do?', ['cook dinner', 'buy the tickets', 'drive her', 'finish her project'], 1], ['Why might they cancel the concert?', ["Nobody will come.", "It's outside and might rain.", 'The singer is ill.', 'Tickets are expensive.'], 1]],
+    },
+    writing: { prompt: 'What will happen if people stop using cars in cities? Write your ideas.', uz: "Agar odamlar shaharlarda mashina ishlatishni to'xtatsa, nima bo'ladi?", min: 100 },
+    speaking: { prompt: 'Talk about your plans and what will happen if they work out.', uz: 'Rejalaringiz va ular amalga oshsa nima bo\'lishi haqida gapiring.', questions: ["What will you do if you have free time this weekend?", 'If you pass your exams, how will you celebrate?', 'What will happen if you don\'t practise English?'], seconds: 90 },
+    sources: ['cefr', 'egp', 'evp'], extra,
+  }),
+  lesson({
+    key: 'pre-intermediate-05', title: 'How long have you...?', topic: 'Life changes', cefr: 'B1',
+    grammar: 'Present Perfect with for / since; just, already, yet',
+    grammarNote: "Hozirgacha davom etayotgan holat: I have lived here for five years / since 2020. for — davomiylik (for 3 hours), since — boshlanish nuqtasi (since Monday). just — hozirgina, already — allaqachon, yet — hali (inkor/savolda): I haven't finished yet.",
+    examples: ["I've worked here since 2022.", "She's known him for ten years.", "Have you done your homework yet? — Yes, I've already done it."],
+    vocab: [['since', '...dan beri', "I've been here since 9 o'clock."], ['for', '... davomida', "We've known each other for years."], ['already', 'allaqachon', "I've already eaten."], ['yet', 'hali', "He hasn't called yet."], ['move', "ko'chib o'tmoq", 'We moved to a new flat.'], ['recently', 'yaqinda', "I've recently started yoga."]],
+    reading: {
+      title: 'A new life in Seoul',
+      text: `Malika moved to Seoul in 2022 to study at university. She has lived there for almost three years now. At first it was difficult — she didn't know any Korean. But she has studied hard since she arrived, and now she can speak quite well. She has already made many friends from different countries. She hasn't visited Jeju Island yet, but she is going to go there this summer. "I've just found a part-time job in a café," she says, "so I'll have money for the trip!"`,
+      q: [['How long has Malika lived in Seoul?', ['one year', 'almost three years', 'five years', 'since 2020'], 1], ['What hasn\'t she done yet?', ['made friends', 'learned Korean', 'visited Jeju Island', 'found a job'], 2], ['What has she just done?', ['finished university', 'found a part-time job', 'moved flats', 'visited home'], 1]],
+    },
+    listening: {
+      script: `Journalist: How long have you been a teacher, Mr. Saidov? Teacher: For twenty-five years. I've taught at this school since 2005. Journalist: Have you ever wanted to change your job? Teacher: Never! I've taught more than two thousand students. Some of them have become doctors and engineers. I've just received a letter from a student I taught in 2006 — she's a professor in Canada now!`,
+      q: [['How long has he been a teacher?', ['15 years', '20 years', '25 years', 'since 2006'], 2], ['How many students has he taught?', ['more than 200', 'more than 2,000', 'about 500', '25'], 1], ['What has he just received?', ['a prize', 'a letter from a former student', 'a new job', 'flowers'], 1]],
+    },
+    writing: { prompt: 'Write about something you have done for a long time (a hobby, sport, study). How has it changed you?', uz: "Uzoq vaqtdan beri qilayotgan ishingiz (xobbi, sport, o'qish) haqida yozing.", min: 100 },
+    speaking: { prompt: 'Talk about how your life has changed in the last few years.', uz: "So'nggi yillarda hayotingiz qanday o'zgargani haqida gapiring.", questions: ['How long have you studied English?', 'What have you done recently that you enjoyed?', "What haven't you done yet that you want to do?"], seconds: 90 },
+    sources: ['cefr', 'egp', 'evp', 'learnEnglish'], extra,
+  }),
+  lesson({
+    key: 'pre-intermediate-06', title: 'Made in Uzbekistan', topic: 'Products & processes', cefr: 'B1',
+    grammar: 'Passive voice (present & past simple)',
+    grammarNote: "Majhul nisbat: harakatni kim qilgani muhim emas yoki noma'lum bo'lganda. Tuzilishi: be + V3. Present: Cotton is grown in Uzbekistan. Past: The Registan was built in the 15th–17th centuries. Bajaruvchini 'by' bilan ko'rsatish mumkin: The book was written by Navoi.",
+    examples: ['Silk is produced in Margilan.', 'This mosque was built in 1514.', 'Hamlet was written by Shakespeare.'],
+    vocab: [['produce', 'ishlab chiqarmoq', 'Uzbekistan produces cotton.'], ['silk', 'ipak', 'Margilan is famous for silk.'], ['export', 'eksport qilmoq', 'Fruit is exported to Russia.'], ['factory', 'zavod, fabrika', 'Cars are made in this factory.'], ['handmade', "qo'lda yasalgan", 'These carpets are handmade.'], ['process', 'jarayon', 'The process takes two weeks.']],
+    reading: {
+      title: 'The secret of Margilan silk',
+      text: `Margilan, in the Fergana Valley, has been famous for silk for centuries. Silk is made from the cocoons of silkworms. First, the cocoons are put into hot water. Then the thin threads are carefully pulled out and wound together. After that, the threads are dyed with natural colours from plants. Finally, the famous ikat fabric is woven by hand. At the Yodgorlik factory, visitors are shown every step of this ancient process.`,
+      q: [['What is silk made from?', ['cotton', 'cocoons of silkworms', 'wool', 'plants'], 1], ['What happens first?', ['threads are dyed', 'fabric is woven', 'cocoons are put into hot water', 'threads are sold'], 2], ['How are the threads coloured?', ['with chemicals', 'with natural colours from plants', "they aren't coloured", 'by machine'], 1]],
+    },
+    listening: {
+      script: `Guide: Welcome to the car factory in Asaka. Every year, about two hundred thousand cars are produced here. The parts are delivered from different countries. They are put together on this line by robots and workers. Each car is checked very carefully. Then the cars are exported to Kazakhstan, Russia and other countries. This factory was opened in 1996.`,
+      q: [['How many cars are produced every year?', ['20,000', '200,000', '2 million', '100,000'], 1], ['Who puts the cars together?', ['only workers', 'only robots', 'robots and workers', 'tourists'], 2], ['When was the factory opened?', ['1991', '1996', '2006', '2016'], 1]],
+    },
+    writing: { prompt: 'Describe how a traditional product or dish from your region is made. Use the passive.', uz: "Viloyatingizga xos mahsulot yoki taom qanday tayyorlanishini majhul nisbatda tasvirlang.", min: 100 },
+    speaking: { prompt: 'Talk about a famous building or product from your country.', uz: "Mamlakatingizdagi mashhur bino yoki mahsulot haqida gapiring.", questions: ['What is your city famous for?', 'When was your school/university built?', 'What products are made in Uzbekistan?'], seconds: 90 },
+    sources: ['cefr', 'egp', 'evp', 'coreInventory'], extra,
+  }),
+  lesson({
+    key: 'pre-intermediate-07', title: 'People who inspire us', topic: 'Describing people', cefr: 'B1',
+    grammar: 'Defining relative clauses: who, which, that, where',
+    grammarNote: "Aniqlovchi ergash gaplar: who — odamlar uchun (A doctor is a person who helps sick people), which — narsalar uchun (This is the book which I bought), that — ikkalasi uchun, where — joylar uchun (This is the café where we met).",
+    examples: ['Ibn Sino was a scientist who wrote about medicine.', 'The phone which I bought is broken.', 'Bukhara is the city where I was born.'],
+    vocab: [['inspire', 'ilhomlantirmoq', 'My teacher inspired me to study.'], ['scientist', 'olim', 'Al-Khwarizmi was a great scientist.'], ['achieve', 'erishmoq', 'She achieved her dream.'], ['generous', 'saxiy', 'He is a generous person.'], ['hard-working', 'mehnatkash', 'My mother is very hard-working.'], ['role model', "o'rnak (namuna)", 'My father is my role model.']],
+    reading: {
+      title: 'The father of algebra',
+      text: `Muhammad ibn Musa al-Khwarizmi was a scholar who lived in the 9th century. He was born in Khorezm, the region which is now part of Uzbekistan. He worked in Baghdad at the House of Wisdom, a famous library where scientists from many countries studied together. He wrote a book which gave the world the word "algebra". Even the word "algorithm", which every programmer uses today, comes from his name. He is a person who still inspires millions of students.`,
+      q: [['When did al-Khwarizmi live?', ['the 5th century', 'the 9th century', 'the 15th century', 'the 19th century'], 1], ['What was the House of Wisdom?', ['a school in Khorezm', 'a famous library in Baghdad', 'a mosque', 'a hospital'], 1], ['Which word comes from his name?', ['algebra', 'algorithm', 'mathematics', 'science'], 1]],
+    },
+    listening: {
+      script: `The person who inspires me most is my aunt Feruza. She's a doctor who works in a small village hospital. She could work in Tashkent, where salaries are higher, but she wanted to help people who live far from big cities. She's the kind of person that never complains. The hospital where she works now has a new children's department, which she helped to build.`,
+      q: [["What is the aunt's job?", ['teacher', 'doctor', 'nurse', 'engineer'], 1], ['Why does she work in a village?', ['salaries are higher', 'to help people far from cities', "she couldn't find another job", 'she was born there'], 1], ['What did she help to build?', ['a school', "a children's department", 'a library', 'a road'], 1]],
+    },
+    writing: { prompt: 'Write about a person who inspires you. Use relative clauses.', uz: "Sizni ilhomlantiradigan inson haqida yozing (who/which/where).", min: 110 },
+    speaking: { prompt: 'Describe a famous person from history that you admire.', uz: "Siz hurmat qiladigan tarixiy shaxsni tasvirlab bering.", questions: ['Who is your role model?', 'What qualities do you admire in people?', 'Describe a teacher who helped you.'], seconds: 120 },
+    sources: ['cefr', 'egp', 'evp', 'cambridge'], extra,
+  }),
+  lesson({
+    key: 'pre-intermediate-08', title: 'Technology in our lives', topic: 'Technology', cefr: 'B1',
+    grammar: 'Gerunds and infinitives (enjoy doing / want to do)',
+    grammarNote: "Ba'zi fe'llardan keyin -ing shakli keladi: enjoy, finish, mind, avoid, spend time (I enjoy reading). Ba'zilaridan keyin to + fe'l: want, decide, hope, plan, need (I want to learn). Predlogdan keyin har doim -ing: I'm interested in learning, good at drawing.",
+    examples: ['I enjoy playing video games.', 'She decided to delete Instagram.', "I'm tired of waiting."],
+    vocab: [['device', 'qurilma', 'Turn off all devices.'], ['addicted', 'qaram (bog\'lanib qolgan)', 'Many teenagers are addicted to their phones.'], ['download', "yuklab olmoq", 'Download the app.'], ['screen time', 'ekran vaqti', 'Try to reduce your screen time.'], ['online', 'onlayn', 'I study online.'], ['avoid', 'qochmoq, oldini olmoq', 'Avoid using your phone at night.']],
+    reading: {
+      title: 'A week without my phone',
+      text: `Last month I decided to try an experiment: one week without my smartphone. The first two days were terrible. I kept reaching for my pocket and I missed checking messages. But by day four, I started to enjoy having free time. I finished reading a novel, I spent time talking to my parents, and I even learned to cook manti. I'm not planning to give up my phone forever, but now I avoid using it during meals and before sleeping.`,
+      q: [['How long was the experiment?', ['one day', 'one week', 'one month', 'four days'], 1], ['When did the writer start enjoying it?', ['day one', 'day two', 'day four', 'never'], 2], ['What does the writer avoid now?', ['using the phone during meals and before sleeping', 'reading novels', 'cooking', 'talking to parents'], 0]],
+    },
+    listening: {
+      script: `Host: Today we're talking about online learning. Nodir, you study at an online university. Do you like it? Nodir: Yes, I enjoy studying at my own speed. I don't mind working alone. But I need to be very organised. Host: What's difficult? Nodir: Sometimes I forget to take breaks, and I spend too much time sitting at the computer. I'm thinking of buying a standing desk!`,
+      q: [['What does Nodir enjoy?', ['studying at his own speed', 'meeting classmates', 'exams', 'travelling'], 0], ['What is difficult for him?', ['the internet', 'remembering to take breaks', 'understanding teachers', 'paying fees'], 1], ['What is he thinking of buying?', ['a new laptop', 'a standing desk', 'headphones', 'a phone'], 1]],
+    },
+    writing: { prompt: 'Is technology making our lives better or worse? Give your opinion with examples.', uz: "Texnologiya hayotimizni yaxshilayaptimi yoki yomonlashtiryaptimi? Fikringizni misollar bilan yozing.", min: 120 },
+    speaking: { prompt: 'Talk about how you use technology every day.', uz: "Texnologiyadan har kuni qanday foydalanishingiz haqida gapiring.", questions: ['What apps do you enjoy using?', 'How much time do you spend online every day?', 'Would you like to try a week without your phone?'], seconds: 120 },
+    sources: ['cefr', 'egp', 'evp', 'bbc'], extra,
+  }),
+];

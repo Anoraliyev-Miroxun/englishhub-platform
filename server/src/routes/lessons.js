@@ -1,0 +1,260 @@
+import { Router } from 'express';
+import multer from 'multer';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { db, LEVELS, parseLesson, UPLOAD_DIR } from '../db.js';
+import { requireAuth, requireRole, touchActivity, today } from '../auth.js';
+
+const r = Router();
+r.use(requireAuth);
+
+const SKILLS = ['reading', 'listening', 'writing', 'speaking'];
+
+const upload = multer({
+  storage: multer.diskStorage({
+    destination: UPLOAD_DIR,
+    filename: (_req, file, cb) => cb(null, `${Date.now()}-${crypto.randomBytes(6).toString('hex')}${path.extname(file.originalname) || '.webm'}`),
+  }),
+  limits: { fileSize: 15 * 1024 * 1024 },
+  fileFilter: (_req, file, cb) => cb(null, /^audio\//.test(file.mimetype) || file.mimetype === 'video/webm'),
+});
+
+function daysSince(dateStr) {
+  if (!dateStr) return 0;
+  return Math.max(0, Math.floor((Date.parse(today()) - Date.parse(dateStr.slice(0, 10))) / 86400000));
+}
+
+/** Javoblarni yashirib, o'quvchiga xavfsiz ko'rinish */
+function stripAnswers(lesson) {
+  const strip = (sec) => sec && { ...sec, questions: (sec.questions || []).map(({ answer, explain, ...q }) => q) };
+  return { ...lesson, reading: strip(lesson.reading), listening: strip(lesson.listening) };
+}
+
+function progressFor(userId, lessonId) {
+  const rows = db.prepare('SELECT * FROM progress WHERE user_id = ? AND lesson_id = ?').all(userId, lessonId);
+  const map = {};
+  rows.forEach((p) => (map[p.skill] = { ...p, answer: p.answer ? JSON.parse(p.answer) : null }));
+  return map;
+}
+
+function courseFor(user) {
+  const lessons = db.prepare('SELECT id, level, order_no, title, topic, data FROM lessons WHERE level = ? ORDER BY order_no, id').all(user.level || 'beginner');
+  const unlocked = daysSince(user.level_started_at) + 1; // har kuni bitta yangi dars ochiladi
+  const done = db.prepare('SELECT lesson_id, skill, status, score, max_score FROM progress WHERE user_id = ?').all(user.id);
+  const byLesson = {};
+  done.forEach((p) => ((byLesson[p.lesson_id] ||= []).push(p)));
+  let todayLesson = null;
+  const list = lessons.map((l, idx) => {
+    const d = JSON.parse(l.data);
+    const skills = byLesson[l.id] || [];
+    const doneSkills = SKILLS.filter((s) => skills.some((p) => p.skill === s));
+    const locked = idx >= unlocked;
+    const status = locked ? 'locked' : doneSkills.length === 4 ? 'completed' : doneSkills.length ? 'in-progress' : 'available';
+    const item = { id: l.id, order_no: l.order_no, title: l.title, topic: l.topic, grammar: d.grammar, cefr: d.cefr, status, doneSkills, day: idx + 1 };
+    if (!locked && status !== 'completed' && !todayLesson) todayLesson = item;
+    return item;
+  });
+  const nextUnlockInDays = unlocked < lessons.length ? 1 : null;
+  return { level: user.level, lessons: list, today: todayLesson, unlocked: Math.min(unlocked, lessons.length), total: lessons.length, nextUnlockInDays };
+}
+
+// O'quvchining kursi va bugungi darsi
+r.get('/course', (req, res) => {
+  if (req.user.role !== 'student') return res.json({ lessons: [], today: null });
+  res.json(courseFor(req.user));
+});
+
+// Barcha darslar (o'qituvchi/admin uchun) — daraja bo'yicha
+r.get('/', (req, res) => {
+  const level = LEVELS.includes(req.query.level) ? req.query.level : null;
+  const rows = level
+    ? db.prepare('SELECT * FROM lessons WHERE level = ? ORDER BY order_no, id').all(level)
+    : db.prepare('SELECT * FROM lessons ORDER BY level, order_no, id').all();
+  res.json(
+    rows.map((row) => {
+      const l = parseLesson(row);
+      return { id: l.id, level: l.level, order_no: l.order_no, title: l.title, topic: l.topic, grammar: l.grammar, cefr: l.cefr, is_custom: l.is_custom, created_by: l.created_by, sources: l.sources };
+    }),
+  );
+});
+
+r.get('/:id', (req, res) => {
+  const row = db.prepare('SELECT * FROM lessons WHERE id = ?').get(req.params.id);
+  if (!row) return res.status(404).json({ error: 'Dars topilmadi' });
+  const lesson = parseLesson(row);
+  if (req.user.role !== 'student') return res.json({ ...lesson, progress: {} });
+  if (lesson.level !== req.user.level) return res.status(403).json({ error: 'Bu dars sizning darajangizga tegishli emas' });
+  const course = courseFor(req.user);
+  const item = course.lessons.find((l) => l.id === lesson.id);
+  if (!item || item.status === 'locked') return res.status(403).json({ error: 'Bu dars hali ochilmagan. Har kuni bitta yangi dars ochiladi' });
+  const progress = progressFor(req.user.id, lesson.id);
+  const safe = stripAnswers(lesson);
+  // Topshirilgan bo'limlar uchun to'g'ri javoblarni ko'rsatamiz
+  ['reading', 'listening'].forEach((s) => {
+    if (progress[s]) safe[s] = lesson[s];
+  });
+  res.json({ ...safe, progress });
+});
+
+// ===== Topshirish =====
+r.post('/:id/submit', upload.single('audio'), (req, res) => {
+  if (req.user.role !== 'student') return res.status(403).json({ error: "Faqat o'quvchilar topshiradi" });
+  const row = db.prepare('SELECT * FROM lessons WHERE id = ?').get(req.params.id);
+  if (!row) return res.status(404).json({ error: 'Dars topilmadi' });
+  const lesson = parseLesson(row);
+  const item = courseFor(req.user).lessons.find((l) => l.id === lesson.id);
+  if (!item || item.status === 'locked') return res.status(403).json({ error: 'Dars hali ochilmagan' });
+
+  const skill = req.body.skill;
+  if (![...SKILLS, 'vocabulary'].includes(skill)) return res.status(400).json({ error: "Noto'g'ri bo'lim" });
+  const existing = db.prepare('SELECT * FROM progress WHERE user_id = ? AND lesson_id = ? AND skill = ?').get(req.user.id, lesson.id, skill);
+  if (existing?.status === 'reviewed') return res.status(400).json({ error: "Bu vazifa allaqachon o'qituvchi tomonidan baholangan" });
+
+  let score = 0, max = 0, status = 'auto', answer = null, audioPath = existing?.audio_path || null, xp = 0, result = {};
+  let answers = req.body.answers;
+  if (typeof answers === 'string') { try { answers = JSON.parse(answers); } catch { answers = null; } }
+
+  if (skill === 'reading' || skill === 'listening') {
+    const qs = lesson[skill]?.questions || [];
+    max = qs.length;
+    const arr = Array.isArray(answers) ? answers : [];
+    result.correct = qs.map((q, i) => Number(arr[i]) === q.answer);
+    score = result.correct.filter(Boolean).length;
+    answer = arr;
+    result.answers = qs.map((q) => q.answer);
+    result.explain = qs.map((q) => q.explain || '');
+    xp = existing ? 0 : score * 5 + 5;
+  } else if (skill === 'vocabulary') {
+    const vocab = lesson.vocabulary || [];
+    max = vocab.length;
+    const obj = answers && typeof answers === 'object' ? answers : {};
+    result.correct = vocab.map((v) => (obj[v.word] || '').trim().toLowerCase() === v.uz.trim().toLowerCase());
+    score = result.correct.filter(Boolean).length;
+    answer = obj;
+    xp = existing ? 0 : score * 2;
+  } else if (skill === 'writing') {
+    const text = String(req.body.text || '').trim();
+    const words = text.split(/\s+/).filter(Boolean).length;
+    const minWords = lesson.writing?.minWords || 20;
+    if (words < Math.min(minWords, 10)) return res.status(400).json({ error: `Kamida ${minWords} ta so'z yozing (hozir ${words} ta)` });
+    answer = { text, words };
+    status = 'pending';
+    max = 10;
+    xp = existing ? 0 : 15;
+  } else if (skill === 'speaking') {
+    if (req.file) audioPath = req.file.filename;
+    if (!audioPath) return res.status(400).json({ error: 'Ovozli javobingizni yozib yuboring' });
+    answer = { transcript: String(req.body.transcript || '').slice(0, 5000), seconds: Number(req.body.seconds) || 0 };
+    status = 'pending';
+    max = 10;
+    xp = existing ? 0 : 15;
+  }
+
+  db.prepare(
+    `INSERT INTO progress (user_id, lesson_id, skill, score, max_score, answer, audio_path, status, updated_at)
+     VALUES (?,?,?,?,?,?,?,?, datetime('now'))
+     ON CONFLICT(user_id, lesson_id, skill) DO UPDATE SET score=excluded.score, max_score=excluded.max_score, answer=excluded.answer,
+       audio_path=excluded.audio_path, status=excluded.status, updated_at=datetime('now')`,
+  ).run(req.user.id, lesson.id, skill, score, max, JSON.stringify(answer), audioPath, status);
+
+  touchActivity(req.user.id, xp);
+  if (status === 'pending') {
+    const g = req.user.group_id && db.prepare('SELECT teacher_id FROM groups WHERE id = ?').get(req.user.group_id);
+    if (g?.teacher_id) req.app.get('io')?.to(`user:${g.teacher_id}`).emit('notify', { type: 'submission', text: `${req.user.name}: yangi ${skill} vazifasi` });
+  }
+  res.json({ ok: true, skill, score, max, status, xp, ...result, course: courseFor(db.prepare('SELECT * FROM users WHERE id = ?').get(req.user.id)) });
+});
+
+// ===== O'qituvchi: tekshirish =====
+r.get('/review/submissions', requireRole('teacher', 'admin', 'superadmin'), (req, res) => {
+  const status = req.query.status === 'reviewed' ? 'reviewed' : 'pending';
+  const base = `SELECT p.*, u.name AS student_name, u.level AS student_level, g.name AS group_name, l.title AS lesson_title, l.data AS lesson_data
+     FROM progress p JOIN users u ON u.id = p.user_id JOIN lessons l ON l.id = p.lesson_id LEFT JOIN groups g ON g.id = u.group_id
+     WHERE p.status = ? AND p.skill IN ('writing','speaking')`;
+  const rows =
+    req.user.role === 'teacher'
+      ? db.prepare(base + ' AND g.teacher_id = ? ORDER BY p.updated_at DESC LIMIT 200').all(status, req.user.id)
+      : db.prepare(base + ' ORDER BY p.updated_at DESC LIMIT 200').all(status);
+  res.json(
+    rows.map(({ lesson_data, ...p }) => {
+      const d = JSON.parse(lesson_data);
+      return { ...p, answer: p.answer ? JSON.parse(p.answer) : null, task: d[p.skill] };
+    }),
+  );
+});
+
+r.post('/review/:progressId', requireRole('teacher', 'admin', 'superadmin'), (req, res) => {
+  const p = db
+    .prepare('SELECT p.*, g.teacher_id FROM progress p JOIN users u ON u.id = p.user_id LEFT JOIN groups g ON g.id = u.group_id WHERE p.id = ?')
+    .get(req.params.progressId);
+  if (!p) return res.status(404).json({ error: 'Topilmadi' });
+  if (req.user.role === 'teacher' && p.teacher_id !== req.user.id) return res.status(403).json({ error: "Bu o'quvchi sizning guruhingizda emas" });
+  const score = Math.max(0, Math.min(10, Number(req.body.score) || 0));
+  const feedback = String(req.body.feedback || '').slice(0, 5000);
+  const firstReview = p.status !== 'reviewed';
+  db.prepare("UPDATE progress SET score = ?, feedback = ?, status = 'reviewed', reviewed_by = ?, updated_at = datetime('now') WHERE id = ?").run(score, feedback, req.user.id, p.id);
+  if (firstReview) db.prepare('UPDATE users SET xp = xp + ? WHERE id = ?').run(score * 2, p.user_id);
+  req.app.get('io')?.to(`user:${p.user_id}`).emit('notify', { type: 'review', text: `Vazifangiz baholandi: ${score}/10` });
+  res.json({ ok: true });
+});
+
+// O'quvchining baholangan ishlari va statistikasi
+r.get('/me/results', (req, res) => {
+  const rows = db
+    .prepare(
+      `SELECT p.id, p.skill, p.score, p.max_score, p.status, p.feedback, p.updated_at, l.title AS lesson_title, l.id AS lesson_id
+       FROM progress p JOIN lessons l ON l.id = p.lesson_id WHERE p.user_id = ? ORDER BY p.updated_at DESC LIMIT 100`,
+    )
+    .all(req.user.id);
+  const bySkill = {};
+  SKILLS.forEach((s) => {
+    const list = rows.filter((x) => x.skill === s && x.status !== 'pending' && x.max_score > 0);
+    bySkill[s] = list.length ? Math.round((100 * list.reduce((a, x) => a + x.score / x.max_score, 0)) / list.length) : 0;
+  });
+  res.json({ results: rows, bySkill });
+});
+
+// ===== Dars yaratish (o'qituvchi/admin) =====
+function validateLesson(b) {
+  if (!LEVELS.includes(b.level)) return "Daraja noto'g'ri";
+  if (!b.title) return 'Dars nomi majburiy';
+  if (!b.sources?.length && !b.sourceNote) return "Material manbasini ko'rsating";
+  return null;
+}
+
+function lessonData(b) {
+  const { level, order_no, title, topic, id, progress, is_custom, created_by, created_at, ...data } = b;
+  return data;
+}
+
+r.post('/', requireRole('teacher', 'admin', 'superadmin'), (req, res) => {
+  const b = req.body || {};
+  const err = validateLesson(b);
+  if (err) return res.status(400).json({ error: err });
+  const max = db.prepare('SELECT COALESCE(MAX(order_no), 0) m FROM lessons WHERE level = ?').get(b.level).m;
+  const info = db
+    .prepare('INSERT INTO lessons (level, order_no, title, topic, data, is_custom, created_by) VALUES (?,?,?,?,?,1,?)')
+    .run(b.level, Number(b.order_no) || max + 1, b.title, b.topic || '', JSON.stringify(lessonData(b)), req.user.id);
+  res.json(parseLesson(db.prepare('SELECT * FROM lessons WHERE id = ?').get(info.lastInsertRowid)));
+});
+
+r.put('/:id', requireRole('teacher', 'admin', 'superadmin'), (req, res) => {
+  const row = db.prepare('SELECT * FROM lessons WHERE id = ?').get(req.params.id);
+  if (!row) return res.status(404).json({ error: 'Topilmadi' });
+  if (req.user.role === 'teacher' && row.created_by !== req.user.id) return res.status(403).json({ error: "Faqat o'zingiz yaratgan darsni tahrirlay olasiz" });
+  const b = { ...parseLesson(row), ...req.body };
+  const err = validateLesson(b);
+  if (err) return res.status(400).json({ error: err });
+  db.prepare('UPDATE lessons SET level=?, order_no=?, title=?, topic=?, data=? WHERE id=?').run(b.level, Number(b.order_no) || row.order_no, b.title, b.topic || '', JSON.stringify(lessonData(b)), row.id);
+  res.json(parseLesson(db.prepare('SELECT * FROM lessons WHERE id = ?').get(row.id)));
+});
+
+r.delete('/:id', requireRole('teacher', 'admin', 'superadmin'), (req, res) => {
+  const row = db.prepare('SELECT * FROM lessons WHERE id = ?').get(req.params.id);
+  if (!row) return res.json({ ok: true });
+  if (req.user.role === 'teacher' && row.created_by !== req.user.id) return res.status(403).json({ error: "Ruxsat yo'q" });
+  db.prepare('DELETE FROM lessons WHERE id = ?').run(row.id);
+  res.json({ ok: true });
+});
+
+export default r;

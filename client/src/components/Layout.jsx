@@ -2,7 +2,7 @@ import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useEffect, useState, useCallback } from 'react';
 import {
   Home, BookOpen, MessageCircle, Languages, Trophy, Video, Library, LogOut, Users, ClipboardCheck, NotebookPen, GraduationCap,
-  Megaphone, Coins, ClipboardList, CalendarDays, LayoutGrid, BookMarked, BarChart3, Menu, X, UserCircle, Bell,
+  Megaphone, Coins, ClipboardList, CalendarDays, LayoutGrid, BookMarked, BarChart3, Menu, X, UserCircle, Bell, Award,
 } from 'lucide-react';
 import { useAuth } from '../lib/auth.jsx';
 import { ROLE_NAMES } from '../lib/levels.js';
@@ -17,6 +17,7 @@ const NAV = {
     { to: '/', label: 'Bosh sahifa', icon: Home, end: true },
     { to: '/course', label: 'Mening kursim', icon: BookOpen },
     { to: '/tasks', label: 'Vazifalar', icon: ClipboardList },
+    { to: '/mock', label: 'IELTS Mock', icon: Award },
     { to: '/words', label: "Lug'atim", icon: BookMarked },
     { to: '/results', label: 'Natijalarim', icon: BarChart3 },
     { to: '/live', label: 'Jonli darslar', icon: Video, section: 'Muloqot' },
@@ -33,6 +34,7 @@ const NAV = {
     { to: '/assignments', label: 'Vazifalar yaratish', icon: ClipboardList },
     { to: '/homework', label: 'Uy vazifalari', icon: NotebookPen },
     { to: '/review', label: 'Tekshirish', icon: ClipboardCheck },
+    { to: '/mock', label: 'IELTS Mock', icon: Award },
     { to: '/leaderboard', label: 'Reyting', icon: Trophy },
     { to: '/lessons', label: 'Darslar dasturi', icon: GraduationCap },
     { to: '/live', label: 'Jonli darslar', icon: Video, section: 'Muloqot' },
@@ -50,6 +52,7 @@ const NAV = {
     { to: '/assignments', label: 'Vazifalar', icon: ClipboardList },
     { to: '/homework', label: 'Uy vazifalari', icon: NotebookPen },
     { to: '/review', label: 'Tekshirish', icon: ClipboardCheck },
+    { to: '/mock', label: 'IELTS Mock', icon: Award },
     { to: '/leaderboard', label: 'Reyting', icon: Trophy },
     { to: '/lessons', label: 'Darslar dasturi', icon: BookOpen },
     { to: '/chat', label: 'Murojaatlar va chat', icon: MessageCircle, badge: true, section: 'Muloqot' },
@@ -210,7 +213,7 @@ export default function Layout() {
           })}
         </div>
       </nav>
-      {!loc.pathname.startsWith('/translator') && !loc.pathname.startsWith('/chat') && !/^\/assignments\/(new|\d+\/edit)/.test(loc.pathname) && <TranslatorWidget />}
+      {!loc.pathname.startsWith('/translator') && !loc.pathname.startsWith('/chat') && !loc.pathname.startsWith('/mock/') && !/^\/assignments\/(new|\d+\/edit)/.test(loc.pathname) && <TranslatorWidget />}
       <Toast message={toast} onClose={() => setToast('')} />
     </div>
   );

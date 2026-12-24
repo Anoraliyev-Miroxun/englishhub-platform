@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { BookOpen, Headphones, PenLine, Mic, Flame, Star, CheckCircle2, Lock, ArrowRight, Video, Megaphone, MessageCircle, ClipboardList } from 'lucide-react';
+import { BookOpen, Headphones, PenLine, Mic, Flame, Star, CheckCircle2, Lock, ArrowRight, Video, Megaphone, MessageCircle, ClipboardList, Award } from 'lucide-react';
 import { useAuth } from '../../lib/auth.jsx';
 import { useApi, timeAgo, toDate } from '../../lib/hooks.js';
 import { levelOf } from '../../lib/levels.js';
@@ -51,6 +51,12 @@ export default function StudentHome() {
           <ArrowRight className="h-5 w-5 text-amber-600" />
         </Link>
       )}
+
+      <Link to="/mock" className="flex items-center gap-4 rounded-2xl border border-brand-200 bg-brand-50 p-4 transition hover:shadow-md">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-600 text-white"><Award className="h-5 w-5" /></div>
+        <div className="flex-1"><div className="font-bold text-slate-900">IELTS Mock test</div><div className="text-sm text-slate-600">Imtihon formatida ishlab, taxminiy band ballingizni bilib oling</div></div>
+        <ArrowRight className="h-5 w-5 text-brand-600" />
+      </Link>
 
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <Stat icon={Flame} label="Kunlik streak" value={`${user.streak || 0} kun`} tone="amber" />

@@ -28,6 +28,9 @@ import AssignmentEditor from './pages/teacher/AssignmentEditor.jsx';
 import AssignmentResults from './pages/teacher/AssignmentResults.jsx';
 import DailyPlan from './pages/teacher/DailyPlan.jsx';
 import Tasks from './pages/student/Tasks.jsx';
+import Mock from './pages/student/Mock.jsx';
+import MockAttempt from './pages/MockAttempt.jsx';
+import MockReview from './pages/teacher/MockReview.jsx';
 import TaskPage from './pages/student/TaskPage.jsx';
 import Lessons from './pages/teacher/Lessons.jsx';
 import AdminHome from './pages/admin/AdminHome.jsx';
@@ -84,6 +87,8 @@ export default function App() {
         <Route path="assignments/:id/results" element={<Only roles={staff}><AssignmentResults /></Only>} />
         <Route path="tasks" element={<Only roles={['student']}><Tasks /></Only>} />
         <Route path="tasks/:id" element={<Only roles={['student']}><TaskPage /></Only>} />
+        <Route path="mock" element={user.role === 'student' ? <Mock /> : <MockReview />} />
+        <Route path="mock/:id" element={<MockAttempt />} />
         <Route path="lessons" element={<Only roles={staff}><Lessons /></Only>} />
         <Route path="users" element={<Only roles={admins}><Users /></Only>} />
         <Route path="exchanges" element={<Only roles={admins}><Exchanges /></Only>} />

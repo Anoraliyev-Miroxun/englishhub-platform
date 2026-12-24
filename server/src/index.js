@@ -21,6 +21,7 @@ import chatRoutes, { canAccessRoom, saveMessage, roomMembers } from './routes/ch
 import translateRoutes from './routes/translate.js';
 import { startBot } from './telegram.js';
 import rewardsRoutes from './routes/rewards.js';
+import mockRoutes from './routes/mock.js';
 import { assignments as assignmentRoutes, plan as planRoutes } from './routes/assignments.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -46,14 +47,16 @@ app.use('/api/tools', translateRoutes);
 app.use('/api/rewards', rewardsRoutes);
 app.use('/api/assignments', assignmentRoutes);
 app.use('/api/plan', planRoutes);
+app.use('/api/mock', mockRoutes);
 app.use('/api', schoolRoutes);
 
 // Ovozli javoblar — faqat egasi, uning o'qituvchisi va adminlar uchun
 app.get('/api/uploads/:file', requireAuth, (req, res) => {
   const file = path.basename(req.params.file);
-  const p = db
-    .prepare('SELECT p.user_id, g.teacher_id FROM progress p JOIN users u ON u.id = p.user_id LEFT JOIN groups g ON g.id = u.group_id WHERE p.audio_path = ?')
-    .get(file);
+  if (file.length < 20) return res.status(404).end();
+  // Fayl dars, o'qituvchi vazifasi yoki mock testga tegishli bo'lishi mumkin
+  const owner = (from, where) => db.prepare(`SELECT p.user_id, g.teacher_id FROM ${from} p JOIN users u ON u.id = p.user_id LEFT JOIN groups g ON g.id = u.group_id WHERE ${where}`).get(file);
+  const p = owner('progress', 'p.audio_path = ?') || owner('assignment_submissions', 'instr(p.answers, ?) > 0') || owner('mock_attempts', 'instr(p.answers, ?) > 0');
   if (!p) return res.status(404).end();
   const u = req.user;
   if (u.id !== p.user_id && u.id !== p.teacher_id && !['admin', 'superadmin'].includes(u.role)) return res.status(403).end();

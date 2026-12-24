@@ -1,3 +1,4 @@
+import { _t } from '../lib/i18n.js';
 import { useCallback, useState } from 'react';
 import { Volume2, BookOpen, Languages } from 'lucide-react';
 import { api } from '../lib/api.js';
@@ -14,7 +15,7 @@ export default function TranslatorPage() {
   }, []);
   return (
     <div>
-      <PageHeader icon={Languages} title="Tarjimon va lug'at" subtitle="Matnni 12 ta tilga tarjima qiling. Inglizcha so'z kiritsangiz — izohli lug'at va talaffuz ham chiqadi." />
+      <PageHeader icon={Languages} title={_t("Tarjimon va lug'at")} subtitle={_t("Matnni 12 ta tilga tarjima qiling. Inglizcha so'z kiritsangiz — izohli lug'at va talaffuz ham chiqadi.")} />
       <div className="card p-5 sm:p-6"><Translator onDefinition={lookup} /></div>
       {(loading || def) && (
         <div className="card mt-6 p-6">
@@ -35,11 +36,11 @@ export default function TranslatorPage() {
                         <li key={j}>{d.definition}{d.example && <div className="ml-5 text-sm italic text-slate-500">"{d.example}"</div>}</li>
                       ))}
                     </ol>
-                    {m.synonyms.length > 0 && <div className="mt-1 text-sm text-slate-500">Sinonimlar: {m.synonyms.join(', ')}</div>}
+                    {m.synonyms.length > 0 && <div className="mt-1 text-sm text-slate-500">{_t("Sinonimlar: {0}", m.synonyms.join(', '))}</div>}
                   </div>
                 ))}
               </div>
-              <div className="mt-4 text-xs text-slate-400">Manba: {def.source}</div>
+              <div className="mt-4 text-xs text-slate-400">{_t("Manba: {0}", def.source)}</div>
             </>
           )}
         </div>

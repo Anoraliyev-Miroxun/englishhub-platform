@@ -1,3 +1,4 @@
+import { _t, _s } from '../../lib/i18n.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import {
@@ -12,11 +13,11 @@ import { levelOf } from '../../lib/levels.js';
 
 function Feedback({ p }) {
   if (!p) return null;
-  if (p.status === 'pending') return <div className="rounded-xl bg-amber-50 px-4 py-3 text-sm font-medium text-amber-800">⏳ Javobingiz o'qituvchiga yuborildi. Baholangandan keyin shu yerda ko'rasiz.</div>;
+  if (p.status === 'pending') return <div className="rounded-xl bg-amber-50 px-4 py-3 text-sm font-medium text-amber-800">{_t("⏳ Javobingiz o'qituvchiga yuborildi. Baholangandan keyin shu yerda ko'rasiz.")}</div>;
   if (p.status === 'reviewed')
     return (
       <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
-        <div className="font-bold text-emerald-800">O'qituvchi bahosi: {p.score}/10</div>
+        <div className="font-bold text-emerald-800">{_t("O'qituvchi bahosi: {0}/10", p.score)}</div>
         {p.feedback && <p className="mt-1 whitespace-pre-wrap text-sm text-emerald-900">{p.feedback}</p>}
       </div>
     );
@@ -61,16 +62,16 @@ function ClickableText({ text }) {
           <span className="font-bold">{sel}</span>
           <span className="text-slate-300">→</span>
           <span className="flex-1">{tr ?? <Loader2 className="h-4 w-4 animate-spin" />}</span>
-          <button className="rounded-lg p-1.5 hover:bg-white/10" onClick={() => speak(sel)} title="Tinglash"><Volume2 className="h-4 w-4" /></button>
+          <button className="rounded-lg p-1.5 hover:bg-white/10" onClick={() => speak(sel)} title={_t("Tinglash")}><Volume2 className="h-4 w-4" /></button>
           {tr && (
-            <button className="rounded-lg p-1.5 hover:bg-white/10" title="Lug'atimga saqlash" onClick={async () => { await api('/tools/words', { method: 'POST', body: { word: sel, translation: tr } }); setSaved(true); }}>
+            <button className="rounded-lg p-1.5 hover:bg-white/10" title={_t("Lug'atimga saqlash")} onClick={async () => { await api('/tools/words', { method: 'POST', body: { word: sel, translation: tr } }); setSaved(true); }}>
               {saved ? <CheckCircle2 className="h-4 w-4 text-emerald-400" /> : <BookmarkPlus className="h-4 w-4" />}
             </button>
           )}
           <button className="rounded-lg p-1.5 hover:bg-white/10" onClick={() => setSel(null)}><XCircle className="h-4 w-4" /></button>
         </div>
       )}
-      <div className="mt-2 text-xs text-slate-400">💡 Istalgan so'zni bosing — tarjimasi chiqadi.</div>
+      <div className="mt-2 text-xs text-slate-400">{_t("💡 Istalgan so'zni bosing — tarjimasi chiqadi.")}</div>
     </div>
   );
 }
@@ -110,8 +111,7 @@ function Quiz({ questions, onSubmit, result, preview }) {
       })}
       {!submitted && !preview && (
         <button className="btn-primary" disabled={!all || busy} onClick={async () => { setBusy(true); await onSubmit(questions.map((_, i) => ans[i])); setBusy(false); }}>
-          <Send className="h-4 w-4" /> Javoblarni tekshirish
-        </button>
+          <Send className="h-4 w-4" />{_t(" Javoblarni tekshirish")}</button>
       )}
     </div>
   );
@@ -129,7 +129,7 @@ function VocabSection({ lesson, progress, onSubmitted, preview }) {
   return (
     <div className="space-y-6">
       <div className="rounded-2xl border border-brand-100 bg-gradient-to-br from-brand-50 to-white p-5">
-        <div className="flex items-center gap-2 font-bold text-brand-700"><Lightbulb className="h-5 w-5" /> Grammatika: {lesson.grammar}</div>
+        <div className="flex items-center gap-2 font-bold text-brand-700"><Lightbulb className="h-5 w-5" />{_t(" Grammatika: {0}", lesson.grammar)}</div>
         <p className="mt-2 leading-relaxed text-slate-700">{lesson.grammarNote}</p>
         {lesson.grammarExamples?.length > 0 && (
           <ul className="mt-3 space-y-1.5">
@@ -145,8 +145,8 @@ function VocabSection({ lesson, progress, onSubmitted, preview }) {
 
       <div>
         <div className="mb-3 flex items-center justify-between">
-          <h3 className="font-bold">Yangi so'zlar</h3>
-          {!preview && <button className="btn-outline py-2 text-xs" onClick={() => setQuiz((q) => !q)}>{quiz ? "Ro'yxatga qaytish" : "So'zlarni tekshirish"}</button>}
+          <h3 className="font-bold">{_t("Yangi so'zlar")}</h3>
+          {!preview && <button className="btn-outline py-2 text-xs" onClick={() => setQuiz((q) => !q)}>{quiz ? _t("Ro'yxatga qaytish") : _t("So'zlarni tekshirish")}</button>}
         </div>
         {!quiz ? (
           <div className="grid gap-3 sm:grid-cols-2">
@@ -161,14 +161,14 @@ function VocabSection({ lesson, progress, onSubmitted, preview }) {
             ))}
           </div>
         ) : res?.done ? (
-          <div className="rounded-xl bg-emerald-50 p-4 font-semibold text-emerald-800">✅ Natija: {res.score}/{res.max}. <button className="ml-2 underline" onClick={() => { setRes(null); setAns({}); }}>Qayta urinish</button></div>
+          <div className="rounded-xl bg-emerald-50 p-4 font-semibold text-emerald-800">{_t("✅ Natija: {0}/{1}. ", res.score, res.max)}<button className="ml-2 underline" onClick={() => { setRes(null); setAns({}); }}>{_t("Qayta urinish")}</button></div>
         ) : (
           <div className="space-y-3">
             {vocab.map((v, i) => (
               <div key={v.word} className="flex flex-col gap-2 rounded-xl border border-slate-100 p-3 sm:flex-row sm:items-center">
                 <div className="w-40 font-bold">{v.word}</div>
                 <select className={`input flex-1 ${res?.correct ? (res.correct[i] ? 'border-emerald-400 bg-emerald-50' : 'border-rose-300 bg-rose-50') : ''}`} value={ans[v.word] || ''} onChange={(e) => setAns({ ...ans, [v.word]: e.target.value })}>
-                  <option value="">Tarjimasini tanlang…</option>
+                  <option value="">{_t("Tarjimasini tanlang…")}</option>
                   {options[v.word].map((o) => <option key={o} value={o}>{o}</option>)}
                 </select>
               </div>
@@ -183,8 +183,7 @@ function VocabSection({ lesson, progress, onSubmitted, preview }) {
                 setTimeout(() => setRes({ done: true, score: r.score, max: r.max }), 2500);
               }}
             >
-              <Send className="h-4 w-4" /> Tekshirish
-            </button>
+              <Send className="h-4 w-4" />{_t(" Tekshirish")}</button>
           </div>
         )}
       </div>
@@ -203,7 +202,7 @@ function ListeningSection({ lesson, progress, onSubmit, preview }) {
     if (playing) { stopSpeaking(); return setPlaying(false); }
     const ok = speak(L.script.replace(/\b([A-Z][a-z]*|[A-Z]):\s/g, ''), { lang: L.voice, rate, onend: () => setPlaying(false) });
     if (ok) { setPlaying(true); setPlays((p) => p + 1); }
-    else alert("Brauzeringiz ovozli o'qishni qo'llab-quvvatlamaydi. Chrome yoki Edge'dan foydalaning.");
+    else alert(_t("Brauzeringiz ovozli o'qishni qo'llab-quvvatlamaydi. Chrome yoki Edge'dan foydalaning."));
   };
   return (
     <div className="space-y-5">
@@ -213,16 +212,16 @@ function ListeningSection({ lesson, progress, onSubmit, preview }) {
         </button>
         <div className="flex-1 text-center sm:text-left">
           <div className="text-lg font-bold">{L.title}</div>
-          <div className="text-sm opacity-90">Diqqat bilan tinglang, so'ng savollarga javob bering. Tinglandi: {plays} marta</div>
+          <div className="text-sm opacity-90">{_t("Diqqat bilan tinglang, so'ng savollarga javob bering. Tinglandi: {0} marta", plays)}</div>
         </div>
         <div className="flex gap-1 rounded-xl bg-white/15 p-1">
           {[0.75, 0.9, 1.05].map((r) => (
-            <button key={r} onClick={() => setRate(r)} className={`rounded-lg px-3 py-1.5 text-xs font-bold ${rate === r ? 'bg-white text-emerald-700' : 'text-white'}`}>{r === 0.75 ? 'Sekin' : r === 0.9 ? "O'rtacha" : 'Tabiiy'}</button>
+            <button key={r} onClick={() => setRate(r)} className={`rounded-lg px-3 py-1.5 text-xs font-bold ${rate === r ? 'bg-white text-emerald-700' : 'text-white'}`}>{r === 0.75 ? _t("Sekin") : r === 0.9 ? _t("O'rtacha") : _t("Tabiiy")}</button>
           ))}
         </div>
       </div>
       {(progress || preview) && (
-        <button className="btn-ghost text-sm" onClick={() => setShowScript((s) => !s)}><Eye className="h-4 w-4" /> {showScript ? 'Matnni yashirish' : "Matnni (transcript) ko'rish"}</button>
+        <button className="btn-ghost text-sm" onClick={() => setShowScript((s) => !s)}><Eye className="h-4 w-4" /> {showScript ? _t("Matnni yashirish") : _t("Matnni (transcript) ko'rish")}</button>
       )}
       {showScript && <div className="whitespace-pre-line rounded-xl bg-slate-50 p-4 text-[15px] leading-relaxed text-slate-700">{L.script.replace(/\s([A-Z][a-z]*|[A-Z]):\s/g, '\n$1: ')}</div>}
       <Quiz questions={L.questions} onSubmit={onSubmit} result={progress?.result} preview={preview} />
@@ -243,20 +242,20 @@ function WritingSection({ lesson, progress, onSubmitted, preview }) {
         <div className="font-bold text-slate-900">{W.prompt}</div>
         <div className="mt-1 text-sm text-slate-600">🇺🇿 {W.promptUz}</div>
         {W.tips?.length > 0 && <ul className="mt-3 list-inside list-disc text-sm text-slate-600">{W.tips.map((t) => <li key={t}>{t}</li>)}</ul>}
-        <div className="mt-2 text-xs font-semibold text-amber-700">Kamida {W.minWords} ta so'z</div>
+        <div className="mt-2 text-xs font-semibold text-amber-700">{_t("Kamida {0} ta so'z", W.minWords)}</div>
       </div>
       {!preview && (
         <>
-          <textarea value={text} onChange={(e) => setText(e.target.value)} disabled={locked} rows={12} className="input font-[450] leading-relaxed" placeholder="Javobingizni inglizcha yozing..." spellCheck />
+          <textarea value={text} onChange={(e) => setText(e.target.value)} disabled={locked} rows={12} className="input font-[450] leading-relaxed" placeholder={_t("Javobingizni inglizcha yozing...")} spellCheck />
           <div className="flex items-center justify-between">
-            <span className={`text-sm font-semibold ${words >= W.minWords ? 'text-emerald-600' : 'text-slate-400'}`}>{words} / {W.minWords} so'z</span>
+            <span className={`text-sm font-semibold ${words >= W.minWords ? 'text-emerald-600' : 'text-slate-400'}`}>{_t("{0} / {1} so'z", words, W.minWords)}</span>
             {!locked && (
               <button className="btn-primary" disabled={busy || words < Math.min(W.minWords, 10)} onClick={async () => {
                 setBusy(true); setErr('');
                 try { onSubmitted(await api(`/lessons/${lesson.id}/submit`, { method: 'POST', body: { skill: 'writing', text } })); } catch (e) { setErr(e.message); }
                 setBusy(false);
               }}>
-                <Send className="h-4 w-4" /> {progress ? 'Qayta yuborish' : "O'qituvchiga yuborish"}
+                <Send className="h-4 w-4" /> {progress ? _t("Qayta yuborish") : _t("O'qituvchiga yuborish")}
               </button>
             )}
           </div>
@@ -299,7 +298,7 @@ function SpeakingSection({ lesson, progress, onSubmitted, preview }) {
         try { r.start(); recog.current = r; } catch { /* ignore */ }
       }
     } catch {
-      setErr("Mikrofonga ruxsat berilmadi. Brauzer sozlamalaridan mikrofonni yoqing.");
+      setErr(_t("Mikrofonga ruxsat berilmadi. Brauzer sozlamalaridan mikrofonni yoqing."));
     }
   };
   const stop = () => { mr.current?.stop(); recog.current?.stop(); clearInterval(timer.current); setRec(false); };
@@ -328,7 +327,7 @@ function SpeakingSection({ lesson, progress, onSubmitted, preview }) {
             ))}
           </ul>
         )}
-        <div className="mt-2 text-xs font-semibold text-rose-700">Tavsiya etilgan davomiylik: {S.seconds} soniya</div>
+        <div className="mt-2 text-xs font-semibold text-rose-700">{_t("Tavsiya etilgan davomiylik: {0} soniya", S.seconds)}</div>
       </div>
       {!preview && !locked && (
         <div className="card flex flex-col items-center gap-4 p-6 text-center">
@@ -336,14 +335,14 @@ function SpeakingSection({ lesson, progress, onSubmitted, preview }) {
             {rec ? <Square className="h-8 w-8" /> : <Mic className="h-9 w-9" />}
           </button>
           <div className="text-2xl font-extrabold tabular-nums">{String(Math.floor(secs / 60)).padStart(2, '0')}:{String(secs % 60).padStart(2, '0')}</div>
-          <div className="text-sm text-slate-500">{rec ? 'Yozilmoqda… tugatish uchun bosing' : blob ? "Yozuvni tinglab ko'ring va yuboring" : 'Yozishni boshlash uchun mikrofonni bosing'}</div>
-          {transcript && <div className="w-full rounded-xl bg-slate-50 p-3 text-left text-sm text-slate-600"><b>Avtomatik matn:</b> {transcript}</div>}
+          <div className="text-sm text-slate-500">{rec ? _t("Yozilmoqda… tugatish uchun bosing") : blob ? _t("Yozuvni tinglab ko'ring va yuboring") : _t("Yozishni boshlash uchun mikrofonni bosing")}</div>
+          {transcript && <div className="w-full rounded-xl bg-slate-50 p-3 text-left text-sm text-slate-600"><b>{_t("Avtomatik matn:")}</b> {transcript}</div>}
           {blob && !rec && (
             <div className="flex w-full flex-col items-center gap-3">
               <audio controls src={URL.createObjectURL(blob)} className="w-full max-w-md" />
               <div className="flex gap-2">
-                <button className="btn-outline" onClick={start}><RotateCcw className="h-4 w-4" /> Qayta yozish</button>
-                <button className="btn-primary" disabled={busy} onClick={send}><Send className="h-4 w-4" /> Yuborish</button>
+                <button className="btn-outline" onClick={start}><RotateCcw className="h-4 w-4" />{_t(" Qayta yozish")}</button>
+                <button className="btn-primary" disabled={busy} onClick={send}><Send className="h-4 w-4" />{_t(" Yuborish")}</button>
               </div>
             </div>
           )}
@@ -352,7 +351,7 @@ function SpeakingSection({ lesson, progress, onSubmitted, preview }) {
       )}
       {progress?.audio_path && (
         <div className="card p-4">
-          <div className="mb-2 text-sm font-bold text-slate-500">Yuborilgan javobingiz</div>
+          <div className="mb-2 text-sm font-bold text-slate-500">{_t("Yuborilgan javobingiz")}</div>
           <audio controls src={fileUrl(progress.audio_path)} className="w-full" />
         </div>
       )}
@@ -372,15 +371,15 @@ export default function LessonPage() {
   const preview = user.role !== 'student';
 
   if (loading) return <PageLoader />;
-  if (error) return <div className="card p-8 text-center"><div className="text-lg font-bold">{error}</div><Link to="/course" className="btn-outline mt-4">Kursga qaytish</Link></div>;
+  if (error) return <div className="card p-8 text-center"><div className="text-lg font-bold">{error}</div><Link to="/course" className="btn-outline mt-4">{_t("Kursga qaytish")}</Link></div>;
 
   const progress = lesson.progress || {};
   const merged = { ...progress };
   Object.entries(results).forEach(([k, v]) => (merged[k] = { ...(merged[k] || {}), ...v }));
 
   const handleResult = (skill) => (r) => {
-    if (r.xp) setToast(`+${r.xp} XP! ${r.max && r.status === 'auto' ? `Natija: ${r.score}/${r.max}` : ''}`);
-    else setToast(r.status === 'pending' ? "Yuborildi! O'qituvchi tekshiradi." : `Natija: ${r.score}/${r.max}`);
+    if (r.xp) setToast(`+${r.xp} XP! ${r.max && r.status === 'auto' ? _t("Natija: {0}/{1}", r.score, r.max) : ''}`);
+    else setToast(r.status === 'pending' ? _t("Yuborildi! O'qituvchi tekshiradi.") : _t("Natija: {0}/{1}", r.score, r.max));
     refresh();
     if (skill === 'reading' || skill === 'listening') {
       api(`/lessons/${id}`).then(setData);
@@ -400,7 +399,7 @@ export default function LessonPage() {
   };
 
   const tabs = [
-    { id: 'learn', label: "Grammatika va lug'at", icon: Lightbulb, done: !!merged.vocabulary },
+    { id: 'learn', label: _t("Grammatika va lug'at"), icon: Lightbulb, done: !!merged.vocabulary },
     { id: 'reading', label: 'Reading', icon: BookOpen, done: !!merged.reading },
     { id: 'listening', label: 'Listening', icon: Headphones, done: !!merged.listening },
     { id: 'writing', label: 'Writing', icon: PenLine, done: !!merged.writing },
@@ -410,7 +409,7 @@ export default function LessonPage() {
   const visibleTabs = tabs.filter((t) => !off.includes(t.id === 'learn' ? 'vocabulary' : t.id));
   tabs.length = 0; tabs.push(...visibleTabs);
   const totalSections = tabs.length;
-  if (preview) tabs.push({ id: 'sources', label: 'Manbalar', icon: ShieldCheck });
+  if (preview) tabs.push({ id: 'sources', label: _t("Manbalar"), icon: ShieldCheck });
   const doneCount = tabs.filter((t) => t.done).length;
   const nextTab = tabs[tabs.findIndex((t) => t.id === tab) + 1];
   const lvl = levelOf(lesson.level);
@@ -418,7 +417,7 @@ export default function LessonPage() {
 
   return (
     <div className="mx-auto max-w-4xl">
-      <Link to={preview ? '/lessons' : '/course'} className="btn-ghost -ml-3 mb-3"><ArrowLeft className="h-4 w-4" /> {preview ? 'Darslar dasturi' : 'Mening kursim'}</Link>
+      <Link to={preview ? '/lessons' : '/course'} className="btn-ghost -ml-3 mb-3"><ArrowLeft className="h-4 w-4" /> {preview ? _t("Darslar dasturi") : _t("Mening kursim")}</Link>
       <div className={`relative overflow-hidden rounded-3xl bg-gradient-to-br ${lvl.color} p-6 text-white shadow-lg sm:p-7`}>
         <div className="absolute -right-12 -top-12 h-44 w-44 rounded-full bg-white/10" />
         <div className="relative flex items-center gap-5">
@@ -426,14 +425,14 @@ export default function LessonPage() {
             <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
               <span className="rounded-full bg-white/20 px-2.5 py-1">{lvl.name}</span>
               {lesson.cefr && <span className="rounded-full bg-white/20 px-2.5 py-1">CEFR {lesson.cefr}</span>}
-              <span className="rounded-full bg-white/20 px-2.5 py-1">{lesson.order_no}-dars</span>
+              <span className="rounded-full bg-white/20 px-2.5 py-1">{_t("{0}-dars", lesson.order_no)}</span>
             </div>
             <h1 className="mt-3 text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">{lesson.title}</h1>
             <p className="mt-1 text-sm opacity-90">{lesson.topic} · {lesson.grammar}</p>
           </div>
           {!preview && (
             <ProgressRing value={(doneCount / Math.max(1, totalSections)) * 100} size={84} stroke={8}>
-              <div className="text-center leading-none"><div className="text-xl font-extrabold">{doneCount}/{totalSections}</div><div className="mt-0.5 text-[10px] font-semibold opacity-90">bo'lim</div></div>
+              <div className="text-center leading-none"><div className="text-xl font-extrabold">{doneCount}/{totalSections}</div><div className="mt-0.5 text-[10px] font-semibold opacity-90">{_t("bo'lim")}</div></div>
             </ProgressRing>
           )}
         </div>
@@ -453,15 +452,15 @@ export default function LessonPage() {
         })}
       </div>
 
-      {lesson.teacher_note && <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">📌 <b>O'qituvchi izohi:</b> {lesson.teacher_note}</div>}
+      {lesson.teacher_note && <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">📌 <b>{_t("O'qituvchi izohi:")}</b> {lesson.teacher_note}</div>}
       {!preview && totalSections > 0 && doneCount === totalSections && (
         <div className="mt-4 flex items-center gap-4 rounded-2xl border border-emerald-200 bg-gradient-to-r from-emerald-50 to-teal-50 p-4">
           <div className="text-3xl">🎉</div>
           <div className="flex-1">
-            <div className="font-bold text-emerald-900">Dars tugatildi! Barakalla!</div>
-            <div className="text-sm text-emerald-800">Ertaga yangi dars ochiladi. Writing va Speaking bahosini o'qituvchingiz qo'yadi.</div>
+            <div className="font-bold text-emerald-900">{_t("Dars tugatildi! Barakalla!")}</div>
+            <div className="text-sm text-emerald-800">{_t("Ertaga yangi dars ochiladi. Writing va Speaking bahosini o'qituvchingiz qo'yadi.")}</div>
           </div>
-          <Link to="/course" className="btn-primary hidden sm:inline-flex">Kursga</Link>
+          <Link to="/course" className="btn-primary hidden sm:inline-flex">{_t("Kursga")}</Link>
         </div>
       )}
       <div className="card mt-4 p-5 sm:p-8">
@@ -478,24 +477,22 @@ export default function LessonPage() {
         {tab === 'speaking' && <SpeakingSection lesson={lesson} progress={progress.speaking} onSubmitted={handleResult('speaking')} preview={preview} />}
         {tab === 'sources' && (
           <div className="space-y-4">
-            <div className="rounded-xl bg-sky-50 p-4 text-sm text-sky-900">
-              Bu dars matnlari va mashqlari EnglishHub uchun original yozilgan. Daraja, grammatika va lug'at tanlovi quyidagi xalqaro manbalarga muvofiqlashtirilgan — tekshirish va qo'shimcha mashq uchun foydalaning.
-            </div>
+            <div className="rounded-xl bg-sky-50 p-4 text-sm text-sky-900">{_t("Bu dars matnlari va mashqlari EnglishHub uchun original yozilgan. Daraja, grammatika va lug'at tanlovi quyidagi xalqaro manbalarga muvofiqlashtirilgan — tekshirish va qo'shimcha mashq uchun foydalaning.")}</div>
             {(lesson.sources || []).map((k) => sources?.[k] && (
               <a key={k} href={sources[k].url} target="_blank" rel="noreferrer" className="flex items-start gap-3 rounded-xl border border-slate-100 p-4 hover:border-brand-200 hover:bg-brand-50/30">
                 <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" />
                 <div className="flex-1">
-                  <div className="font-bold">{sources[k].name}</div>
+                  <div className="font-bold">{_s(sources[k].name)}</div>
                   <div className="text-xs text-slate-500">{sources[k].org}</div>
-                  <div className="mt-1 text-sm text-slate-600">{sources[k].use}</div>
+                  <div className="mt-1 text-sm text-slate-600">{_s(sources[k].use)}</div>
                 </div>
                 <ExternalLink className="h-4 w-4 text-slate-400" />
               </a>
             ))}
-            {lesson.sourceNote && <div className="rounded-xl border border-slate-100 p-4 text-sm"><b>O'qituvchi izohi:</b> {lesson.sourceNote}</div>}
+            {lesson.sourceNote && <div className="rounded-xl border border-slate-100 p-4 text-sm"><b>{_t("O'qituvchi izohi:")}</b> {lesson.sourceNote}</div>}
             {lesson.extra?.length > 0 && (
               <div>
-                <div className="mb-2 font-bold">Qo'shimcha mashqlar uchun</div>
+                <div className="mb-2 font-bold">{_t("Qo'shimcha mashqlar uchun")}</div>
                 {lesson.extra.map((e) => <a key={e.url} href={e.url} target="_blank" rel="noreferrer" className="flex items-center gap-2 py-1 text-sm font-medium text-brand-600 hover:underline"><ExternalLink className="h-3.5 w-3.5" />{e.title}</a>)}
               </div>
             )}
@@ -503,8 +500,7 @@ export default function LessonPage() {
         )}
         {nextTab && (
           <div className="mt-8 flex justify-end border-t border-slate-100 pt-5">
-            <button className="btn-outline" onClick={() => { setTab(nextTab.id); window.scrollTo({ top: 0, behavior: 'smooth' }); document.querySelector('main')?.scrollTo({ top: 0, behavior: 'smooth' }); }}>
-              Keyingi bo'lim: {nextTab.label} <ArrowRight className="h-4 w-4" />
+            <button className="btn-outline" onClick={() => { setTab(nextTab.id); window.scrollTo({ top: 0, behavior: 'smooth' }); document.querySelector('main')?.scrollTo({ top: 0, behavior: 'smooth' }); }}>{_t("Keyingi bo'lim: {0} ", nextTab.label)}<ArrowRight className="h-4 w-4" />
             </button>
           </div>
         )}

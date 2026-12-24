@@ -1,3 +1,4 @@
+import { _t, _s } from './i18n.js';
 const TOKEN_KEY = 'eh_token';
 
 export const getToken = () => localStorage.getItem(TOKEN_KEY);
@@ -19,7 +20,7 @@ export async function api(path, { method = 'GET', body, form } = {}) {
     setToken(null);
     if (!location.pathname.startsWith('/login')) location.href = '/login';
   }
-  if (!res.ok) throw new Error(data.error || 'Xatolik yuz berdi');
+  if (!res.ok) throw new Error(_s(data.error) || _t("Xatolik yuz berdi"));
   return data;
 }
 

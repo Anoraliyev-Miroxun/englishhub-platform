@@ -1,3 +1,4 @@
+import { _t, dayMonth } from './i18n.js';
 import { useEffect, useState, useCallback } from 'react';
 import { api } from './api.js';
 
@@ -42,9 +43,9 @@ export function timeAgo(iso) {
   if (!iso) return '';
   const d = new Date(iso.includes('T') ? iso : iso.replace(' ', 'T') + 'Z');
   const s = (Date.now() - d.getTime()) / 1000;
-  if (s < 60) return 'hozirgina';
-  if (s < 3600) return `${Math.floor(s / 60)} daq oldin`;
-  if (s < 86400) return `${Math.floor(s / 3600)} soat oldin`;
-  return d.toLocaleDateString('uz-UZ', { day: 'numeric', month: 'short' });
+  if (s < 60) return _t("hozirgina");
+  if (s < 3600) return _t("{0} daq oldin", Math.floor(s / 60));
+  if (s < 86400) return _t("{0} soat oldin", Math.floor(s / 3600));
+  return dayMonth(d);
 }
 export const toDate = (iso) => new Date(iso.includes('T') ? iso : iso.replace(' ', 'T') + 'Z');

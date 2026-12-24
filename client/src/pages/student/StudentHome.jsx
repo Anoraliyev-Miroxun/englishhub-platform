@@ -1,3 +1,4 @@
+import { _t, dayMonth } from '../../lib/i18n.js';
 import { Link } from 'react-router-dom';
 import { BookOpen, Headphones, PenLine, Mic, Flame, Star, CheckCircle2, Lock, ArrowRight, Video, Megaphone, MessageCircle, ClipboardList, Award } from 'lucide-react';
 import { useAuth } from '../../lib/auth.jsx';
@@ -21,7 +22,7 @@ export default function StudentHome() {
   const pct = c.total ? Math.round((done / c.total) * 100) : 0;
   const nextLive = (live.data || []).find((l) => toDate(l.starts_at).getTime() + l.duration * 60000 > Date.now());
   const hour = new Date().getHours();
-  const greet = hour < 12 ? 'Xayrli tong' : hour < 18 ? 'Xayrli kun' : 'Xayrli kech';
+  const greet = hour < 12 ? _t("Xayrli tong") : hour < 18 ? _t("Xayrli kun") : _t("Xayrli kech");
 
   return (
     <div className="space-y-6">
@@ -32,14 +33,14 @@ export default function StudentHome() {
           <div className="min-w-0 flex-1">
             <div className="text-sm font-medium opacity-90">{greet}, {user.name.split(' ')[0]}! 👋</div>
             <div className="mt-1 text-2xl font-extrabold tracking-tight sm:text-4xl">{lvl.name}</div>
-            <div className="mt-0.5 text-sm font-medium opacity-90">{lvl.cefr} · {done} / {c.total} dars tugatildi</div>
+            <div className="mt-0.5 text-sm font-medium opacity-90">{_t("{0} · {1} / {2} dars tugatildi", lvl.cefr, done, c.total)}</div>
             <div className="mt-5 flex flex-wrap gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1.5 text-sm font-bold backdrop-blur"><Flame className="h-4 w-4" /> {user.streak || 0} kunlik streak</span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1.5 text-sm font-bold backdrop-blur"><Flame className="h-4 w-4" />{_t(" {0} kunlik streak", user.streak || 0)}</span>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1.5 text-sm font-bold backdrop-blur"><Star className="h-4 w-4" /> {user.xp || 0} XP</span>
             </div>
           </div>
           <ProgressRing value={pct} size={window.innerWidth < 640 ? 84 : 112} stroke={window.innerWidth < 640 ? 8 : 10}>
-            <div className="text-center"><div className="text-xl font-extrabold sm:text-2xl">{pct}%</div><div className="text-[11px] font-semibold opacity-90">daraja</div></div>
+            <div className="text-center"><div className="text-xl font-extrabold sm:text-2xl">{pct}%</div><div className="text-[11px] font-semibold opacity-90">{_t("darajadan")}</div></div>
           </ProgressRing>
         </div>
       </div>
@@ -47,22 +48,22 @@ export default function StudentHome() {
       {(tasks.data || []).filter((t) => !t.submission).length > 0 && (
         <Link to="/tasks" className="flex items-center gap-4 rounded-2xl border border-amber-200 bg-gradient-to-r from-amber-50 to-orange-50 p-4 transition hover:shadow-md">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-500 text-white"><ClipboardList className="h-5 w-5" /></div>
-          <div className="flex-1"><div className="font-bold text-amber-900">{tasks.data.filter((t) => !t.submission).length} ta yangi vazifa</div><div className="text-sm text-amber-800">O'qituvchingiz vazifa berdi — bajarishni unutmang</div></div>
+          <div className="flex-1"><div className="font-bold text-amber-900">{_t("{0} ta yangi vazifa", tasks.data.filter((t) => !t.submission).length)}</div><div className="text-sm text-amber-800">{_t("O'qituvchingiz vazifa berdi — bajarishni unutmang")}</div></div>
           <ArrowRight className="h-5 w-5 text-amber-600" />
         </Link>
       )}
 
       <Link to="/mock" className="flex items-center gap-4 rounded-2xl border border-brand-200 bg-brand-50 p-4 transition hover:shadow-md">
         <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-600 text-white"><Award className="h-5 w-5" /></div>
-        <div className="flex-1"><div className="font-bold text-slate-900">IELTS Mock test</div><div className="text-sm text-slate-600">Imtihon formatida ishlab, taxminiy band ballingizni bilib oling</div></div>
+        <div className="flex-1"><div className="font-bold text-slate-900">IELTS Mock test</div><div className="text-sm text-slate-600">{_t("Imtihon formatida ishlab, taxminiy band ballingizni bilib oling")}</div></div>
         <ArrowRight className="h-5 w-5 text-brand-600" />
       </Link>
 
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-        <Stat icon={Flame} label="Kunlik streak" value={`${user.streak || 0} kun`} tone="amber" />
-        <Stat icon={Star} label="Jami XP" value={user.xp || 0} tone="brand" />
-        <Stat icon={CheckCircle2} label="Tugatilgan darslar" value={done} tone="green" />
-        <Stat icon={ClipboardList} label="Tekshiruvdagi ishlar" value={(results.data?.results || []).filter((r) => r.status === 'pending').length} tone="sky" />
+        <Stat icon={Flame} label={_t("Kunlik streak")} value={_t("{0} kun", user.streak || 0)} tone="amber" />
+        <Stat icon={Star} label={_t("Jami XP")} value={user.xp || 0} tone="brand" />
+        <Stat icon={CheckCircle2} label={_t("Tugatilgan darslar")} value={done} tone="green" />
+        <Stat icon={ClipboardList} label={_t("Tekshiruvdagi ishlar")} value={(results.data?.results || []).filter((r) => r.status === 'pending').length} tone="sky" />
       </div>
 
       <div className="grid gap-6 xl:grid-cols-3">
@@ -72,12 +73,12 @@ export default function StudentHome() {
               <div className="h-1.5 bg-gradient-to-r from-brand-500 via-violet-500 to-fuchsia-500" />
               <div className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center">
                 <div className="flex-1">
-                  <div className="text-xs font-bold uppercase tracking-wider text-brand-600">Bugungi dars · {c.today.day}-kun</div>
+                  <div className="text-xs font-bold uppercase tracking-wider text-brand-600">{_t("Bugungi dars · {0}-kun", c.today.day)}</div>
                   <div className="mt-1 text-2xl font-extrabold">{c.today.title}</div>
                   <div className="mt-1 text-slate-500">{c.today.topic} · <span className="font-medium text-slate-700">{c.today.grammar}</span></div>
                 </div>
                 <Link to={`/lesson/${c.today.id}`} className="btn-primary px-6 py-3">
-                  {c.today.status === 'in-progress' ? 'Davom ettirish' : 'Boshlash'} <ArrowRight className="h-4 w-4" />
+                  {c.today.status === 'in-progress' ? _t("Davom ettirish") : _t("Boshlash")} <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
               <div className="grid grid-cols-2 border-t border-slate-100 bg-slate-50/50 sm:grid-cols-4">
@@ -96,16 +97,16 @@ export default function StudentHome() {
           ) : (
             <div className="card p-8 text-center">
               <div className="text-4xl">🎉</div>
-              <div className="mt-2 text-xl font-bold">Bugungi barcha darslar tugatildi!</div>
-              <p className="mt-1 text-slate-500">{c.unlocked < c.total ? 'Ertaga yangi dars ochiladi. Hozircha lug\'atingizni takrorlang.' : "Siz bu darajani tugatdingiz! O'qituvchingiz sizni keyingi darajaga o'tkazadi."}</p>
-              <Link to="/words" className="btn-outline mt-4">Lug'atni takrorlash</Link>
+              <div className="mt-2 text-xl font-bold">{_t("Bugungi barcha darslar tugatildi!")}</div>
+              <p className="mt-1 text-slate-500">{c.unlocked < c.total ? _t("Ertaga yangi dars ochiladi. Hozircha lug'atingizni takrorlang.") : _t("Siz bu darajani tugatdingiz! O'qituvchingiz sizni keyingi darajaga o'tkazadi.")}</p>
+              <Link to="/words" className="btn-outline mt-4">{_t("Lug'atni takrorlash")}</Link>
             </div>
           )}
 
           <div className="card p-6">
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-lg font-bold">Kurs xaritasi</h2>
-              <Link to="/course" className="text-sm font-semibold text-brand-600">Barchasi</Link>
+              <h2 className="text-lg font-bold">{_t("Kurs xaritasi")}</h2>
+              <Link to="/course" className="text-sm font-semibold text-brand-600">{_t("Barchasi")}</Link>
             </div>
             <div className="grid grid-cols-4 gap-2 sm:grid-cols-8">
               {c.lessons.map((l) => {
@@ -124,7 +125,7 @@ export default function StudentHome() {
 
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-1 xl:content-start">
           <div className="card p-5">
-            <div className="mb-3 text-sm font-bold text-slate-500">Mening o'qituvchim</div>
+            <div className="mb-3 text-sm font-bold text-slate-500">{_t("Mening o'qituvchim")}</div>
             {teacher ? (
               <div className="flex items-center gap-3">
                 <Avatar name={teacher.name} size={48} />
@@ -132,27 +133,27 @@ export default function StudentHome() {
                   <div className="font-bold">{teacher.name}</div>
                   <div className="truncate text-xs text-slate-500">{teacher.bio || group?.name}</div>
                 </div>
-                <Link to="/chat" className="btn-outline p-2.5" title="Yozish"><MessageCircle className="h-4 w-4" /></Link>
+                <Link to="/chat" className="btn-outline p-2.5" title={_t("Yozish")}><MessageCircle className="h-4 w-4" /></Link>
               </div>
             ) : (
-              <p className="text-sm text-slate-500">Siz hali guruhga biriktirilmagansiz. Administrator tez orada sizni o'qituvchiga biriktiradi. Savollar bo'lsa, <Link className="font-semibold text-brand-600" to="/chat">administratsiyaga yozing</Link>.</p>
+              <p className="text-sm text-slate-500">{_t("Siz hali guruhga biriktirilmagansiz. Administrator tez orada sizni o'qituvchiga biriktiradi. Savollar bo'lsa, ")}<Link className="font-semibold text-brand-600" to="/chat">{_t("administratsiyaga yozing")}</Link>.</p>
             )}
-            {group?.schedule && <div className="mt-3 rounded-xl bg-slate-50 px-3 py-2 text-xs text-slate-600">📅 Guruh: {group.name} · {group.schedule}</div>}
+            {group?.schedule && <div className="mt-3 rounded-xl bg-slate-50 px-3 py-2 text-xs text-slate-600">{_t("📅 Guruh: {0} · {1}", group.name, group.schedule)}</div>}
           </div>
 
           {nextLive && (
             <div className="card border-brand-200 bg-brand-50/50 p-5">
-              <div className="flex items-center gap-2 text-sm font-bold text-brand-700"><Video className="h-4 w-4" /> Jonli dars</div>
+              <div className="flex items-center gap-2 text-sm font-bold text-brand-700"><Video className="h-4 w-4" />{_t(" Jonli dars")}</div>
               <div className="mt-2 font-bold">{nextLive.title}</div>
-              <div className="text-sm text-slate-500">{toDate(nextLive.starts_at).toLocaleString('uz-UZ', { weekday: 'long', hour: '2-digit', minute: '2-digit' })}</div>
-              <Link to="/live" className="btn-primary mt-3 w-full">Qo'shilish</Link>
+              <div className="text-sm text-slate-500">{dayMonth(toDate(nextLive.starts_at), { weekday: true, time: true })}</div>
+              <Link to="/live" className="btn-primary mt-3 w-full">{_t("Qo'shilish")}</Link>
             </div>
           )}
 
           <div className="card p-5">
-            <div className="mb-3 flex items-center gap-2 text-sm font-bold text-slate-500"><Megaphone className="h-4 w-4" /> E'lonlar</div>
+            <div className="mb-3 flex items-center gap-2 text-sm font-bold text-slate-500"><Megaphone className="h-4 w-4" />{_t(" E'lonlar")}</div>
             {(ann.data || []).length === 0 ? (
-              <Empty title="E'lonlar yo'q" />
+              <Empty title={_t("E'lonlar yo'q")} />
             ) : (
               <div className="space-y-3">
                 {ann.data.slice(0, 4).map((a) => (

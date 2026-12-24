@@ -1,3 +1,4 @@
+import { _t } from '../lib/i18n.js';
 import { X, Loader2, Inbox } from 'lucide-react';
 import { useEffect } from 'react';
 import { levelOf } from '../lib/levels.js';
@@ -70,7 +71,7 @@ export function Modal({ open, onClose, title, children, wide }) {
       <div className={`card animate-pop max-h-[92vh] w-full overflow-y-auto rounded-b-none sm:rounded-2xl ${wide ? 'max-w-3xl' : 'max-w-lg'}`} onMouseDown={(e) => e.stopPropagation()}>
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-100 bg-white/95 px-5 py-4 backdrop-blur">
           <h3 className="text-lg font-bold">{title}</h3>
-          <button className="btn-ghost p-2" onClick={onClose} aria-label="Yopish"><X className="h-5 w-5" /></button>
+          <button className="btn-ghost p-2" onClick={onClose} aria-label={_t("Yopish")}><X className="h-5 w-5" /></button>
         </div>
         <div className="p-5">{children}</div>
       </div>

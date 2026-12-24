@@ -1,3 +1,4 @@
+import { _t } from '../../lib/i18n.js';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ChevronDown, ChevronUp, Trash2, Plus, Save, Copy, FilePlus2 } from 'lucide-react';
@@ -17,8 +18,8 @@ function PresetGallery({ onPick, groupId }) {
   useEffect(() => { if (!gid && groups.data?.length) setGid(String(groups.data[0].id)); }, [groups.data, gid]);
   return (
     <div>
-      <h1 className="text-2xl font-extrabold tracking-tight">Yangi vazifa</h1>
-      <p className="mb-6 mt-1 text-slate-500">Shablonni tanlang — keyin savollarni to'ldirasiz va xohlagancha topshiriq qo'shasiz.</p>
+      <h1 className="text-2xl font-extrabold tracking-tight">{_t("Yangi vazifa")}</h1>
+      <p className="mb-6 mt-1 text-slate-500">{_t("Shablonni tanlang — keyin savollarni to'ldirasiz va xohlagancha topshiriq qo'shasiz.")}</p>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {PRESETS.map((p) => (
           <button key={p.id} onClick={() => onPick({ template: p.id, title: p.id === 'blank' ? '' : p.name, blocks: p.blocks() })} className="card group flex items-start gap-4 p-5 text-left transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-lg">
@@ -28,10 +29,10 @@ function PresetGallery({ onPick, groupId }) {
         ))}
         <button onClick={() => setLessonPick(true)} className="card flex items-start gap-4 border-dashed p-5 text-left transition hover:border-brand-300 hover:shadow-lg">
           <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-600"><Copy className="h-6 w-6" /></span>
-          <span><span className="block font-bold">Tizim darsidan nusxa</span><span className="text-sm text-slate-500">Kunlik darsni nusxalab, o'zingizga moslang</span></span>
+          <span><span className="block font-bold">{_t("Tizim darsidan nusxa")}</span><span className="text-sm text-slate-500">{_t("Kunlik darsni nusxalab, o'zingizga moslang")}</span></span>
         </button>
       </div>
-      <Modal open={lessonPick} onClose={() => setLessonPick(false)} title="Qaysi darsdan nusxa olamiz?" wide>
+      <Modal open={lessonPick} onClose={() => setLessonPick(false)} title={_t("Qaysi darsdan nusxa olamiz?")} wide>
         <div className="space-y-3">
           <select className="input" value={gid} onChange={(e) => setGid(e.target.value)}>
             {(groups.data || []).map((g) => <option key={g.id} value={g.id}>{g.name} — {levelOf(g.level).name}</option>)}
@@ -39,7 +40,7 @@ function PresetGallery({ onPick, groupId }) {
           <div className="max-h-96 divide-y divide-slate-100 overflow-y-auto rounded-xl border border-slate-100">
             {(plan.data?.lessons || []).map((l) => (
               <button key={l.id} onClick={async () => { const d = await api(`/assignments/from-lesson/${l.id}`); onPick({ ...d, template: 'lesson-copy', group_id: gid }); }} className="flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-slate-50">
-                <span className="w-12 text-sm font-bold text-slate-400">{l.day}-kun</span>
+                <span className="w-12 text-sm font-bold text-slate-400">{_t("{0}-kun", l.day)}</span>
                 <span className="min-w-0 flex-1"><span className="block truncate font-semibold">{l.title}</span><span className="text-xs text-slate-500">{l.grammar}</span></span>
               </button>
             ))}
@@ -70,7 +71,7 @@ export default function AssignmentEditor() {
     if (lesson) {
       api(`/assignments/from-lesson/${lesson}`).then((d) => setF({
         ...base, ...d, template: 'lesson-copy',
-        title: params.get('replace') ? d.title : `${d.title} (qo'shimcha)`,
+        title: params.get('replace') ? d.title : _t("{0} (qo'shimcha)", d.title),
         replaces_lesson_id: params.get('replace') ? lesson : '',
         blocks: params.get('replace') ? d.blocks : d.blocks,
       }));
@@ -79,7 +80,7 @@ export default function AssignmentEditor() {
   }, [id]);
   useEffect(() => { if (f && !f.group_id && groups.data?.length) setF((x) => ({ ...x, group_id: String(groups.data[0].id) })); }, [groups.data, f]);
 
-  if (!id && !f && !params.get('lesson')) return <div className="mx-auto max-w-5xl"><Link to="/assignments" className="btn-ghost -ml-3 mb-3"><ArrowLeft className="h-4 w-4" /> Vazifalar</Link><PresetGallery groupId={params.get('group')} onPick={(p) => setF({ ...base, ...p, group_id: p.group_id || base.group_id })} /></div>;
+  if (!id && !f && !params.get('lesson')) return <div className="mx-auto max-w-5xl"><Link to="/assignments" className="btn-ghost -ml-3 mb-3"><ArrowLeft className="h-4 w-4" />{_t(" Vazifalar")}</Link><PresetGallery groupId={params.get('group')} onPick={(p) => setF({ ...base, ...p, group_id: p.group_id || base.group_id })} /></div>;
   if (!f || groups.loading) return <PageLoader />;
 
   const set = (patch) => setF((x) => ({ ...x, ...patch }));
@@ -100,41 +101,41 @@ export default function AssignmentEditor() {
 
   return (
     <div className="mx-auto max-w-4xl pb-24">
-      <Link to="/assignments" className="btn-ghost -ml-3 mb-3"><ArrowLeft className="h-4 w-4" /> Vazifalar</Link>
-      <h1 className="mb-5 text-2xl font-extrabold tracking-tight">{id ? 'Vazifani tahrirlash' : 'Yangi vazifa'}</h1>
+      <Link to="/assignments" className="btn-ghost -ml-3 mb-3"><ArrowLeft className="h-4 w-4" />{_t(" Vazifalar")}</Link>
+      <h1 className="mb-5 text-2xl font-extrabold tracking-tight">{id ? _t("Vazifani tahrirlash") : _t("Yangi vazifa")}</h1>
       {err && <div className="mb-4 rounded-xl bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700">{err}</div>}
 
       <div className="card mb-5 space-y-4 p-5 sm:p-6">
-        <label className="block"><span className="label">Vazifa nomi</span><input className="input text-lg font-bold" value={f.title} onChange={(e) => set({ title: e.target.value })} placeholder="masalan: Present Simple — mustahkamlash" /></label>
-        <label className="block"><span className="label">Umumiy ko'rsatma (ixtiyoriy)</span><textarea className="input min-h-20" value={f.instructions} onChange={(e) => set({ instructions: e.target.value })} placeholder="O'quvchilarga izoh..." /></label>
+        <label className="block"><span className="label">{_t("Vazifa nomi")}</span><input className="input text-lg font-bold" value={f.title} onChange={(e) => set({ title: e.target.value })} placeholder={_t("masalan: Present Simple — mustahkamlash")} /></label>
+        <label className="block"><span className="label">{_t("Umumiy ko'rsatma (ixtiyoriy)")}</span><textarea className="input min-h-20" value={f.instructions} onChange={(e) => set({ instructions: e.target.value })} placeholder={_t("O'quvchilarga izoh...")} /></label>
         <div className="grid gap-3 sm:grid-cols-3">
-          <label><span className="label">Guruh</span><select className="input" value={f.group_id} onChange={(e) => set({ group_id: e.target.value, replaces_lesson_id: '' })}>{(groups.data || []).map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}</select></label>
-          <label><span className="label">Ochiladi</span><input type="date" className="input" value={f.available_from || ''} onChange={(e) => set({ available_from: e.target.value })} /></label>
-          <label><span className="label">Muddat (ixtiyoriy)</span><input type="date" className="input" value={f.due_date || ''} onChange={(e) => set({ due_date: e.target.value })} /></label>
+          <label><span className="label">{_t("Guruh")}</span><select className="input" value={f.group_id} onChange={(e) => set({ group_id: e.target.value, replaces_lesson_id: '' })}>{(groups.data || []).map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}</select></label>
+          <label><span className="label">{_t("Ochiladi")}</span><input type="date" className="input" value={f.available_from || ''} onChange={(e) => set({ available_from: e.target.value })} /></label>
+          <label><span className="label">{_t("Muddat (ixtiyoriy)")}</span><input type="date" className="input" value={f.due_date || ''} onChange={(e) => set({ due_date: e.target.value })} /></label>
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
           <div>
-            <span className="label">Vazifa turi</span>
+            <span className="label">{_t("Vazifa turi")}</span>
             <div className="flex overflow-hidden rounded-xl border border-slate-200">
-              <button type="button" onClick={() => set({ replaces_lesson_id: '' })} className={`flex-1 px-3 py-2.5 text-sm font-semibold ${!f.replaces_lesson_id ? 'bg-brand-600 text-white' : 'bg-white text-slate-600'}`}>Qo'shimcha</button>
-              <button type="button" onClick={() => set({ replaces_lesson_id: String(lessonsOfGroup.data?.lessons?.find((l) => l.when === 'today')?.id || lessonsOfGroup.data?.lessons?.[0]?.id || '') })} className={`flex-1 px-3 py-2.5 text-sm font-semibold ${f.replaces_lesson_id ? 'bg-amber-500 text-white' : 'bg-white text-slate-600'}`}>Kunlik dars o'rniga</button>
+              <button type="button" onClick={() => set({ replaces_lesson_id: '' })} className={`flex-1 px-3 py-2.5 text-sm font-semibold ${!f.replaces_lesson_id ? 'bg-brand-600 text-white' : 'bg-white text-slate-600'}`}>{_t("Qo'shimcha")}</button>
+              <button type="button" onClick={() => set({ replaces_lesson_id: String(lessonsOfGroup.data?.lessons?.find((l) => l.when === 'today')?.id || lessonsOfGroup.data?.lessons?.[0]?.id || '') })} className={`flex-1 px-3 py-2.5 text-sm font-semibold ${f.replaces_lesson_id ? 'bg-amber-500 text-white' : 'bg-white text-slate-600'}`}>{_t("Kunlik dars o'rniga")}</button>
             </div>
           </div>
           {f.replaces_lesson_id ? (
-            <label><span className="label">Qaysi kunning o'rniga</span>
+            <label><span className="label">{_t("Qaysi kunning o'rniga")}</span>
               <select className="input" value={f.replaces_lesson_id} onChange={(e) => set({ replaces_lesson_id: e.target.value })}>
-                {(lessonsOfGroup.data?.lessons || []).map((l) => <option key={l.id} value={l.id}>{l.day}-kun: {l.title}</option>)}
+                {(lessonsOfGroup.data?.lessons || []).map((l) => <option key={l.id} value={l.id}>{_t("{0}-kun: {1}", l.day, l.title)}</option>)}
               </select>
             </label>
           ) : (
-            <label className="flex items-center gap-2 self-end pb-2.5 text-sm font-semibold"><input type="checkbox" className="h-4 w-4 accent-brand-600" checked={!!f.allow_retry} onChange={(e) => set({ allow_retry: e.target.checked })} /> Qayta topshirishga ruxsat</label>
+            <label className="flex items-center gap-2 self-end pb-2.5 text-sm font-semibold"><input type="checkbox" className="h-4 w-4 accent-brand-600" checked={!!f.allow_retry} onChange={(e) => set({ allow_retry: e.target.checked })} />{_t(" Qayta topshirishga ruxsat")}</label>
           )}
         </div>
-        {f.replaces_lesson_id && <div className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900">Shu kunning tizim darsi guruhingiz o'quvchilaridan yashiriladi, o'rniga bu vazifa ko'rinadi.</div>}
+        {f.replaces_lesson_id && <div className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900">{_t("Shu kunning tizim darsi guruhingiz o'quvchilaridan yashiriladi, o'rniga bu vazifa ko'rinadi.")}</div>}
       </div>
 
       <div className="mb-3 flex items-center justify-between">
-        <div className="font-bold">Topshiriqlar <span className="font-normal text-slate-400">· {f.blocks.length} ta · jami {total} ball</span></div>
+        <div className="font-bold">{_t("Topshiriqlar ")}<span className="font-normal text-slate-400">{_t("· {0} ta · jami {1} ball", f.blocks.length, total)}</span></div>
       </div>
       <div className="space-y-3">
         {f.blocks.map((b, i) => {
@@ -145,7 +146,7 @@ export default function AssignmentEditor() {
               <div className="flex items-center gap-3 p-4">
                 <button onClick={() => setOpen(isOpen ? -1 : i)} className="flex min-w-0 flex-1 items-center gap-3 text-left">
                   <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${M.color} text-white`}><M.icon className="h-5 w-5" /></span>
-                  <span className="min-w-0"><span className="block truncate font-bold">{i + 1}. {b.title || M.name}</span><span className="text-xs text-slate-500">{M.name} · {(() => { try { return blockMax(b); } catch { return 0; } })()} ball {M.auto ? '· avtomatik' : "· o'qituvchi baholaydi"}</span></span>
+                  <span className="min-w-0"><span className="block truncate font-bold">{i + 1}. {b.title || M.name}</span><span className="text-xs text-slate-500">{_t("{0} · {1} ball {2}", M.name, (() => { try { return blockMax(b); } catch { return 0; } })(), M.auto ? _t("· avtomatik") : _t("· o'qituvchi baholaydi"))}</span></span>
                 </button>
                 <div className="flex items-center">
                   <button disabled={i === 0} onClick={() => move(i, -1)} className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 disabled:opacity-30"><ChevronUp className="h-4 w-4" /></button>
@@ -157,10 +158,10 @@ export default function AssignmentEditor() {
             </div>
           );
         })}
-        <button onClick={() => setAdding(true)} className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-slate-300 p-5 font-semibold text-slate-500 transition hover:border-brand-400 hover:bg-brand-50/40 hover:text-brand-600"><Plus className="h-5 w-5" /> Topshiriq qo'shish</button>
+        <button onClick={() => setAdding(true)} className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-slate-300 p-5 font-semibold text-slate-500 transition hover:border-brand-400 hover:bg-brand-50/40 hover:text-brand-600"><Plus className="h-5 w-5" />{_t(" Topshiriq qo'shish")}</button>
       </div>
 
-      <Modal open={adding} onClose={() => setAdding(false)} title="Topshiriq shablonini tanlang" wide>
+      <Modal open={adding} onClose={() => setAdding(false)} title={_t("Topshiriq shablonini tanlang")} wide>
         <div className="grid gap-2 sm:grid-cols-2">
           {Object.entries(BLOCKS).map(([type, M]) => (
             <button key={type} onClick={() => { set({ blocks: [...f.blocks, newBlock(type)] }); setOpen(f.blocks.length); setAdding(false); }} className="flex items-start gap-3 rounded-2xl border border-slate-200 p-4 text-left transition hover:border-brand-300 hover:bg-brand-50/30">
@@ -173,8 +174,8 @@ export default function AssignmentEditor() {
 
       <div className="fixed inset-x-0 bottom-16 z-20 border-t border-slate-200 bg-white/95 p-3 backdrop-blur lg:bottom-0 lg:left-64 xl:left-72">
         <div className="mx-auto flex max-w-4xl items-center gap-3">
-          <span className="hidden text-sm text-slate-500 sm:block">{f.blocks.length} ta topshiriq · {total} ball</span>
-          <button className="btn-primary ml-auto px-6" disabled={busy} onClick={save}>{id ? <><Save className="h-4 w-4" /> Saqlash</> : <><FilePlus2 className="h-4 w-4" /> E'lon qilish</>}</button>
+          <span className="hidden text-sm text-slate-500 sm:block">{_t("{0} ta topshiriq · {1} ball", f.blocks.length, total)}</span>
+          <button className="btn-primary ml-auto px-6" disabled={busy} onClick={save}>{id ? <><Save className="h-4 w-4" />{_t(" Saqlash")}</> : <><FilePlus2 className="h-4 w-4" />{_t(" E'lon qilish")}</>}</button>
         </div>
       </div>
     </div>

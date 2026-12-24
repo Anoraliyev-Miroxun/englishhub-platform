@@ -1,3 +1,4 @@
+import { _t, _s, locale } from '../lib/i18n.js';
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { Send, Users, MessageCircle, LifeBuoy, Globe2, ArrowLeft, Trash2, Languages, Search } from 'lucide-react';
 import { api } from '../lib/api.js';
@@ -24,7 +25,7 @@ export default function Chat() {
   const bottom = useRef();
   const typingTimer = useRef();
 
-  const loadRooms = useCallback(() => api('/chat/rooms').then(setRooms), []);
+  const loadRooms = useCallback(() => api('/chat/rooms').then((l) => setRooms(l.map((r) => ({ ...r, title: r.type === 'dm' ? r.title : _s(r.title), subtitle: _s(r.subtitle) })))), []);
   useEffect(() => { loadRooms(); }, [loadRooms]);
 
   useEffect(() => {
@@ -76,7 +77,7 @@ export default function Chat() {
     e.preventDefault();
     const body = text.trim();
     if (!body || !active) return;
-    getSocket()?.emit('message:send', { room: active.room, body }, (r) => r?.error && alert(r.error));
+    getSocket()?.emit('message:send', { room: active.room, body }, (r) => r?.error && alert(_s(r.error)));
     setText('');
   };
 
@@ -93,10 +94,10 @@ export default function Chat() {
     <div className="card flex h-[calc(100dvh-8.25rem)] overflow-hidden rounded-none sm:h-[calc(100dvh-10rem)] sm:rounded-2xl lg:h-[calc(100vh-7rem)]">
       <div className={`w-full shrink-0 flex-col border-r border-slate-100 sm:w-80 ${active ? 'hidden sm:flex' : 'flex'}`}>
         <div className="border-b border-slate-100 p-4">
-          <div className="mb-3 text-lg font-extrabold">Suhbatlar</div>
+          <div className="mb-3 text-lg font-extrabold">{_t("Suhbatlar")}</div>
           <div className="relative">
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-            <input className="input pl-9" placeholder="Qidirish..." value={filter} onChange={(e) => setFilter(e.target.value)} />
+            <input className="input pl-9" placeholder={_t("Qidirish...")} value={filter} onChange={(e) => setFilter(e.target.value)} />
           </div>
         </div>
         <div className="scrollbar-thin flex-1 overflow-y-auto p-2">
@@ -126,7 +127,7 @@ export default function Chat() {
 
       <div className={`min-w-0 flex-1 flex-col ${active ? 'flex' : 'hidden sm:flex'}`}>
         {!active ? (
-          <div className="flex flex-1 items-center justify-center"><Empty icon={MessageCircle} title="Suhbatni tanlang" text="O'qituvchingiz, guruhingiz yoki administratsiya bilan yozishing. Umumiy chatda boshqa o'quvchilar bilan ingliz tilida muloqot qiling!" /></div>
+          <div className="flex flex-1 items-center justify-center"><Empty icon={MessageCircle} title={_t("Suhbatni tanlang")} text={_t("O'qituvchingiz, guruhingiz yoki administratsiya bilan yozishing. Umumiy chatda boshqa o'quvchilar bilan ingliz tilida muloqot qiling!")} /></div>
         ) : (
           <>
             <div className="flex items-center gap-3 border-b border-slate-100 px-4 py-3">
@@ -134,12 +135,12 @@ export default function Chat() {
               {active.type === 'dm' ? <Avatar name={active.title} size={40} /> : <div className={`flex h-10 w-10 items-center justify-center rounded-full text-white ${TYPE_COLOR[active.type]}`}>{(() => { const I = TYPE_ICON[active.type]; return <I className="h-5 w-5" />; })()}</div>}
               <div className="min-w-0">
                 <div className="truncate font-bold">{active.title}</div>
-                <div className="truncate text-xs text-slate-500">{typing ? `${typing} yozmoqda…` : active.peer ? (online.has(active.peer.id) ? '🟢 Onlayn' : active.subtitle) : active.subtitle}</div>
+                <div className="truncate text-xs text-slate-500">{typing ? _t("{0} yozmoqda…", typing) : active.peer ? (online.has(active.peer.id) ? _t("🟢 Onlayn") : active.subtitle) : active.subtitle}</div>
               </div>
             </div>
             <div className="scrollbar-thin flex-1 space-y-3 overflow-y-auto bg-slate-50/60 p-4">
               {loadingMsgs && <div className="flex justify-center"><Spinner /></div>}
-              {!loadingMsgs && msgs.length === 0 && <div className="py-10 text-center text-sm text-slate-400">Hali xabarlar yo'q. Birinchi bo'lib yozing! ✍️</div>}
+              {!loadingMsgs && msgs.length === 0 && <div className="py-10 text-center text-sm text-slate-400">{_t("Hali xabarlar yo'q. Birinchi bo'lib yozing! ✍️")}</div>}
               {msgs.map((m, i) => {
                 const mine = m.sender_id === user.id;
                 const showName = !mine && (i === 0 || msgs[i - 1].sender_id !== m.sender_id) && active.type !== 'dm';
@@ -153,9 +154,9 @@ export default function Chat() {
                         {translations[m.id] && <div className={`mt-1 border-t pt-1 text-sm ${mine ? 'border-white/20 text-white/85' : 'border-slate-100 text-slate-500'}`}>🇺🇿 {translations[m.id]}</div>}
                       </div>
                       <div className="mt-0.5 flex items-center gap-2 px-1 text-[11px] text-slate-400">
-                        {toDate(m.created_at).toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' })}
-                        <button onClick={() => translate(m)} className="opacity-0 transition hover:text-brand-600 group-hover:opacity-100" title="Tarjima"><Languages className="h-3.5 w-3.5" /></button>
-                        {canDelete(m) && <button onClick={() => api(`/chat/messages/${m.id}`, { method: 'DELETE' })} className="opacity-0 transition hover:text-rose-600 group-hover:opacity-100" title="O'chirish"><Trash2 className="h-3.5 w-3.5" /></button>}
+                        {toDate(m.created_at).toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' })}
+                        <button onClick={() => translate(m)} className="opacity-0 transition hover:text-brand-600 group-hover:opacity-100" title={_t("Tarjima")}><Languages className="h-3.5 w-3.5" /></button>
+                        {canDelete(m) && <button onClick={() => api(`/chat/messages/${m.id}`, { method: 'DELETE' })} className="opacity-0 transition hover:text-rose-600 group-hover:opacity-100" title={_t("O'chirish")}><Trash2 className="h-3.5 w-3.5" /></button>}
                       </div>
                     </div>
                   </div>
@@ -169,7 +170,7 @@ export default function Chat() {
                 onChange={(e) => { setText(e.target.value); getSocket()?.emit('typing', { room: active.room }); }}
                 onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) send(e); }}
                 rows={1}
-                placeholder={active.type === 'general' ? 'Write in English… 🇬🇧' : 'Xabar yozing…'}
+                placeholder={active.type === 'general' ? 'Write in English… 🇬🇧' : _t("Xabar yozing…")}
                 className="input max-h-32 resize-none"
               />
               <button className="btn-primary h-[42px] w-[42px] shrink-0 p-0" disabled={!text.trim()}><Send className="h-4 w-4" /></button>

@@ -1,3 +1,4 @@
+import { _t } from '../../lib/i18n.js';
 import { Link } from 'react-router-dom';
 import { Lock, CheckCircle2, PlayCircle, Clock, BookOpen, ClipboardList } from 'lucide-react';
 import { useAuth } from '../../lib/auth.jsx';
@@ -14,10 +15,10 @@ export default function Course() {
 
   return (
     <div>
-      <PageHeader icon={BookOpen} title="Mening kursim" subtitle={`${lvl.name} (${lvl.cefr}) — har kuni bitta yangi dars ochiladi`} />
+      <PageHeader icon={BookOpen} title={_t("Mening kursim")} subtitle={_t("{0} ({1}) — har kuni bitta yangi dars ochiladi", lvl.name, lvl.cefr)} />
 
       <div className="card mb-6 p-5">
-        <div className="mb-3 text-sm font-bold text-slate-500">Darajalar yo'li</div>
+        <div className="mb-3 text-sm font-bold text-slate-500">{_t("Darajalar yo'li")}</div>
         <div className="flex items-center gap-1 overflow-x-auto pb-1">
           {LEVELS.map((l, i) => (
             <div key={l.id} className="flex shrink-0 items-center">
@@ -45,7 +46,7 @@ export default function Course() {
                   {l.cefr && <Badge>{l.cefr}</Badge>}
                 </div>
                 <div className="truncate text-sm text-slate-500">{l.topic} · {l.grammar}</div>
-                {skipped && <div className="mt-1 text-sm font-semibold text-amber-700">{l.replacement ? `O'qituvchi vazifasi: ${l.replacement.title}` : "O'qituvchi bu darsni dasturdan olib tashlagan"}</div>}
+                {skipped && <div className="mt-1 text-sm font-semibold text-amber-700">{l.replacement ? _t("O'qituvchi vazifasi: {0}", l.replacement.title) : _t("O'qituvchi bu darsni dasturdan olib tashlagan")}</div>}
                 {l.note && !locked && <div className="mt-1 text-xs text-amber-800">📌 {l.note}</div>}
                 {!locked && !skipped && (
                   <div className="mt-2 flex gap-1.5">
@@ -57,13 +58,13 @@ export default function Course() {
               </div>
               <div className="hidden shrink-0 sm:block">
                 {locked ? (
-                  <Badge><Clock className="h-3 w-3" /> {l.day - c.unlocked} kundan so'ng</Badge>
+                  <Badge><Clock className="h-3 w-3" />{_t(" {0} kundan so'ng", l.day - c.unlocked)}</Badge>
                 ) : skipped ? (
-                  <Badge color={l.replacement ? 'amber' : 'slate'}>{l.replacement ? 'Vazifa' : "O'tkazildi"}</Badge>
+                  <Badge color={l.replacement ? 'amber' : 'slate'}>{l.replacement ? _t("Vazifa") : _t("O'tkazildi")}</Badge>
                 ) : l.status === 'completed' ? (
-                  <Badge color="green">Tugatildi</Badge>
+                  <Badge color="green">{_t("Tugatildi")}</Badge>
                 ) : l.status === 'in-progress' ? (
-                  <Badge color="amber">Davom etmoqda</Badge>
+                  <Badge color="amber">{_t("Davom etmoqda")}</Badge>
                 ) : (
                   <PlayCircle className="h-7 w-7 text-brand-600" />
                 )}

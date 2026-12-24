@@ -1,3 +1,4 @@
+import { _t } from '../../lib/i18n.js';
 import { Link } from 'react-router-dom';
 import { Users, GraduationCap, BookOpen, ClipboardCheck, Activity, UserCog, ArrowRight } from 'lucide-react';
 import { useApi } from '../../lib/hooks.js';
@@ -19,25 +20,25 @@ export default function AdminHome() {
         <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-white/5" />
         <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center">
           <div className="flex-1">
-            <div className="text-sm font-medium text-white/70">Boshqaruv paneli</div>
-            <div className="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">O'quv markazi ko'rsatkichlari</div>
-            <div className="mt-1 text-sm text-white/70">Bugun {s.activeToday} ta o'quvchi faol · {s.lessons} ta dars dasturda</div>
+            <div className="text-sm font-medium text-white/70">{_t("Boshqaruv paneli")}</div>
+            <div className="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">{_t("O'quv markazi ko'rsatkichlari")}</div>
+            <div className="mt-1 text-sm text-white/70">{_t("Bugun {0} ta o'quvchi faol · {1} ta dars dasturda", s.activeToday, s.lessons)}</div>
           </div>
           <div className="flex gap-2">
-            <Link to="/users" className="btn bg-white text-slate-900 hover:bg-white/90"><UserCog className="h-4 w-4" /> Foydalanuvchilar</Link>
-            <Link to="/groups" className="btn bg-white/15 text-white hover:bg-white/25"><GraduationCap className="h-4 w-4" /> Guruhlar</Link>
+            <Link to="/users" className="btn bg-white text-slate-900 hover:bg-white/90"><UserCog className="h-4 w-4" />{_t(" Foydalanuvchilar")}</Link>
+            <Link to="/groups" className="btn bg-white/15 text-white hover:bg-white/25"><GraduationCap className="h-4 w-4" />{_t(" Guruhlar")}</Link>
           </div>
         </div>
       </div>
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-        <Stat icon={Users} label="O'quvchilar" value={s.students} hint={`Bugun faol: ${s.activeToday}`} />
-        <Stat icon={UserCog} label="O'qituvchilar" value={s.teachers} tone="green" />
-        <Stat icon={GraduationCap} label="Guruhlar" value={s.groups} tone="sky" />
-        <Stat icon={ClipboardCheck} label="Tekshiruvni kutayotgan" value={s.pending} tone="amber" />
+        <Stat icon={Users} label={_t("O'quvchilar")} value={s.students} hint={_t("Bugun faol: {0}", s.activeToday)} />
+        <Stat icon={UserCog} label={_t("O'qituvchilar")} value={s.teachers} tone="green" />
+        <Stat icon={GraduationCap} label={_t("Guruhlar")} value={s.groups} tone="sky" />
+        <Stat icon={ClipboardCheck} label={_t("Tekshiruvni kutayotgan")} value={s.pending} tone="amber" />
       </div>
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="card p-6">
-          <div className="mb-5 flex items-center gap-2 font-bold"><Activity className="h-5 w-5 text-brand-600" /> So'nggi 14 kunlik faollik (topshiriqlar)</div>
+          <div className="mb-5 flex items-center gap-2 font-bold"><Activity className="h-5 w-5 text-brand-600" />{_t(" So'nggi 14 kunlik faollik (topshiriqlar)")}</div>
           <div className="flex h-48 items-end gap-1.5">
             {days.map((d) => (
               <div key={d.d} className="group flex flex-1 flex-col items-center justify-end gap-1">
@@ -49,7 +50,7 @@ export default function AdminHome() {
           </div>
         </div>
         <div className="card p-6">
-          <div className="mb-5 flex items-center gap-2 font-bold"><BookOpen className="h-5 w-5 text-brand-600" /> O'quvchilar darajalar bo'yicha</div>
+          <div className="mb-5 flex items-center gap-2 font-bold"><BookOpen className="h-5 w-5 text-brand-600" />{_t(" O'quvchilar darajalar bo'yicha")}</div>
           <div className="space-y-3">
             {LEVELS.map((l) => {
               const c = s.byLevel.find((x) => x.level === l.id)?.c || 0;
@@ -65,7 +66,7 @@ export default function AdminHome() {
         </div>
       </div>
       <div className="grid gap-4 sm:grid-cols-3">
-        {[['/review', 'Vazifalarni tekshirish', ClipboardCheck], ['/chat', 'Murojaatlarga javob berish', Users], ['/lessons', `Darslar dasturi (${s.lessons} dars)`, BookOpen]].map(([to, t, I]) => (
+        {[['/review', _t("Vazifalarni tekshirish"), ClipboardCheck], ['/chat', _t("Murojaatlarga javob berish"), Users], ['/lessons', _t("Darslar dasturi ({0} dars)", s.lessons), BookOpen]].map(([to, t, I]) => (
           <Link key={to} to={to} className="card flex items-center gap-3 p-5 font-semibold transition hover:border-brand-200"><I className="h-5 w-5 text-brand-600" /><span className="flex-1">{t}</span><ArrowRight className="h-4 w-4 text-slate-400" /></Link>
         ))}
       </div>

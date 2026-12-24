@@ -1,3 +1,4 @@
+import { _t } from '../../lib/i18n.js';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Award, ChevronRight } from 'lucide-react';
@@ -11,9 +12,9 @@ export default function MockReview() {
   const { data, loading, error } = useApi(`/mock/review?status=${tab}`, [tab]);
   return (
     <div className="mx-auto max-w-4xl">
-      <PageHeader icon={Award} title="IELTS Mock" subtitle="O'quvchilarning mock natijalari: Writing va Speaking'ni siz baholaysiz" />
-      <div className="mb-5"><Tabs tabs={[{ id: 'pending', label: 'Tekshirish kerak' }, { id: 'done', label: 'Tayyor natijalar' }]} value={tab} onChange={setTab} /></div>
-      {error ? <div className="card p-6 text-rose-600">{error}</div> : loading || !data ? <PageLoader /> : data.length === 0 ? <div className="card"><Empty title={tab === 'pending' ? "Tekshiriladigan test yo'q" : "Hali natija yo'q"} text="O'quvchi mock test topshirganda shu yerda ko'rinadi." /></div> : (
+      <PageHeader icon={Award} title="IELTS Mock" subtitle={_t("O'quvchilarning mock natijalari: Writing va Speaking'ni siz baholaysiz")} />
+      <div className="mb-5"><Tabs tabs={[{ id: 'pending', label: _t("Tekshirish kerak") }, { id: 'done', label: _t("Tayyor natijalar") }]} value={tab} onChange={setTab} /></div>
+      {error ? <div className="card p-6 text-rose-600">{error}</div> : loading || !data ? <PageLoader /> : data.length === 0 ? <div className="card"><Empty title={tab === 'pending' ? _t("Tekshiriladigan test yo'q") : _t("Hali natija yo'q")} text={_t("O'quvchi mock test topshirganda shu yerda ko'rinadi.")} /></div> : (
         <div className="space-y-2.5">{data.map((a) => (
           <Link key={a.id} to={`/mock/${a.id}`} className="card flex items-center gap-3 p-4 transition hover:border-brand-200 hover:shadow-md">
             <Avatar name={a.student_name} size={42} />

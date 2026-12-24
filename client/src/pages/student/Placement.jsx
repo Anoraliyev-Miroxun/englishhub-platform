@@ -1,3 +1,4 @@
+import { _t } from '../../lib/i18n.js';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../../lib/api.js';
@@ -21,15 +22,15 @@ export default function Placement() {
       <div className="mx-auto max-w-lg">
         <div className="card overflow-hidden text-center">
           <div className={`bg-gradient-to-br ${l.color} p-8 text-white`}>
-            <div className="text-sm opacity-90">Sizning darajangiz</div>
+            <div className="text-sm opacity-90">{_t("Sizning darajangiz")}</div>
             <div className="mt-1 text-4xl font-extrabold">{l.name}</div>
             <div className="opacity-90">{l.cefr}</div>
           </div>
           <div className="p-6">
-            <div className="text-slate-600">To'g'ri javoblar: <b>{res.score}/{res.total}</b></div>
+            <div className="text-slate-600">{_t("To'g'ri javoblar: ")}<b>{res.score}/{res.total}</b></div>
             <p className="mt-2 text-sm text-slate-500">{l.desc}</p>
-            {!res.applied && <p className="mt-2 text-xs text-amber-600">Siz guruhga biriktirilgansiz — darajani o'qituvchingiz belgilaydi.</p>}
-            <button className="btn-primary mt-5 w-full" onClick={() => nav('/')}>Darslarni boshlash</button>
+            {!res.applied && <p className="mt-2 text-xs text-amber-600">{_t("Siz guruhga biriktirilgansiz — darajani o'qituvchingiz belgilaydi.")}</p>}
+            <button className="btn-primary mt-5 w-full" onClick={() => nav('/')}>{_t("Darslarni boshlash")}</button>
           </div>
         </div>
       </div>
@@ -49,7 +50,7 @@ export default function Placement() {
   };
   return (
     <div className="mx-auto max-w-xl">
-      <div className="mb-2 text-center text-sm font-semibold text-slate-500">Darajani aniqlash testi · {i + 1}/{qs.length}</div>
+      <div className="mb-2 text-center text-sm font-semibold text-slate-500">{_t("Darajani aniqlash testi · {0}/{1}", i + 1, qs.length)}</div>
       <Progress value={((i + 1) / qs.length) * 100} className="mb-6" />
       <div className="card p-7">
         <div className="mb-6 text-xl font-bold">{q.q}</div>
@@ -61,8 +62,8 @@ export default function Placement() {
           ))}
         </div>
         <div className="mt-5 flex justify-between text-sm">
-          <button className="btn-ghost" disabled={i === 0} onClick={() => setI(i - 1)}>← Oldingi</button>
-          <button className="btn-ghost" onClick={() => choose(-1)}>Bilmayman →</button>
+          <button className="btn-ghost" disabled={i === 0} onClick={() => setI(i - 1)}>{_t("← Oldingi")}</button>
+          <button className="btn-ghost" onClick={() => choose(-1)}>{_t("Bilmayman →")}</button>
         </div>
       </div>
     </div>

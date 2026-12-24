@@ -78,19 +78,8 @@ function buildLevel(level, { file, old, at, sources }) {
   const extra = old[0].extra;
   units.filter((u) => !u.add).forEach((u) => {
     if (slots[u.n - 1]) throw new Error(`${level}: ${u.n}-o'rin band`);
-    let { vocab, practice, grammar, grammarNote, examples } = u;
-    if (u.n % 6 === 0) {
-      // Takrorlash darsi: so'z va mashqlar shu moduldagi 5 ta darsdan olinadi
-      const mod = slots.slice(u.n - 6, u.n - 1).filter(Boolean);
-      const pick = (arr, k) => [...arr].sort((a, b) => hash(u.n + (a.word || a.q)) - hash(u.n + (b.word || b.q))).slice(0, k);
-      vocab = mod.flatMap((l) => pick(l.vocabulary, 4)).map((v) => [v.word, v.uz, v.example]);
-      practice = mod.flatMap((l) => pick(l.practice, 3));
-      grammar = `Review ${u.n / 6}: ${mod.map((l) => l.grammar.split(/[:(;]/)[0].trim()).join(' · ')}`;
-      grammarNote = `Bu takrorlash darsi. Oldingi 5 ta darsdagi mavzular va so'zlarni mustahkamlaysiz: ${mod.map((l) => `«${l.title}»`).join(', ')}. Avval eski darslarning izohini bir ko'rib chiqing, keyin testni ishlang.`;
-      examples = mod.map((l) => l.grammarExamples[0]).filter(Boolean);
-    }
     const key = `${file}-u${String(u.n).padStart(2, '0')}`;
-    slots[u.n - 1] = { ...lesson({ ...u, key, vocab, grammar, grammarNote, examples, sources, extra }), practice, review: u.n % 6 === 0 };
+    slots[u.n - 1] = { ...lesson({ ...u, key, sources, extra }), practice: u.practice };
   });
   return slots.filter(Boolean);
 }

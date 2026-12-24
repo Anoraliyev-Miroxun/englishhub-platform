@@ -46,7 +46,6 @@ export default function Course() {
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-bold">{l.title}</span>
                   {l.cefr && <Badge>{l.cefr}</Badge>}
-                  {l.review && <Badge color="brand">{_t("Takrorlash")}</Badge>}
                 </div>
                 <div className="truncate text-sm text-slate-500">{l.topic} · {l.grammar}</div>
                 {locked && <div className="mt-1 text-xs font-semibold text-slate-500 sm:hidden">{_t("{0} kuni ochiladi", dayMonth(new Date(l.date + 'T12:00:00')))}</div>}

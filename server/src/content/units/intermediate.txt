@@ -181,7 +181,35 @@ Rano: I've had enough of Bek. We've fallen out again. Lucy: What was it this tim
 ? Why does Rano say she takes after her brother? | She has just revealed a secret too. | She looks like him. | She is always late. | She has lost her job.
 W 125 | Write about a time you fell out with someone and how you made up (or didn't). | Kim bilandir urishib qolgan va yarashgan (yoki yarashmagan) paytingiz haqida yozing.
 S 120 | Talk about the important relationships in your life. | Hayotingizdagi muhim munosabatlar haqida gapiring. | Who do you look up to, and why? | What can't you put up with in a friend? | Who do you take after?
-@6 Review 1: Who we are | Review & progress test | B1+
+@6 The village that turned back | Community & change | B1+
+G Narrative tenses (2-kun): Past Simple, Continuous, Perfect and Perfect Continuous
+N Bu mavzuning 2-kuni. Asosiy voqealar → Past Simple; fon → was/were + -ing; undan oldingi voqea → had + V3; oldin boshlanib davom etgan jarayon → had been + -ing: They had been waiting for hours. Hikoyada hammasini had bilan yozmang: vaqt tartibi aniq bo'lgach, Past Simple'ga qayting.
+E She had found a box while she was cleaning. | He was tired because he had been driving all night. | By the time help came, they had left.
+V
+embroidery = kashta = She found some old embroidery.
+turn back = ortga qaytmoq = It was too late to turn back.
+guest house = mehmon uyi = They run a guest house.
+go mad = aqldan ozmoq = They thought she had gone mad.
+silence = jimlik = The old people had got used to silence.
+rural = qishloqqa oid = Rural life is changing.
+leave for = ... ga jo'nab ketmoq = Young people left for the city.
+return home = uyga qaytib kelmoq = Nine couples have returned home.
+revive = qayta jonlantirmoq = Tourism revived the village.
+initiative = tashabbus = It was a local initiative.
+income source = daromad manbai = Tourism is their main income source.
+newcomer = yangi kelgan odam = The newcomers were welcomed.
+voice message = ovozli xabar = We record voice messages.
+awful = juda yomon = At first it was awful.
+side by side = yonma-yon = We stood side by side.
+P
+When I arrived, they ___ already eaten. = had
+He was tired because he had been ___ all night. (drive) = driving
+While she was ___, she found a box. (clean) = cleaning
+They had ___ waiting for hours when the bus came. = been
+She opened the door and ___ out. (go) = went
+I ___ never seen snow before that winter. = had
+It ___ raining when we woke up. = was
+By the time help came, they had ___. (leave) = left
 R The village that turned back
 In the 1990s the mountain village of Sentob, in the Nurata hills, was slowly dying. Young people would leave for Russia or Tashkent as soon as they finished school. The old ones had got used to silence.
 Then a teacher called Rahima came up with an idea. While she was cleaning her grandmother's house, she had found a box of old embroidery, bread stamps and photographs. "I realised that strangers would travel a long way to see what we were used to seeing every day," she says.
@@ -409,7 +437,35 @@ Teenager: Mum, can I go to the concert in Samarkand with my friends? Mother: You
 ? What does the last sentence mean? | The mother will worry until the call. | The mother sleeps early. | The mother will be angry. | The mother has no phone.
 W 125 | Write an email agreeing to lend your flat to a friend. Give at least five conditions. | Kvartirangizni do'stingizga berib turishga rozi bo'lib xat yozing: kamida 5 ta shart qo'ying.
 S 120 | Negotiate! | Muzokara qiling! | On what conditions would you lend someone your phone for a week? | Do you read contracts before signing? | What do you always carry in case something goes wrong?
-@12 Review 2: Looking ahead | Review & progress test | B1+/B2
+@12 By the time you read this | Postcards to the future | B1+/B2
+G Future Perfect or Future Continuous? (2-kun) + time clauses
+N Bu mavzuning 2-kuni. Shu paytda davom etadigan ish → will be + -ing (this time tomorrow, at 8). Shu paytgacha tugaydigan ish → will have + V3 (by Friday, by the time). Davomiylik: By June I'll have been working here for a year. By the time / when / until / before'dan keyin will kelmaydi: by the time you read this (will read emas).
+E This time tomorrow I'll be flying. | By six we'll have landed. | By the time you arrive, I'll have finished. | I'll wait until you come.
+V
+postbox = pochta qutisi = There's a red postbox in the museum.
+director = direktor = The director read her own card.
+keep a promise = va'dasida turmoq = I haven't kept my promises.
+in case of = ... bo'lgan taqdirda = In case of fire, leave the building.
+be stuck = tiqilib qolmoq = I was stuck there for nine hours.
+aboard = bortda = Welcome aboard.
+on time = o'z vaqtida = If we leave on time, we'll be there by six.
+calendar = taqvim = She looked at the calendar.
+prediction = bashorat = Her prediction was right.
+within = ... ichida = It will arrive within a week.
+from now on = bundan buyon = From now on I'll write every week.
+sooner or later = ertami-kechmi = Sooner or later you'll know.
+in the meantime = shu orada = In the meantime, have some tea.
+refuse to = rad etmoq = He refused to open his card.
+in ten years' time = o'n yildan keyin = Where will you be in ten years' time?
+P
+This time tomorrow I'll be ___. (fly) = flying
+By Friday we'll have ___ the work. (finish) = finished
+By the time you ___ this, I'll have left. (read) = read
+At eight o'clock I ___ be having dinner. = will/'ll
+By June I'll have ___ working here for a year. = been
+I'll wait until you ___. (come) = come
+Don't call at nine. We'll be ___ a film. (watch) = watching
+Will you have ___ by six? (land) = landed
 R Postcards to the future
 In a small museum in Tashkent there is a red postbox that is opened only once every ten years. Visitors write a postcard to themselves, and as long as they leave a correct address, the museum promises to send it. The first cards went out in January.
 "By the end of this month we'll have posted four thousand," says the director, Elmira Sodiqova. "About a third are bound to come back, because people have moved. We'll keep those in case somebody asks."
@@ -613,7 +669,35 @@ Father: It's time we talked about your future, Sevara. Sevara: Can we do it late
 ? Why does the father change his mind? | The offer is very good. | He likes games. | Her mother agrees. | He is tired.
 W 130 | Write a polite but honest letter to a neighbour or flatmate about a problem. | Qo'shni yoki kvartiradoshingizga muammo haqida xushmuomala, ammo ochiq xat yozing.
 S 120 | Talk about habits that annoy you and what you'd prefer. | G'ashingizga tegadigan odatlar haqida gapiring. | What do you wish people would stop doing? | Would you rather live alone or with others? | What is it high time you did?
-@18 Review 3: Mysteries, mistakes, choices | Review & progress test | B2
+@18 If the string hadn't broken... | Choices & consequences | B2
+G All conditionals together (2-kun): 0, 1, 2, 3 and mixed
+N Bu mavzuning 2-kuni. 0: If you heat ice, it melts. 1 (real): If it rains, I'll stay. 2 (hozir, noreal): If I had time, I'd go. 3 (o'tmish, noreal): If I had known, I'd have come. Aralash: If I had studied (o'tmish), I'd be a doctor now (hozir). O'zingizdan so'rang: vaqt qachon? real yoki noreal? If qismida would yozilmaydi.
+E If I'd kept quiet, nobody would have known. | If I'd taken the money, I'd hate myself now. | If he weren't so shy, he'd have asked her.
+V
+violin maker = skripka ustasi = He was a famous violin maker.
+string = tor (cholg'u) = A string broke.
+go pale = rangi oqarmoq = He looked inside and went pale.
+be worth = ... turmoq (qiymati) = It is worth two million euros.
+steal from = ... dan o'g'irlamoq = It was stolen from a train.
+fall asleep = uxlab qolmoq = The musician had fallen asleep.
+keep quiet = jim turmoq = She could have kept quiet.
+owner = egasi = The owner couldn't speak.
+unexpected = kutilmagan = He said something unexpected.
+conscience = vijdon = Her conscience was clear.
+do the right thing = to'g'ri ish tutmoq = She did the right thing.
+dust (v) = chang artmoq = I took it down to dust it.
+nephew = jiyan (o'g'il) = My nephew has a key.
+end differently = boshqacha tugamoq = The story could have ended differently.
+in the first place = avvalo, boshidanoq = Why did you buy it in the first place?
+P
+If I ___ known, I would have come. = had/'d
+If I had studied medicine, I ___ be a doctor now. = would/'d/might
+If you heat ice, it ___. (melt) = melts
+If I ___ you, I'd tell the truth. = were/was
+If it rains, we ___ stay at home. = will/'ll
+She would ___ been rich if she had sold it. = have
+If he hadn't ___ asleep, they would never have met. (fall) = fallen
+What would you do if you ___ a violin on a train? (find) = found
 R The violin on the train
 In 2013 a music student was offered an old violin for three hundred euros by a stranger at a railway station. She should have asked questions. She might have wondered why his hands were shaking. Instead she bought it, went home and played it for a year.
 "I knew it was good," says Klara (not her real name). "I didn't know how good." When a string broke, she took it to an expert. He looked inside, went pale and asked her to sit down. The violin must have been made in Cremona around 1720. It was worth more than two million euros. It had also been stolen from a train, from a musician who had fallen asleep.
@@ -844,7 +928,35 @@ Alim: Did you know that this lake is said to be bottomless? Grace: Really? By wh
 ? How does Alim feel about the legend? | He enjoys it. | He is afraid of it. | He is angry about it. | He has never heard it.
 W 135 | Write about a legend or common belief from your region. What is said, and what is true? | Hududingizdagi afsona yoki keng tarqalgan fikr haqida yozing: nima deyiladi va haqiqat qanday?
 S 120 | Talk about beliefs and myths. | Ishonch va afsonalar haqida gapiring. | What is your town said to be famous for? | Which home remedies are believed to work in your family? | Why do people believe false stories?
-@24 Review 4: Reported, said, believed | Review & progress test | B2
+@24 He is said to have escaped | Crime news | B2
+G Reporting passives (2-kun): is said to be / to be doing / to have done
+N Bu mavzuning 2-kuni. Ega + be + said/believed/thought/reported + to-infinitiv. Hozir: He is said to be rich. Davom etayotgan: He is believed to be hiding. O'tmish: They are reported to have escaped. Passiv o'tmish: Some are thought to have been robbed. Ko'plikda are said to. O'tmishdagi fikr: He was thought to be dead.
+E The tunnel is reported to have had electric light. | The thieves are believed to be living abroad. | He was thought to be innocent.
+V
+tunnel = tunnel = They dug a tunnel under the street.
+dig = qazimoq = It took three months to dig.
+thief (pl. thieves) = o'g'ri (o'g'rilar) = The thieves were polite.
+rob = tunamoq = They robbed a bank.
+set off an alarm = signalizatsiyani ishga tushirmoq = Nobody set off an alarm.
+rent out = ijaraga bermoq = The house was rented out to a group of men.
+comment on = izoh bermoq = The bank refused to comment on it.
+mayor = shahar hokimi = The mayor has denied it.
+editor = muharrir = The editor changed the headline.
+engineering = muhandislik = He understood engineering.
+investigation = tergov = The investigation lasted for years.
+at large = ozodlikda, tutilmagan = Two thieves are still at large.
+escape = qochmoq = They are thought to have escaped.
+trace (n) = iz = They left no trace.
+respond to = javob bermoq = The mayor didn't respond to our questions.
+P
+He is said ___ be very rich. = to
+The thieves are believed to ___ escaped. = have
+They ___ said to be brothers. = are
+She is thought to be ___ abroad now. (live) = living
+It ___ believed that they had help. = is/was
+The painting is reported to have been ___. (steal) = stolen
+He was thought to ___ innocent. = be
+The tunnel is said to have ___ three months. (take) = taken
 R The tunnel under the bank
 In August 2005 thieves dug an eighty-metre tunnel under a street in Fortaleza, Brazil, and came up through the floor of the Central Bank. More than sixty million dollars was taken over a weekend. No alarm was set off and nobody was hurt. The theft was not discovered until Monday morning.
 Three months earlier a house nearby had been rented by a group of men who said they were starting a garden business. Neighbours later told the police that trucks full of earth had left every day. "We thought it was normal," one of them admitted. "They sold plants." The men were said to be polite; they had even given the neighbours free caps.
@@ -1048,7 +1160,35 @@ Presenter: With me is Zilola Mirzaeva, whose company sells dried fruit in twenty
 ? What should entrepreneurs focus on? | the customer's problem | the product | the bank | the price
 W 140 | Describe a business you would like to start: product, market, risks, money. | Ochmoqchi bo'lgan biznesingizni tasvirlang: mahsulot, bozor, xavflar, mablag'.
 S 120 | Talk about money and work. | Pul va ish haqida gapiring. | Would you rather be an employee or an entrepreneur? | Should the rich pay more tax? | What is the best piece of advice about money you've been given?
-@30 Review 5: Ideas that changed things | Review & progress test | B2
+@30 Built from rubbish | Inventors & clever ideas | B2
+G Participle clauses (2-kun): having done, not knowing, built / some of whom
+N Bu mavzuning 2-kuni. -ing = faol, bir vaqtda: Searching the yard, he found a fan. V3 = passiv: Built from rubbish, it still worked. Having + V3 = oldinroq: Having finished school, he left. Inkor oldinda: Not knowing what to do, I waited. Ega bitta bo'lishi shart: "Walking home, the rain started" — xato! Qo'shimcha: miqdor + of whom/which: forty guests, some of whom...
+E Not having any money, he used rubbish. | Having read the book, he built one. | Nine mistakes, most of which were articles.
+V
+windmill = shamol tegirmoni = He built a windmill.
+scrapyard = temir-tersak tashlanadigan joy = He found a fan in a scrapyard.
+bulb = lampochka = The bulb lit up.
+flicker = lipillamoq = The light flickered.
+pump = suv tortmoq, nasos = It pumps water.
+harvest = hosil = The drought destroyed the harvest.
+fee = to'lov = School fees were too high.
+fall behind = ortda qolmoq = He didn't want to fall behind.
+connect = ulamoq = He connected a small bulb.
+crowd = olomon = A crowd came to watch.
+resourceful = topqir = She is very resourceful.
+from scratch = noldan = He built it from scratch.
+electricity = elektr toki = The house had no electricity.
+slide (presentation) = slayd = I've had the slides printed.
+light up = yonmoq, yorishmoq = Their faces lit up.
+P
+___ knowing what to do, I waited. (inkor) = Not
+Having ___ the book, he built a windmill. (read) = read
+___ from rubbish, it still worked. (build) = Built
+___ through the yard, he found a fan. (search) = Searching
+Forty people came, some of ___ were investors. = whom
+She found nine mistakes, most of ___ were small. = which
+Having ___ school, he looked for a job. (leave) = left
+___ in 1720, the violin is still beautiful. (make) = Made
 R The boy who caught the wind
 In 2001 a drought destroyed the harvest in Malawi, a small country in southern Africa. William Kamkwamba, who was fourteen, had to leave school because his parents couldn't pay the fees, which were about eighty dollars a year. The family was eating one meal a day.
 Not wanting to fall behind his classmates, he visited the village library, which had three shelves of books. One of them, called Using Energy, had a row of windmills on the cover. "The book didn't tell me how to build one," he later explained, but he decided that if somebody had made such a machine, he could too.
@@ -1305,7 +1445,35 @@ Coach: That was fine, Malika, but I nearly fell asleep. What your speech needs i
 ? According to the coach, what makes people act? | hope | guilt | numbers | fear
 W 145 | Write a short speech to persuade people to change one thing. Use emphasis and repetition. | Odamlarni bir narsani o'zgartirishga undaydigan qisqa nutq yozing (urg'u va takror bilan).
 S 150 | Give your speech. Begin with a question, pause, and end with a call to action. | Nutqingizni so'zlang: savol bilan boshlang, pauza qiling, harakatga chaqiriq bilan tugating. | What do you want people to do? | What really matters to you about this topic? | Which advert has influenced you?
-@36 Final review: Ready for the next step | Final test of the level | B2
+@36 Had I known... | Languages & memory | B2
+G Inverted conditionals: Had I..., Were I..., Should you...
+N Yangi mavzu: rasmiy va adabiy uslub. If tushib qoladi, yordamchi fe'l oldinga chiqadi. 3-tur: If I had known → Had I known, I would have come. 2-tur: If I were you → Were I you, I'd accept. 1-tur: If you should need help → Should you need help, call us. Inkor: Had I not failed (Hadn't I failed emas).
+E Had these languages died, we would never have known. | Should you have any questions, please contact us. | Were she here, she would laugh.
+V
+fluent = ravon gapiradigan = She is the last fluent speaker.
+linguist = tilshunos = A young linguist records her stories.
+dialect = sheva = They speak a local dialect.
+extinction = yo'q bo'lib ketish = Many languages face extinction.
+write down = yozib qo'ymoq = It has never been written down.
+forbidden = taqiqlangan = The language was once forbidden.
+translation = tarjima = The joke is lost in translation.
+sign language = imo-ishora tili = They use sign language.
+co-author = hammuallif = He is the co-author of the book.
+master's degree = magistratura darajasi = She's doing a master's degree.
+daily conversation = kundalik suhbat = It isn't used in daily conversation.
+nursery school = bolalar bog'chasi = Grandmothers ran nursery schools.
+pass on to = ... ga o'tkazmoq (meros) = They passed it on to their children.
+younger self = yoshroq paytdagi o'zi = What would you tell your younger self?
+in time to = ... ga ulgurib = He understood it in time to laugh.
+P
+___ I known, I would have come. = Had
+___ you need any help, please call us. = Should
+___ I you, I would accept the offer. = Were
+Had she ___ harder, she would have passed. (study) = studied
+Had I ___ failed the exam, I'd be a doctor now. (inkor) = not
+Had they asked, we would ___ helped them. = have
+Should the train ___ late, wait in the café. = be
+"Had I known" = "___ I had known" = If
 R The last speaker
 In a village in the Pamir mountains there lives a woman of ninety-one who dreams in a language that nobody else speaks fluently any more. Her grandchildren understand her when she asks for tea. When she tells jokes, they smile politely, not having understood a word.
 It is estimated that around seven thousand languages are spoken today, and that by the end of the century half of them will have disappeared. Most have never been written down. What is lost is not only words. In some languages there is no "left" and "right"; people say "north" and "south" instead, which means that they always know exactly where they are. Had these languages died a century earlier, we would never have known that the human mind could work that way.

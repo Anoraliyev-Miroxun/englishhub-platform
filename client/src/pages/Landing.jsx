@@ -5,7 +5,7 @@ import { CalendarCheck, Headphones, BookOpen, PenLine, Mic, MessageCircle, Langu
 import { LEVELS } from '../lib/levels.js';
 
 const FEATURES = [
-  { icon: CalendarCheck, title: _t("Har daraja — 3 oy, 36 dars"), text: _t("Haftada 3 marta, guruh jadvalingiz bo'yicha yangi dars o'zi ochiladi. Har 6-dars — takrorlash va test.") },
+  { icon: CalendarCheck, title: _t("Har daraja — 3 oy, 36 dars"), text: _t("Haftada 3 marta, guruh jadvalingiz bo'yicha yangi dars o'zi ochiladi. Qiyin mavzular 2 kunga bo'lingan.") },
   { icon: Headphones, title: _t("4 ko'nikma"), text: _t("Har darsda Reading, Listening, Writing va Speaking topshiriqlari.") },
   { icon: Mic, title: _t("Ovozli javoblar"), text: _t("Speaking vazifasini brauzerda yozib yuborasiz, o'qituvchi tinglab baholaydi.") },
   { icon: MessageCircle, title: _t("O'qituvchi bilan chat"), text: _t("Savollaringizni darhol o'qituvchingizga yozing; admin bilan alohida murojaat kanali.") },

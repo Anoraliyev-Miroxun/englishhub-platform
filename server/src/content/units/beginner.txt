@@ -166,7 +166,35 @@ Anna: Whose phone is this, Sherzod? Sherzod: It isn't my phone. I've got a black
 ? Whose phone is it? | Farrukh's | Lola's | Anna's | Sherzod's
 W 30 | Write about your things and your family's things. Use 's and have got. | O'zingiz va oilangizning narsalari haqida yozing: kimda nima bor?
 S 60 | Talk about things you have got and haven't got. | Sizda nimalar bor va nimalar yo'qligi haqida gapiring. | Have you got a pet? | What colour is your phone? | Whose car do you like in your family?
-@6 Review 1: People and things | Review & progress test | A1
+@6 Have you got a brother? | Families & things we have | A1
+G have got / has got (2-kun): questions, short answers and negatives
+N Bu mavzuning 2-kuni. I/you/we/they + have got, he/she/it + has got. Inkor: haven't got / hasn't got. Savolda have/has oldinga chiqadi: Have you got...? Has she got...? Qisqa javobda "got" aytilmaydi: Yes, I have. / No, she hasn't. Diqqat: He's got = He has got, lekin He's a doctor = He is a doctor.
+E Have you got a sister? – Yes, I have. | Has he got a dog? – No, he hasn't. | She's got two brothers. | We haven't got a garden.
+V
+uncle = amaki, tog'a = My uncle is a doctor.
+aunt = xola, amma = My aunt has got three sons.
+cousin = amakivachcha, xolavachcha = I've got ten cousins.
+child = bola = They have got one child.
+children = bolalar = Her children are young.
+twin = egizak = He has got a twin brother.
+only child = yolg'iz farzand = I'm an only child.
+surname = familiya = What's your surname?
+age = yosh (necha yosh) = What age is your brother?
+pet = uy hayvoni = Have you got a pet?
+bird = qush = My aunt has got a small bird.
+tablet = planshet = Have you got a tablet?
+umbrella = soyabon = I haven't got an umbrella.
+number = raqam = Have you got his number?
+name (someone) = ism qo'ymoq = They named the dog Leo.
+P
+___ you got a sister? = Have
+___ he got a car? = Has
+Has she got a cat? – Yes, she ___. = has
+Have they got a dog? – No, they ___. = haven't/have not
+We ___ got a garden. (inkor) = haven't/have not
+My uncle ___ got three children. = has
+Sofia's got two sisters. "'s" bu yerda: is yoki has? ___ = has
+How many cousins ___ you got? = have
 R Two families
 Hello! My name is Shahnoza and I'm from Fergana. I'm fourteen years old. My family isn't big. I've got one brother. His name is Ulugbek and he is a student in Tashkent. My mother is a teacher and my father is a doctor. Our house is old, but it's beautiful.
 My friend Sofia is from Italy. She isn't fourteen, she is fifteen. She has got two sisters and a baby brother! Her parents' house is in Rome. It's near a small park. Sofia's dog is black and white. His name is Leo. We are friends on the internet, and our language is English.
@@ -353,7 +381,35 @@ Zilola: Mark, when is your birthday? Mark: It's on the fifteenth of October. And
 ? What present does she want? | a book | a phone | a cake | flowers
 W 35 | Write about your favourite holiday: when it is and what you do on that day. | Sevimli bayramingiz haqida yozing: qachon bo'ladi va o'sha kuni nima qilasiz?
 S 60 | Talk about important days in your year. | Yilingizdagi muhim kunlar haqida gapiring. | When is your birthday? | What do you do at Navruz? | Which month do you like? Why?
-@12 Review 2: My day, my week | Review & progress test | A1
+@12 When does she finish? | A working week | A1
+G Present Simple (2-kun): Wh- questions with do / does
+N Bu mavzuning 2-kuni. So'roq so'zi + do/does + ega + fe'l: Where do you work? When does she finish? Does ishlatilsa, fe'lga -s qo'shilmaydi: Where does he work? (works emas). Agar savol egaga berilsa (Who?), do/does kerak emas va fe'l -s oladi: Who works here?
+E Where do you live? | What time does she get up? | Why does he study English? | Who works on Sunday? – My father.
+V
+begin = boshlanmoq = Lessons begin at six.
+end = tugamoq = The film ends at ten.
+leave home = uydan chiqmoq = She leaves home at seven.
+get home = uyga yetib kelmoq = I get home at five.
+early = erta = He gets up early.
+midnight = yarim tun = The bus stops at midnight.
+noon = tush payti = We eat at noon.
+quarter to = ... ga chorak qoldi = It's quarter to seven.
+quarter past = ... dan chorak o'tdi = It's quarter past nine.
+week = hafta = There are seven days in a week.
+month = oy = August is a hot month.
+weekday = ish kuni = I get up at six on weekdays.
+have a shower = dush qabul qilmoq = I have a shower in the morning.
+timetable = dars jadvali = Look at the timetable.
+study = o'qimoq, o'rganmoq = She studies English.
+P
+Where ___ you live? = do
+What time ___ she get up? = does
+Where does he ___? (work) = work
+Who ___ here on Sunday? (work) = works
+Why ___ they study English? = do
+___ do lessons begin? – At six o'clock. = When
+When does the course ___? (start) = start
+She ___ have lunch at home. (inkor) = doesn't/does not
 R A busy week
 Gulnora is a nurse. She works in a hospital in Namangan. From Monday to Friday she gets up at half past five and has breakfast with her daughter. She goes to work by bus at quarter to seven. She doesn't have lunch at home: she eats with the other nurses at one o'clock. She finishes work at four.
 On Tuesday and Thursday evenings Gulnora studies English. Why does she study English? In August she visits her brother in London, and his wife doesn't speak Uzbek! On Saturday she cleans the house and on Sunday the family has a big dinner. Gulnora says, "I'm always busy, but I'm happy."
@@ -539,7 +595,35 @@ Assistant: Hello. Can I help you? Umid: Yes, I want a bag for school. Assistant:
 ? How much is the bag? | 200,000 sum | 100,000 sum | 20,000 sum | 220,000 sum
 W 35 | Describe three things you have got. Use two adjectives for each thing. | O'zingizdagi uchta narsani tasvirlang. Har biriga ikkitadan sifat ishlating.
 S 60 | Describe a thing in your room. Don't say its name! | Xonangizdagi bir narsani nomini aytmasdan tasvirlang. | What colour is it? | Is it big or small, old or new? | Is it easy to find in a shop?
-@18 Review 3: Food, home and people | Review & progress test | A1
+@18 Is there any cake? | Food at home | A1
+G some and any with there is / there are
+N Some — darak gapda (biroz, bir nechta): There is some milk. There are some eggs. Any — savol va inkorda: Is there any cake? There aren't any eggs. Taklif va iltimosda some qoladi: Would you like some tea? Can I have some water? Sanaladigan ko'plik → are; sanalmaydigan (milk, rice, bread) → is.
+E There's some rice. | Are there any eggs? | There isn't any sugar. | Would you like some juice?
+V
+tomato = pomidor = There are some tomatoes.
+potato = kartoshka = Potatoes are cheap.
+onion = piyoz = I don't like onions.
+carrot = sabzi = Are there any carrots?
+butter = sariyog' = Is there any butter?
+salt = tuz = There isn't any salt.
+honey = asal = I'd like some honey.
+fruit = meva = Fruit is good for you.
+banana = banan = There's one banana.
+orange = apelsin = Orange juice, please.
+grapes = uzum = These grapes are sweet.
+sweet = shirin = The tea is very sweet.
+plate = tarelka = The cake is on a plate.
+spoon = qoshiq = Can I have a spoon?
+knife = pichoq = The knife is next to the bread.
+P
+There is ___ milk in the fridge. (some / any) = some
+Are there ___ eggs? = any
+There aren't ___ tomatoes. = any
+Would you like ___ tea? = some
+There ___ some bread on the table. = is/'s
+There ___ some apples in the bag. = are
+___ there any sugar? = Is
+Can I have ___ water, please? = some
 R Dinner at Kamola's flat
 It's Saturday evening. Kamola lives in a small new flat on the fourth floor. There are three rooms: a bedroom, a living room and a kitchen. Tonight four friends are at her flat. She loves them and she loves cooking for them. There is chicken soup, a tomato salad and some hot bread on the table. "Would you like some juice?" she asks. "Yes, please!" they say.
 Her friend Davron doesn't like tomatoes, so he has some cheese. After dinner they sit on the long green sofa between the window and the door. Davron tells a funny story about his dog. At eleven o'clock the friends say goodbye. The kitchen is very dirty, but two friends help her. Now it is clean again.
@@ -727,7 +811,35 @@ Mum: Hi, Sardor. What are you doing? Sardor: I'm sitting in the kitchen, Mum. I'
 ? What is his father doing? | cleaning the car | cooking | sleeping | driving to work
 W 35 | Look out of the window. What is the weather like? What are people doing? | Derazadan qarang: ob-havo qanday, odamlar nima qilyapti? Yozing.
 S 60 | Describe what is happening around you now. | Hozir atrofingizda nima bo'layotganini aytib bering. | What are you wearing now? | What is your family doing? | What is the weather like today?
-@24 Review 4: Around the city | Review & progress test | A1
+@24 I drink tea, I'm drinking tea | A postcard from a city | A1
+G Present Simple or Present Continuous? (2-kun)
+N Present Continuous (am/is/are + -ing) — hozir, shu paytda: I'm drinking tea now. Present Simple — odat, har doim: I drink tea every day. Belgilar: now, look!, at the moment → Continuous; every day, usually, always → Simple. Yozilishi: write→writing, sit→sitting, swim→swimming, take→taking. like, know, want, love odatda -ing olmaydi.
+E I usually walk, but today I'm taking a taxi. | Look! It's raining. | I want some water. (wanting emas)
+V
+postcard = otkritka = This is a postcard from Khiva.
+café = kafe = We're sitting in a café.
+visit = tashrif buyurmoq = We visit my aunt every Sunday.
+look at = ... ga qaramoq = They're looking at the map.
+wait = kutmoq = I'm waiting for the bus.
+shine = nur sochmoq = The sun is shining.
+stand = turmoq = He's standing near the door.
+talk = gaplashmoq = They're talking on the phone.
+smile = jilmaymoq = The baby is smiling.
+everywhere = hamma joyda = There are flowers everywhere.
+flower = gul = She's buying flowers.
+sky = osmon = The sky is blue.
+square = maydon = The square is beautiful.
+right now = ayni hozir = I'm working right now.
+stamp = pochta markasi = I need a stamp for this letter.
+P
+Look! It ___ raining. = is/'s
+I ___ tea every morning. (drink) = drink
+She is ___ a postcard now. (write) = writing
+He usually ___ to work. (walk) = walk/walks
+They are ___ in the park now. (sit) = sitting
+I ___ some water. (want) = want
+What are you ___ now? (do) = doing
+My brother ___ football every Sunday. (play) = plays
 R A postcard from Samarkand
 Dear Lucy,
 I'm writing to you from a café opposite the Registan. It's spring here. The sun is shining, but it isn't very hot. My brother is taking photos and my parents are drinking green tea. Samarkand is really beautiful! You can see old blue buildings everywhere.
@@ -962,7 +1074,35 @@ Granddaughter: Grandma, was there a computer in your school? Grandma: No, there 
 ? Who was very strict? | the maths teacher | Grandma | the bus driver | the English teacher
 W 40 | Write about your street, town or school 30 years ago. What was there? What wasn't there? | Ko'changiz, shahringiz yoki maktabingiz 30 yil oldin qanday edi? Nima bor edi, nima yo'q edi?
 S 60 | Compare your town now and in the past. | Shahringizning hozirgi va o'tmishdagi holatini solishtiring. | Was there a cinema in your town in the past? | Were there any parks near your home? | What is new in your town?
-@30 Review 5: Now and then | Review & progress test | A1
+@30 It was a cinema | Places that change | A1
+G was / were and there was / there were (2-kun): questions
+N Bu mavzuning 2-kuni. Savol: Was it expensive? Were you happy? Where were you? How was the party? There was/were savolda: Was there any food? Were there many people? Qisqa javob: Yes, I was. / No, there weren't. Endi (now) va oldin (then) ni solishtiring: It was a cinema. Now it is a shop.
+E Where were you last night? | How was the film? | Were there many people? – Yes, there were. | It was cheap then, but it's expensive now.
+V
+try on = kiyib ko'rmoq = She's trying on a dress.
+clothes = kiyim-kechak = I like your clothes.
+ago = oldin, muqaddam = It was a school ten years ago.
+then = o'shanda = I was a child then.
+expensive = qimmat = The red dress is expensive.
+cheap = arzon = The tickets were cheap.
+empty = bo'sh = The room was empty.
+full = to'la = The cinema was full.
+quiet = jim, sokin = It was a quiet street.
+noisy = shovqinli = The party was noisy.
+huge = juda katta = There was a huge cake.
+guest = mehmon = There were fifty guests.
+factory = fabrika, zavod = There was a factory here.
+corner = burchak = The shop is on the corner.
+this morning = bugun ertalab = Where were you this morning?
+P
+Where ___ you last night? = were
+How ___ the party? = was
+___ there any food? – Yes, there was. = Was
+___ there many people? – Yes, there were. = Were
+Were you at home? – No, I ___. = wasn't/was not
+It ___ a cinema fifty years ago. = was
+There ___ two hundred chairs then. = were
+It was cheap then, but it ___ expensive now. = is/'s
 R The clothes shop
 There is a clothes shop in our street. Fifty years ago it was a cinema! My grandmother was there every Saturday. "There were two hundred red chairs and one big screen," she says. "A ticket was very cheap. The films were old, but we were happy."
 Now there aren't any chairs. There are jackets, dresses and boots. Today my sister and I are in the shop. She is trying on a long blue dress. It costs three hundred thousand sum. "Is it nice?" she asks. I'm sitting on the floor because my legs hurt. We were in ten shops this morning! "It's beautiful," I say. "Please, buy it. I feel terrible and I'm hungry!"
@@ -1205,7 +1345,35 @@ Harry: Hi, Munisa! Are you busy on Friday evening? Munisa: I don't think so. Why
 ? What time are they going to meet? | 5:30 | 6:30 | 7:00 | 5:00
 W 40 | Write an invitation to a friend. Say what, where and when. Then write your friend's answer. | Do'stingizga taklif yozing: nima, qayerda, qachon. Keyin uning javobini ham yozing.
 S 60 | Invite a friend to do something this weekend. | Do'stingizni dam olish kunlari biror joyga taklif qiling. | Where would you like to go? | What time is good for you? | What do you say when you can't come?
-@36 Final review: My first three months | Final test of the level | A1
+@36 What did you learn? | My first three months of English | A1
+G Past Simple (2-kun): irregular verbs and Wh- questions
+N Bu mavzuning 2-kuni. So'roq so'zi + did + ega + fe'lning 1-shakli: What did you learn? Where did she go? Did bo'lsa, fe'l o'tgan zamonga o'tmaydi: Where did she go? (went emas). Noto'g'ri fe'llar: write→wrote, speak→spoke, begin→began, understand→understood, give→gave, tell→told, come→came. Savol egaga bo'lsa did kerak emas: Who helped you?
+E What did you do yesterday? | I wrote ten new words. | She didn't understand. | Who helped you? – My children.
+V
+understand = tushunmoq = I didn't understand the question.
+remember = eslamoq, yodda tutmoq = I remember your name.
+speak to = ... bilan gaplashmoq = I spoke to two tourists.
+word = so'z = I learned ten words.
+sentence = gap = Write a sentence.
+story = hikoya = He told us a story.
+paper = qog'oz = She wrote it on paper.
+bakery = novvoyxona = The bakery opens at six.
+scared = qo'rqqan = I was scared at first.
+joke = hazil = It was a good joke.
+last = oxirgi = This is the last page.
+course = kurs = The course starts on Monday.
+ask = so'ramoq = The teacher asked my name.
+tell = aytib bermoq = Tell me about your day.
+again = yana, qaytadan = Say it again, please.
+P
+What ___ you do yesterday? = did
+Where did she ___? (go) = go
+She ___ ten new words. (write) = wrote
+Two tourists ___ to the bakery. (come) = came
+I didn't ___ the question. (understand) = understand
+He ___ us a funny story. (tell) = told
+Who ___ you? – My children. (help) = helped
+I ___ to her in English. (speak) = spoke
 R From zero to one hundred words a week
 Three months ago Mavluda couldn't say a sentence in English. She is thirty-four, she has two children and she works in a bakery in Kokand. "I went to my first lesson in September," she says. "I was scared! There were fifteen people and they were all young. The teacher asked, 'What's your name?' and I didn't understand."
 But Mavluda didn't stop. She learned ten new words every day. She wrote them on small papers and put them on the fridge, on the door and in the bathroom. Her children helped her. She listened to English songs on the bus.

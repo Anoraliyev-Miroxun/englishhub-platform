@@ -177,7 +177,35 @@ Woman: Excuse me, I think this is my seat. Man: Oh, sorry. Is it? My ticket says
 ? Whose is the umbrella? | They don't know. | the woman's | the man's | the driver's
 W 55 | Describe a room you share, or imagine one. Whose things are there? What are the rules? | Birga yashaydigan xonangizni tasvirlang: kimning narsalari bor, qanday qoidalar bor?
 S 60 | Talk about sharing things. | Narsalarni bo'lishish haqida gapiring. | Do you share a room with anyone? | What do you never lend to friends? | Did you ever take something that wasn't yours by mistake?
-@6 Review 1: People, habits and things | Review & progress test | A2
+@6 All of my neighbours | Neighbours & small talk | A2
+G all, most, some, none (of)
+N Umuman gapirilganda: most people, some people, all children ("of" yo'q). Aniq guruh bo'lsa: most of my neighbours, some of them, none of us. all (of) my friends — "of" tushib qolishi mumkin. None — hech biri: None of them knew me. "The most of people" va "most of people" — xato!
+E Most people hate getting wet. | Most of my neighbours are friendly. | Some of them have children. | None of us knew her name.
+V
+next door = yon qo'shnida = They live next door.
+ground floor = birinchi (pastki) qavat = The shop is on the ground floor.
+lift = lift = The lift isn't working.
+stairs = zina = She went up the stairs.
+bell = qo'ng'iroq = I rang the bell.
+knock on = taqillatmoq (eshikni) = Somebody knocked on my door.
+welcome = kutib olmoq, xush kelibsiz = They welcomed us with tea.
+chat = suhbatlashmoq = We often chat in the lift.
+smell = hid taratmoq = Everything smells fresh.
+favour = iltimos, yaxshilik = Can you do me a favour?
+key ring = kalit taqinchog'i = It was on my key ring.
+elderly = keksa = An elderly woman lives upstairs.
+cheerful = quvnoq = Most of them are cheerful.
+community = jamoa, mahalla ahli = We have a friendly community.
+get wet = ho'l bo'lib qolmoq = Most people hate getting wet.
+P
+Most ___ my neighbours are friendly. = of
+Most ___ like music. (people / of people) = people
+___ of them knew me. (hech biri) = None
+Some of ___ live on my floor. (they) = them
+___ my friends came: ten out of ten. (hammasi) = All/All of
+Most children ___ ice cream. (like) = like
+None of ___ speaks French. (we) = us
+"The most of people" to'g'rimi? (yes/no) ___ = no
 R The neighbour from the third floor
 I live in a tall building in Chilanzar. For a year I didn't know my neighbours. We said "hello" in the lift and that was all. Then one windy evening in November I was standing at my door and looking for my keys. They weren't in my bag. They weren't in my pocket.
 An old woman from the third floor was going up the stairs. "Are these yours?" she asked. She was holding my keys! "They were on the ground outside." I thanked her, and she invited me for tea.
@@ -399,7 +427,35 @@ Nargis: I called you at eight last night, but you didn't answer. What were you d
 ? Why did Nargis call? | about a cat | about a dog | about homework | about dinner
 W 65 | Write a short story that starts: "It was ten o'clock and it was raining..." | "It was ten o'clock and it was raining..." deb boshlanadigan qisqa hikoya yozing.
 S 60 | Tell what you and other people were doing at different times yesterday. | Kecha turli vaqtlarda siz va boshqalar nima qilayotganini aytib bering. | What were you doing at 8 p.m. yesterday? | What was your family doing? | Tell me about a strange night.
-@12 Review 2: Stories from the past | Review & progress test | A2
+@12 While everyone was sleeping | Stories: lost and stolen | A2
+G Past Simple or Past Continuous? (2-kun): when and while
+N Uzun, fon harakat → was/were + -ing; qisqa, to'satdan bo'lgan voqea → Past Simple: I was having dinner when I heard a noise. While + Continuous: While I was sleeping, somebody stole my bike. When + Simple: When I opened the door, I saw a cat. Ketma-ket voqealar — hammasi Past Simple: He got up, dressed and left.
+E While we were eating, the phone rang. | I was walking home when it started to rain. | He opened the bag and took out a book.
+V
+ring = jiringlamoq = The phone rang at midnight.
+wallet = hamyon = He lost his wallet.
+description = tavsif = Give a description of the man.
+officer = zobit, xodim = The officer asked my name.
+jump out = sakrab chiqmoq = A cat jumped out of the box.
+run after = ortidan yugurmoq = I ran after the bus.
+run away = qochib ketmoq = The thief ran away.
+get into = kirib o'tirmoq (mashinaga) = He got into the car.
+go wrong = noto'g'ri ketmoq = Everything went wrong.
+law court = sud = They met in a law court.
+catch = ushlab olmoq = The police caught him.
+village school = qishloq maktabi = There was no village school.
+open the door = eshikni ochmoq = I opened the door slowly.
+forget = unutmoq = He forgot the book.
+at that time = o'sha paytda = I was working at that time.
+P
+I was sleeping when the phone ___. (ring) = rang
+While we ___ eating, somebody knocked. = were
+What were you ___ at nine? (do) = doing
+He ___ up, dressed and left. (get) = got
+___ I was cooking, the lights went out. (when / while) = While/When
+It ___ raining when we left. = was
+When I opened the bag, I ___ a book. (see) = saw
+They were walking home when they ___ a wolf. (meet) = met
 R The boy who couldn't stop reading
 Abdulla lived in a poor village at the beginning of the 20th century. He was one of seven children. There was no school in the village and his parents couldn't read. One day a merchant came through the village and stayed for a night. While everyone was eating, Abdulla looked in the man's bag. There was a book in it! He couldn't read it, but he couldn't stop looking at it.
 In the morning the merchant left the village and forgot the book. Abdulla ran after him along the river for an hour. "You ran all this way for a book?" the merchant asked. "Keep it. But learn to read it."
@@ -597,7 +653,35 @@ Dilya: I'm meeting your sister at the airport tomorrow. What does she look like?
 ? What is she like? | friendly and talkative | quiet and shy | serious | lazy
 W 65 | Compare yourself with a friend, brother or sister: appearance and personality. | O'zingizni do'stingiz, akangiz yoki singlingiz bilan solishtiring (tashqi ko'rinish va fe'l-atvor).
 S 60 | Describe a person so that others can guess who it is. | Bir odamni shunday tasvirlangki, boshqalar kimligini topsin. | Who do you look like in your family? | What is your best friend like? | Are you as patient as your parents?
-@18 Review 3: Food, shopping, comparing | Review & progress test | A2
+@18 Much better, a bit cheaper | Eating out & buying a phone | A2
+G Comparatives and superlatives (2-kun): much, a bit, less, one of the
+N Farqni kuchaytirish: much / a lot + qiyosiy: much bigger, a lot more expensive. Kichik farq: a bit / a little cheaper. "Very bigger" — xato! Kamroq: less expensive (than). Eng kam: the least expensive. One of the + orttirma + ko'plik ot: one of the best cafés. Noto'g'ri: good–better–best, bad–worse–worst, far–further–furthest.
+E This phone is much lighter. | It's a bit more expensive. | It's one of the best places in town. | This café is less crowded.
+V
+tasty = mazali = The soup is very tasty.
+portion = porsiya = The portions are small.
+spicy = achchiq (ziravorli) = This is spicier than that.
+fresh = yangi, toza = The bread is fresher here.
+bill = hisob = The bill was much higher.
+tip = choychaqa = We left a small tip.
+dessert = shirinlik (desert) = What's for dessert?
+main course = asosiy taom = The main course was tasty.
+local food = mahalliy taom = I prefer local food.
+screen = ekran = It has a bigger screen.
+battery = batareya = The battery lasts longer.
+model = model = This is the latest model.
+heavy = og'ir = The old one is much heavier.
+less = kamroq = It's less expensive.
+service = xizmat = The service is a bit slow.
+P
+This phone is ___ bigger than my old one. (very / much) = much
+It's one of the ___ cafés in town. (good) = best
+The blue one is a ___ cheaper. (ozgina) = bit/little
+This place is ___ expensive than that one. (kamroq) = less
+Today is ___ than yesterday. (bad) = worse
+It's the ___ popular dish here. (eng) = most
+One of the oldest ___ in the city (restaurant) = restaurants
+My bag is a ___ heavier than yours. (ancha) = lot
 R The best somsa in town?
 There are hundreds of places to eat somsa in our city, but which one is the best? Our food writer tried three.
 At "Oltin Tandir" the somsa is as big as my hand and costs only twelve thousand sum. The meat is good, but there are too many onions. The queue is long, and there aren't enough chairs, so most people stand.
@@ -830,7 +914,35 @@ Interviewer: Thanks for coming, Shahzod. Tell me, do you have any experience? Sh
 ? When does he have to work? | on Saturdays too | every Sunday | only at night | only on Mondays
 W 65 | Describe a job. What do you have to do? What don't you have to do? Would you like this job? | Bitta kasbni tasvirlang: nima qilish kerak, nima shart emas? Bu ish sizga yoqadimi?
 S 60 | Talk about duties at work, school or home. | Ish, maktab yoki uydagi majburiyatlaringiz haqida gapiring. | What do you have to do every day? | What don't you have to do at weekends? | Which job is the most stressful? Why?
-@24 Review 4: Plans, travel and work | Review & progress test | A2
+@24 See you in ten years | A letter to the future | A2
+G will, going to or Present Continuous? (2-kun)
+N Uch xil kelasi zamon. 1) Kelishilgan, vaqti aniq: I'm flying at six. 2) Oldindan reja/niyat: I'm going to study architecture. 3) Hozir qaror, va'da, bashorat: I'll help you. / Cities will be different. Belgi ko'rinib turgan bashorat → going to: Look at the clouds! It's going to rain. think, probably, promise, maybe → ko'pincha will.
+E I'm meeting Tim at five. (kelishuv) | I'm going to change my job. (reja) | OK, I'll call you a taxi. (hozirgi qaror)
+V
+envelope = konvert = Put the letter in the envelope.
+architecture = me'morlik = She's going to study architecture.
+haircut = soch turmagi = That haircut was a mistake.
+roof = tom = There will be trees on the roofs.
+final exam = yakuniy imtihon = We're taking our final exam on Monday.
+future self = kelajakdagi o'zi = Write to your future self.
+grow old = qarimoq = We will grow old together.
+date = sana = Write the date on the letter.
+soon = tez orada = I'll see you soon.
+change jobs = ish almashtirmoq = He's going to change jobs.
+ourselves = o'zimizga, o'zimiz = We wrote letters to ourselves.
+unusual = g'ayrioddiy = It was an unusual task.
+task = topshiriq = The task isn't difficult.
+next month = keyingi oy = I'm moving next month.
+be ready = tayyor bo'lmoq = Dinner will be ready at six.
+P
+Look at the clouds! It's ___ to rain. = going
+I promise I ___ tell anyone. (inkor) = won't/will not
+We ___ meeting at five. It's in my diary. = are/'re
+The bag looks heavy. I ___ help you. = will/'ll
+She is going to ___ architecture. (study) = study
+I think cities ___ be greener in 2050. = will
+I'm ___ to Berlin tomorrow at six. I've got a ticket. (fly) = flying
+What ___ you going to do after school? = are
 R A letter to my future self
 Our English teacher gave us an unusual task. We had to write a letter to ourselves and open it in ten years. Here is mine.
 Dear Future Me,
@@ -1066,7 +1178,35 @@ Teacher: So, what would you like to do in this course, Sherali? Sherali: I want 
 ? What does the teacher want him to do? | record himself speaking | write a story | read a book | learn a list of words
 W 70 | Write about your English goals: why you want to learn, what you need to improve, what you plan to do. | Ingliz tili bo'yicha maqsadlaringiz haqida yozing: nega o'rganyapsiz, nimani yaxshilash kerak, rejangiz qanday?
 S 60 | Talk about learning English. | Ingliz tilini o'rganish haqida gapiring. | Why do you want to learn English? | What do you find difficult? | What would you like to do with your English?
-@30 Review 5: Health, rules, sport | Review & progress test | A2
+@30 Do I really have to? | Health: rules and advice | A2
+G should, must, mustn't or don't have to? (2-kun)
+N Eng chalkash joyi: mustn't = mumkin emas (taqiq); don't have to = shart emas (tanlov bor). You mustn't smoke here. ≠ You don't have to come early. should = maslahat. must = kuchli zarurat (ko'pincha so'zlovchi fikri), have to = qoida/vaziyat majburlaydi. O'tgan zamonda must yo'q: I had to go. Barchasidan keyin fe'lning asl shakli.
+E You should sleep more. | You mustn't drive so fast! | You don't have to pay. It's free. | I had to see a doctor yesterday.
+V
+cigarette = sigaret = He threw away his cigarettes.
+throw away = tashlab yubormoq = Don't throw away your old shoes.
+habit = odat = It's a bad habit.
+get fit = jismonan chiniqmoq = I want to get fit.
+marathon = marafon = She'd like to run a marathon.
+athlete = sportchi = You don't have to be an athlete.
+sleep well = yaxshi uxlamoq = I didn't sleep well.
+wake = uyg'onmoq = I often wake at night.
+appointment = qabul (shifokor) = You have to make an appointment.
+patient (n) = bemor = The patient can't sleep.
+weight = vazn = He should lose weight.
+vitamin = vitamin = Fruit has a lot of vitamins.
+fresh air = toza havo = You need fresh air.
+hurt = og'rimoq = My legs hurt.
+stop smoking = chekishni tashlamoq = You must stop smoking.
+P
+It's free. You ___ have to pay. = don't/do not
+You ___ smoke in a hospital. (taqiq) = mustn't/must not/can't/cannot
+You look tired. You ___ rest. (maslahat) = should
+I ___ to see a doctor yesterday. (have) = had
+She ___ have to work on Sundays. (shart emas) = doesn't/does not
+You should ___ more water. (drink) = drink
+"Shart emas" = mustn't yoki don't have to? ___ = don't have to
+Do I ___ to take these pills? = have
 R Ten kilometres for Nigora
 Two years ago Davlat was thirty-eight, he smoked and he couldn't walk up the stairs to his flat without stopping. "You have to change something," said his doctor. "You don't have to become an athlete, but you should move more. And you must stop smoking."
 At first Davlat did nothing. Then his daughter Nigora, who was six, said, "Dad, everyone's father runs with them on Sports Day. I want you to run with me." That evening he threw away his cigarettes.
@@ -1294,7 +1434,35 @@ Zuhra: You're late! Dinner is cold. What happened? Tom: You won't believe it. Fi
 ? What did the mother give him? | a melon | money | soup | a taxi
 W 75 | Write a story: "We got lost". Use although, while, suddenly, so, finally. | "Biz adashib qoldik" hikoyasini yozing. Bog'lovchilardan foydalaning.
 S 90 | Tell a story with a surprise at the end. | Kutilmagan yakunli hikoya aytib bering. | Have you ever got lost? | What happened first, then and finally? | What did you learn from it?
-@36 Final review: Look how far you've come | Final test of the level | A2
+@36 Been or gone? | A year in another country | A2
+G Present Perfect (2-kun): been / gone, how many, V3 forms
+N Bu mavzuning 2-kuni. He has been to Paris = borib kelgan (hozir shu yerda). He has gone to Paris = ketgan (hozir u yerda). How many + ot + have you...?: How many cities have you visited? V3 shakllar: write–written, eat–eaten, make–made, sell–sold, forget–forgotten, speak–spoken, drive–driven, buy–bought. Aniq vaqt bo'lsa Past Simple: I went there in May.
+E Where's Sophie? – She's gone to the market. | I've been to Khiva twice. | How many toys have you sold? | She has written three books.
+V
+get used = ko'nikmoq = You'll soon get used to it.
+full (not hungry) = to'q = No, thank you, I'm full.
+invite over = uyga taklif qilmoq = They invited me over for dinner.
+dish = taom = I've learned to make three dishes.
+language school = til maktabi = She works in a language school.
+say goodbye = xayrlashmoq = I haven't said goodbye yet.
+fly home = uyga uchib ketmoq = She's flying home on Friday.
+wooden = yog'och = He makes wooden toys.
+toy = o'yinchoq = He has sold a thousand toys.
+sell online = internetda sotmoq = I've sold it online.
+proud of = ... bilan faxrlanmoq = I'm proud of my sister.
+break a promise = va'dani buzmoq = Don't break a promise.
+stay in touch = aloqada bo'lib turmoq = We've stayed in touch.
+return home = uyga qaytmoq = They've returned home.
+custom = urf-odat = It's an old custom.
+P
+Where's Tim? – He's ___ to the shop. He'll be back soon. = gone
+I've ___ to Khiva twice. It's beautiful. = been
+How many books have you ___? (write) = written
+She has ___ all the tickets. (sell) = sold
+I've ___ his name. (forget) = forgotten
+We ___ to Paris in 2024. (go) = went
+How ___ cities have you visited? = many
+Have you ever ___ a bus? (drive) = driven
 R A year in Uzbekistan
 Although Sophie Martin has lived in five countries, she says her year in Uzbekistan was the most interesting. She came to Samarkand last September to teach French.
 "At first everything was difficult," she remembers. "I couldn't speak Uzbek and I didn't know anybody. In my first week I went to a shop to buy salt, and I came home with two kilos of sugar!"

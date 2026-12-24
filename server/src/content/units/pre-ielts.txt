@@ -112,7 +112,35 @@ Examiner: Let's talk about your free time. Do you often go to the cinema? Candid
 ? What did her history teacher like? | old documentaries | comedies | cartoons | horror films
 W 120 | Write full Part 1 answers (3 sentences each) to: Do you like your neighbourhood? What do you do at weekends? Do you prefer mornings or evenings? What did you enjoy as a child? | Part 1 savollariga har biri 3 gapdan to'liq javob yozing.
 S 90 | Part 1 interview: give 2–4 sentences for each question. | Part 1: har savolga 2–4 gap bilan javob bering. | Do you often use public transport? | What kind of music did you like as a child? | Do you prefer sending messages or calling people?
-@6 Review 1: First steps to IELTS | Review & progress test | B2
+@6 Say it another way | Paraphrasing for Reading & Writing | B2
+G Paraphrase (2-kun): changing grammar and word class
+N Bu mavzuning 2-kuni. Faqat sinonim yetarli emas, gap tuzilishini ham o'zgartiring: 1) So'z turkumi: researchers discovered → the discovery; 2) Faol ↔ passiv: people use maps → maps are used; 3) Bog'lovchi: because it rained → due to the rain; 4) Qarama-qarshi + inkor: difficult → not easy; 5) Sonlar: 25% → a quarter. Atamalarni (carbon dioxide) almashtirmang.
+E Experience matters more than attention. → Attention is less important than experience. | People who grew up in cities → those raised in urban areas
+V
+navigate = yo'l topmoq = Some people navigate easily.
+grid = to'rsimon reja = The streets form a grid.
+winding = egri-bugri = Prague has winding streets.
+raised in = ... da katta bo'lgan = People raised in villages did better.
+urban = shaharga oid = Urban areas are growing.
+rural area = qishloq hududi = She grew up in a rural area.
+matter (v) = ahamiyatga ega bo'lmoq = Experience matters.
+regularly = muntazam ravishda = He regularly loses his car.
+virtual = virtual = Players steered a virtual boat.
+former resident = sobiq yashovchi = Former residents did poorly.
+suggest that = ... ligini ko'rsatmoq = The study suggests that practice helps.
+be still debated = hali ham bahsli = The effects are still debated.
+spatial memory = fazoviy xotira = Drivers have a good spatial memory.
+rely heavily on = ... ga juda suyanmoq = We rely heavily on phones.
+route = yo'nalish, marshrut = They remember less of the route.
+P
+People use maps. → Maps ___ used. = are
+because it rained → ___ to the rain = due/owing
+They discovered a cure. → the ___ of a cure (discover) = discovery
+It is difficult. → It is not ___. = easy/simple
+25% of people → a ___ of people = quarter
+Prices increased sharply. → a sharp ___ in prices (increase) = increase
+She was brought up in a village. → She ___ up in a village. = grew
+Attention is less important than experience. → Experience is ___ important than attention. = more
 R Why we get lost
 Some people can visit a foreign city once and find their way around it ten years later. Others regularly lose their car in a supermarket car park. For a long time scientists assumed that the difference was mostly a matter of attention. Recent work suggests that experience plays a larger part than was thought.
 In 2022 an international team published the results of a study based on a mobile phone game. Nearly 400,000 players from thirty-eight countries had steered a small boat through virtual lakes and channels. By comparing scores with information about the players' childhoods, the researchers discovered that people who had grown up outside cities were, on average, better navigators than those raised in them.
@@ -341,7 +369,35 @@ Interviewer: Doctor Yuldasheva, how serious is the water problem in our region? 
 ? Where can the biggest savings be made? | in agriculture | in bathrooms | in offices | in the mountains
 W 200 | What are the main causes of environmental problems in your country, and what are their effects? | Mamlakatingizdagi ekologik muammolarning asosiy sabablari va oqibatlari haqida yozing.
 S 90 | Speak about the environment using cause and effect language. | Sabab-natija iboralari bilan ekologiya haqida gapiring. | What causes air pollution in your city? | How does it affect people? | Which resource is scarce in your region?
-@12 Review 2: Data, maps and nature | Review & progress test | B2
+@12 First, the big picture | Task 1: the overview | B2
+G Task 1 (2-kun): overview and grouping
+N Overview — Task 1 dagi eng muhim qism: 2 gap, raqamsiz, eng katta o'zgarish yoki eng katta farq. "Overall, it is clear that... , while..." Keyin guruhlang: o'sganlar birga, kamayganlar birga (yil-yil yoki ustunma-ustun sanab chiqmang). Overview kirishdan keyin yoki oxirida turishi mumkin. Unda sabab va shaxsiy fikr bo'lmaydi.
+E Overall, landfill became far less common, while recycling and burning grew. | The most noticeable change was in...
+V
+overview = umumiy xulosa = Every report needs an overview.
+noticeable = ko'zga tashlanadigan = The most noticeable change was in recycling.
+household waste = maishiy chiqindi = Household waste is burned here.
+power plant = elektr stansiyasi = The power plant has a ski slope.
+carbon neutral = uglerod neytral = The city wants to be carbon neutral.
+wind turbine = shamol generatori = There is a wind turbine behind the car park.
+capture = ushlab qolmoq = They plan to capture carbon.
+lack of funding = mablag' yetishmasligi = It was delayed by a lack of funding.
+methane = metan = Rotting waste produces methane.
+modest = kamtarona, kichik = It was a modest rise.
+method = usul = Burning was the main method.
+over the period = shu davr mobaynida = Recycling tripled over the period.
+become less common = kamroq uchraydigan bo'lmoq = Landfill became less common.
+main feature = asosiy xususiyat = Summarise the main features.
+visible = ko'rinadigan = There is a visible difference.
+P
+___, it is clear that recycling grew. (umuman) = Overall
+Overview'da aniq raqamlar kerakmi? (yes/no) ___ = no
+Landfill fell, ___ recycling rose. = while/whereas/but
+Recycling rose from 15% ___ 45%. = to
+The proportion of waste ___ was recycled tripled. = that/which
+The most noticeable change ___ in landfill. = was
+Task 1 da shaxsiy fikr yoziladimi? (yes/no) ___ = no
+Landfill fell ___ 48 percentage points. = by
 R The city that eats its waste
 In the middle of Copenhagen, a few minutes from the royal palace, people ski down the roof of a power station. The building, called CopenHill, burns household rubbish from the capital and turns it into electricity and heat for tens of thousands of homes. Its artificial slope is four hundred metres long, and in summer it is used for hiking.
 The project is a symbol of a larger idea. In 2009 the city announced that by 2025 it would become the first capital in the world to be "carbon neutral", which means producing no more carbon dioxide than it removes. Much was achieved. Emissions fell by roughly three quarters compared with 2005, partly due to wind power and partly because about half of all residents travel to work or school by bicycle.
@@ -571,7 +627,35 @@ Host: Professor Lim, should we be worried that AI will take our jobs? Professor:
 ? What is his main worry? | unequal access | rude emails | losing his job | exams
 W 250 | Some people believe that artificial intelligence will do more harm than good. To what extent do you agree or disagree? | "Sun'iy intellekt foydadan ko'ra ko'proq zarar keltiradi" — qay darajada rozisiz? (kamida 250 so'z)
 S 90 | Discuss technology using complex sentences. | Texnologiya haqida murakkab gaplar bilan gapiring. | How has technology changed the way you learn? | Which jobs will machines never do? | Are we too dependent on our phones?
-@18 Review 3: Building an essay | Review & progress test | B2
+@18 Is it worth it? | Advantages & disadvantages essays | B2
+G Advantages / disadvantages: structure and language
+N Yangi savol turi. "Discuss the advantages and disadvantages" → bitta paragraf afzallik, bitta kamchilik. "Do the advantages outweigh...?" → qaysi biri kuchliroq ekanini kirishda va xulosada aniq ayting. Har paragrafda 1–2 fikr + izoh + misol. Iboralar: The main advantage of X is that...; Another benefit is...; On the downside,...; This may lead to...
+E The main advantage of a shorter week is that staff are less stressed. | One drawback is that customers may be lost.
+V
+working hours = ish vaqti = Working hours were reduced.
+staff = xodimlar = The staff are happier.
+employ = ishga olmoq = The firm employs forty people.
+main advantage = asosiy afzallik = The main advantage is more free time.
+trial = sinov = The trial lasted four years.
+encouraging = umidlantiradigan = The results were encouraging.
+mixed results = har xil natijalar = Other trials gave mixed results.
+productivity = unumdorlik = Productivity did not fall.
+volunteer (v) = ixtiyoriy qatnashmoq = The workers volunteered.
+genuinely = chinakam = It was a genuinely shorter week.
+suffer = zarar ko'rmoq = Services did not suffer.
+without losing pay = maoshini yo'qotmasdan = They worked less without losing pay.
+firm = firma = A small firm lost customers.
+free up = bo'shatmoq (vaqtni) = It frees up time for family.
+work-life balance = ish va hayot muvozanati = It improves work-life balance.
+P
+The main advantage of this is ___ staff are happier. = that
+On the ___, some firms may lose customers. (kamchilik) = downside
+Do the advantages ___ the disadvantages? = outweigh
+This may lead ___ less stress. = to
+___ benefit is better health. (yana bir) = Another
+One drawback ___ that it costs more. = is
+They worked less ___ losing any pay. = without
+People ___ work less are often happier. = who/that
 R The four-day week
 In 2015 the city of Reykjavik in Iceland began an experiment that sounded too good to be true. Around 2,500 workers, more than one per cent of the country's working population, reduced their week from forty hours to thirty-five or thirty-six without losing any pay. Nurses, police officers and office staff all took part.
 Four years later researchers reported that services had not suffered; in some offices more was being done than before. Meetings were shortened or replaced by emails. Coffee breaks became less frequent. Such changes seem trivial, but together they saved hours. Workers described less stress and more energy, and men in particular said that they were doing more at home.
@@ -803,7 +887,35 @@ Doctor: Good evening, everyone. My talk tonight is about sleep and health. Let's
 ? What is the recommended bedroom temperature? | 18 degrees | 8 degrees | 28 degrees | 15 degrees
 W 250 | In many countries people live longer but less healthily. What are the causes, and what can be done? | Odamlar uzoqroq, ammo sog'lom bo'lmagan umr ko'ryapti. Sabablari nima va nima qilish mumkin? (kamida 250 so'z)
 S 90 | Talk about health in your country. | Mamlakatingizda sog'liq haqida gapiring. | What are the most common health problems? | Should junk food be taxed? | How do you look after your mental health?
-@24 Review 4: Places, people, research | Review & progress test | B2
+@24 Who says so? | Research & evidence | B2
+G Reporting verbs in academic English: suggest, claim, argue, point out, imply
+N Reading'da olim fikrini fe'l ko'rsatadi. Neytral: state, report, find. Ishonch bilan: argue, maintain. Ehtiyotkor: suggest, imply (to'g'ridan-to'g'ri aytmaydi). Shubha bilan: claim. E'tibor qaratish: point out, note. Tuzilish: X suggests THAT + gap; X points out that...; According to X, ... (according to'dan keyin says qo'shilmaydi). Writing'da ham "say"ni shular bilan almashtiring.
+E Newman pointed out that the records were incomplete. | According to the study, company helps. | The author implies that some ages were false.
+V
+demographer = demograf = Two demographers drew the map.
+centenarian = yuz yoshli odam = The village has nine centenarians.
+steep = tik (qiyalik) = The villages are steep.
+state (v) = bayon qilmoq = The report states that age matters.
+records = qaydlar, hujjatlar = Birth records were incomplete.
+incomplete = to'liq emas = The data is incomplete.
+pension = nafaqa = The family collected his pension.
+defender = himoyachi = Defenders say the ages were checked.
+settle an argument = bahsga nuqta qo'ymoq = New data may settle the argument.
+dispute = shubha ostiga olmoq = Nobody disputes that vegetables are healthy.
+shepherd = cho'pon = A shepherd told his story.
+mountainous = tog'li = It is a mountainous region.
+plant-based = o'simlik asosidagi = They eat a plant-based diet.
+ageing = qarish = It is a study of healthy ageing.
+suspicious = shubhali = The numbers looked suspicious.
+P
+According ___ the study, friends help us live longer. = to
+Newman pointed ___ that the records were poor. = out
+The results suggest ___ diet matters. = that
+Ochiq aytmasdan bildirmoq: state yoki imply? ___ = imply
+Shubha ohangi bor: report yoki claim? ___ = claim
+She ___ that the sample was too small. (argue, o'tgan zamon) = argued
+"According to him, he says it is true." Ortiqcha 2 so'z: he ___ = says
+The report ___ that 22 people took part. (state, hozirgi zamon) = states
 R The blue zones question
 In 2004 two demographers drew blue circles on a map around a group of mountain villages in Sardinia where an unusual number of men had reached the age of a hundred. The name "blue zone" was soon given to other places too: Okinawa in Japan, Nicoya in Costa Rica, Ikaria in Greece and a religious community in California.
 Their inhabitants seemed to have things in common. They ate mostly plants and rarely until they were full. They walked because their villages were steep, not because a watch told them to. Above all, the old were not alone; they had daily tasks and people who expected them. Books, cookery courses and a television series followed.
@@ -1032,7 +1144,35 @@ Trainer: Welcome to our workshop for staff who are going to work abroad. Let me 
 ? What do people not forgive? | not caring | mistakes | asking questions | being late
 W 250 | International tourism brings people together, but it can also damage local culture. Do the advantages outweigh the disadvantages? | Xalqaro turizm odamlarni yaqinlashtiradi, lekin mahalliy madaniyatga zarar yetkazishi mumkin. Afzalligi ustunmi? (250+ so'z)
 S 90 | Talk about customs and travel. | Urf-odatlar va sayohat haqida gapiring. | What should a visitor know about your culture? | Which tradition would you keep and which would you change? | Does travelling make people more tolerant?
-@30 Review 5: Comparing and discussing | Review & progress test | B2
+@30 They say..., but... | Who owns the past? | B2
+G Discussing both views (2-kun): presenting and answering an opposite argument
+N Bu mavzuning 2-kuni. Boshqalarning fikri: Those who support this argue that...; Opponents reply that...; It is often claimed that... So'ng javob: However, this ignores the fact that...; This may be true, but...; While I accept that..., I believe... O'z fikringizni boshqalarnikidan ajratib yozing, shunda o'quvchi adashmaydi.
+E Supporters point out that objects are safe in museums. However, this ignores the fact that many countries now have modern museums.
+V
+hand back = qaytarib bermoq = Germany handed back the bronzes.
+ownership = egalik = The question of ownership is difficult.
+loan (museum) = vaqtincha berish = It is on loan to a museum.
+bronze = bronza = The bronzes come from Benin.
+stone = tosh = The stone has three kinds of writing.
+continent-wide = butun qit'a bo'ylab = It is a continent-wide problem.
+cultural heritage = madaniy meros = It is part of our cultural heritage.
+survive = saqlanib qolmoq = Some objects would not have survived.
+out of date = eskirgan = This argument is out of date.
+digital copy = raqamli nusxa = They made a digital copy.
+shared = umumiy, birgalikdagi = Shared ownership is possible.
+in favour of = ... tarafdori = Young people are in favour of it.
+ignore the fact = faktni hisobga olmaslik = This ignores the fact that visas are expensive.
+reply that = ... deb javob bermoq = Opponents reply that times have changed.
+carry away = olib ketmoq = Many objects were carried away.
+P
+Those ___ support museums say objects are safe there. = who/that
+Opponents ___ that this is out of date. (reply) = reply
+This ignores the ___ that visas are expensive. = fact
+___ I accept that it's costly, I believe it's right. = While/Although/Though
+It is often ___ that objects are safer in London. (claim) = claimed
+Are you ___ favour of returning them? = in
+This may be true, ___ it is not the whole story. = but
+In ___ opinion, objects should be returned. = my
 R Who owns the past?
 A. In 1799 French soldiers in Egypt found a dark stone covered with three kinds of writing. Two years later it was taken by the British army, and since 1802 it has been in the British Museum in London. Thanks to the Rosetta Stone, scholars learned to read the language of the pharaohs. Egypt has asked for its return.
 B. The stone is only the best-known example. Museums in Europe and North America contain hundreds of thousands of objects that were bought cheaply, taken in war or simply carried away. In one report prepared for the French president in 2018, experts estimated that around ninety per cent of sub-Saharan Africa's cultural heritage in major museums was outside the continent.
@@ -1263,7 +1403,35 @@ Teacher: Today I'm giving you no new grammar at all. Students: Hooray! Teacher: 
 ? What rule does the teacher give? | A singular countable noun needs a word before it. | Never use articles. | Every noun needs "the". | Plurals need "a".
 W 200 | Correct these sentences and then write a paragraph about social media: "I am agree that social media are harmful for childs. Although it is useful, but people spends too much time. We should discuss about this problem." | Xatolarni to'g'rilang, so'ng ijtimoiy tarmoqlar haqida paragraf yozing.
 S 90 | Speak for one minute, record yourself and count your mistakes. | Bir daqiqa gapiring, yozib oling va xatolaringizni sanang. | Which mistakes do you make most often? | How do you feel when people correct you? | What is difficult about English for Uzbek speakers?
-@36 Final review: Mini IELTS | Final test of the level | B2
+@36 A, an, the or nothing? | Accuracy for band 6+ | B2
+G Articles in academic writing (2-kun of common errors)
+N O'zbek tilida artikl yo'q, shuning uchun bu eng ko'p xato. Birinchi marta, bitta → a/an; ma'lum yoki yagona → the (the internet, the government); umumiy ko'plik va sanalmaydigan → artiklsiz (Children need love. Pollution is a problem.). the + orttirma (the best), the + of iborasi (the cost of living), the rich, the elderly. Davlat nomlari odatda artiklsiz: in Norway, lekin the UK, the USA, the Philippines.
+E Education is important. (umumiy) | The education I received was good. (aniq) | an hour, a university | the number of students
+V
+vault = maxsus xona, seyf = The seeds are kept in a vault.
+seed = urug' = Each box contains seeds.
+variety = nav, tur = There are many varieties of rice.
+vulnerable = himoyasiz, zaif = Collections are vulnerable.
+last resort = so'nggi chora = It is a copy of last resort.
+withdrawal = qaytarib olish = The first withdrawal was in 2015.
+property = mulk = The seeds remain their property.
+frozen = muzlagan = The island is frozen.
+institution = muassasa = The institution sent samples.
+highly productive = serhosil, unumdor = It is a highly productive plant.
+forgetting = unutish = He measured forgetting.
+spacing effect = oraliqli takror samarasi = The spacing effect helps memory.
+review (v) = ko'rib chiqmoq = Review the words after one day.
+reminder = eslatma = It was an uncomfortable reminder.
+unusually = odatdagidan boshqacha = The weather was unusually warm.
+P
+___ internet has changed education. = The
+She is studying at ___ university in Leeds. (a / an) = a
+It took ___ hour. = an
+The number ___ students has doubled. = of
+It was ___ best solution. = the
+"The pollution is a global problem." Umumiy ma'noda "The" kerakmi? (yes/no) ___ = no
+He lives in ___ UK. = the
+We should help ___ elderly. = the
 R The seed vault
 A. On a frozen island between Norway and the North Pole, a narrow concrete entrance sticks out of a mountain. Behind it a tunnel leads 130 metres into the rock, to three cold rooms. This is the Svalbard Global Seed Vault, which opened in 2008 and now contains well over a million samples of seeds, each sent by one of the world's gene banks.
 B. The idea is simple. Farmers have been selecting plants for some ten thousand years, and have produced an astonishing diversity: there are more than a hundred thousand kinds of rice alone. In the twentieth century, however, a small number of highly productive varieties replaced most of the others. If a new disease attacks one of these, the qualities needed to fight it may exist only in some forgotten seed.

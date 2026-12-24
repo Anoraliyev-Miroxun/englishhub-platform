@@ -178,7 +178,35 @@ Radio host: Our topic today is surprises. Gulya from Urgench is on the line. Gul
 ? What did she hit? | her husband's nose | a lamp | a guest's hand | the door
 W 85 | Write about a time when you were very surprised, embarrassed or proud. | Juda hayron qolgan, uyalgan yoki faxrlangan paytingiz haqida yozing.
 S 90 | Talk about your feelings in different situations. | Turli vaziyatlardagi his-tuyg'ularingiz haqida gapiring. | What makes you annoyed? | When were you so happy that you cried? | What was the most frightening film you've seen?
-@6 Review 1: People, memories, feelings | Review & progress test | B1
+@6 So funny that we were late | Kindness & childhood stories | B1
+G so / such ... that (2-kun): results
+N Bu mavzuning 2-kuni. so + sifat/ravish + that: He was so surprised that he forgot to speak. such + (a/an) + sifat + ot + that: It was such a good story that we stayed. Miqdor bilan so: so many people, so much noise + that. "That" og'zaki nutqda tushib qoladi. such a good weather — xato (weather sanalmaydi): such good weather.
+E It was so cold that the river froze. | It was such a long film that I fell asleep. | There were so many people that we couldn't move.
+V
+bench = skameyka = He sat on a green bench.
+lonely = yolg'iz, zerikkan = He was so lonely that he talked to the birds.
+kindness = mehribonlik = I'll never forget her kindness.
+half of = ... ning yarmi = She gave me half of her apple.
+listener = tinglovchi = He's a good listener.
+passerby = o'tkinchi = A passerby stopped to help.
+turn (n) = navbat = I was waiting for my turn.
+choir = xor = She used to sing in a choir.
+bee = asalari = A bee flew into the room.
+burst out laughing = qah-qah otib yubormoq = We burst out laughing.
+cry with laughter = kulgidan yig'lamoq = He cried with laughter.
+memorable = esda qolarli = It was a memorable day.
+strange = g'alati = It was such a strange dream.
+pleased = mamnun = My doctor was very pleased.
+street party = ko'cha bayrami = They are planning a street party.
+P
+It was ___ cold that we stayed at home. = so
+It was ___ a funny story that everybody laughed. = such
+There were so ___ people that we couldn't sit. = many
+There was so ___ noise that I couldn't sleep. = much
+He was so tired ___ he fell asleep on the bus. = that
+We had ___ good weather that we ate outside. (so / such) = such
+She sang so ___ that everyone stood up. (beautiful) = beautifully
+It was such ___ interesting book that I read it twice. = an
 R The bench on Rose Street
 Every morning at half past seven an old man sits on a green bench on Rose Street. His name is Yusuf and he is eighty-three. He used to be a bus driver on this street.
 Who started the tradition? It was a little girl called Diana. One day last year she was walking to school when she saw that he was sitting alone. She said, "You seem sad. Do you want half of my apple?" He was so surprised that he forgot to say thank you.
@@ -407,7 +435,35 @@ Wife: We need to talk about money. We've spent too much this month. Husband: Hav
 ? What is in the box? | a dress | trainers | coffee | money
 W 90 | Do people buy too much? Write your opinion and give examples from your life. | Odamlar juda ko'p narsa sotib oladimi? Fikringizni misollar bilan yozing.
 S 90 | Talk about money and possessions. | Pul va buyumlar haqida gapiring. | What do you have too many of? | What do you never have enough of? | What was the best bargain you've ever found?
-@12 Review 2: What's new? | Review & progress test | B1
+@12 Have done or have been doing? | Sharing, business & new ideas | B1
+G Present Perfect Simple or Continuous? (2-kun)
+N Natija, son, tugagan ish → Simple: I've written three emails. Jarayon, davomiylik, hali davom etayotgan → Continuous: I've been writing all morning. How many/much → Simple; How long → ko'pincha Continuous. Holat fe'llari (know, have, be, like) Continuous olmaydi: I've known her for years. Belgi ko'rinib tursa: You're wet! Have you been swimming?
+E She's sold 8,000 bags. (natija) | She's been selling bags for three years. (jarayon) | I've known him since school.
+V
+lend out = vaqtincha berib turmoq = The library lends out tools.
+member = a'zo = Nine hundred people are members.
+drill (tool) = drel, parma = We need an electric drill.
+sewing machine = tikuv mashinasi = My aunt has a sewing machine.
+tent = chodir = They borrowed a tent.
+join = qo'shilmoq, a'zo bo'lmoq = I've joined a book club.
+bring back = qaytarib olib kelmoq = He never brought it back.
+businesswoman = tadbirkor ayol = She's a young businesswoman.
+company = kompaniya = She has been running her company for years.
+run a business = biznes yuritmoq = He runs a small business.
+pay back = qarzni qaytarmoq = I've paid him back.
+plastic = plastik = We make bags from old plastic.
+success story = muvaffaqiyat hikoyasi = It's a real success story.
+sum = summa = Members pay a small sum.
+expand = kengaymoq = The company has been expanding.
+P
+I've ___ three emails this morning. (write) = written
+I've been ___ emails all morning. (write) = writing
+How long have you ___ waiting? = been
+How many bags ___ she sold? = has
+I've ___ him since school. (know) = known
+You're wet! Have you been ___? (swim) = swimming
+She has ___ running for an hour and she's tired. = been
+They have ___ two new shops this year. (open) = opened
 R The library that lends everything
 Do you own an electric drill? The average drill works for only thirteen minutes in its whole life. "So why does every family need one?" asks Farrukh Aliyev. He has set up a library in Tashkent, but there are hardly any books in it.
 Since it opened two years ago, the Library of Things has lent out tents, sewing machines, violins and even a wedding dress. Members pay a small sum every month and can borrow up to five things at a time. So far nearly nine hundred people have joined.
@@ -639,7 +695,35 @@ Teacher: Today we're going to make a volcano. Don't touch anything until I tell 
 ? What does Timur do? | starts too early | breaks the bottle | forgets the colour | goes home
 W 90 | Explain how something works or happens, using if, when, until and as soon as. | Biror narsa qanday ishlashi yoki sodir bo'lishini tushuntiring (if, when, until, as soon as).
 S 90 | Explain a simple experiment or a natural fact. | Oddiy tajriba yoki tabiat hodisasini tushuntiring. | What happens if you don't sleep? | What will you do as soon as you get home today? | Were you curious as a child?
-@18 Review 3: Rules, advice and the future | Review & progress test | B1
+@18 We had to, we'll be able to | School & difficult decisions | B1
+G Modals in the past and future: had to, was able to, will have to, will be able to
+N must, can, may boshqa zamonda shakl o'zgartiradi. O'tmish: must/have to → had to; can → could (umumiy qobiliyat) / was able to (bir marta uddaladi). Kelasi: will have to, will be able to, won't have to. Ikkita modal ketma-ket kelmaydi: "will can" va "will must" — xato! might be able to — to'g'ri.
+E We had to wait for an hour. | I was able to open the door at last. | You'll have to work hard. | You won't be able to see him today.
+V
+head teacher = maktab direktori = The head teacher tried an experiment.
+mark (school) = baho = His marks have gone up.
+surprise = hayratlantirmoq = The results surprised everybody.
+at my own speed = o'z tezligimda = I like working at my own speed.
+be over = tugamoq = The lesson is over.
+programme = dastur = Four schools are starting the programme.
+well-paid = yaxshi haq to'lanadigan = It's a well-paid job.
+bank clerk = bank xodimi = He used to be a bank clerk.
+choose between = ... orasidan tanlamoq = I had to choose between two jobs.
+quit = ishdan ketmoq, tashlamoq = He quit when he was thirty.
+at noon = tush paytida = The bank is calling me at noon.
+decision = qaror = It was a hard decision.
+extra lesson = qo'shimcha dars = We had to take extra lessons.
+freedom = erkinlik = Students want more freedom.
+make sense = mantiqan to'g'ri bo'lmoq = Your idea makes sense.
+P
+Yesterday we ___ to wait for an hour. (have) = had
+Next year you will ___ to wear a suit. = have
+If you practise, you'll be ___ to speak well. = able
+I was able ___ open the door. = to
+You ___ be able to see her today. She's away. (kelasi, inkor) = won't/will not
+He might ___ able to help you. = be
+"You will can swim." To'g'risi: You will be ___ to swim. = able
+We ___ have to pay. It was free. (o'tgan, inkor) = didn't/did not
 R The no-homework school
 At Navbahor School, students don't have to do homework. "It's true," says the head teacher, Mrs Saidova. "They mustn't take their books home at all!"
 Two years ago the school decided to try an experiment. Lessons finish an hour later, and students do their exercises in class, where a teacher can help. When they leave the building, their school day is over.
@@ -870,7 +954,35 @@ Passenger: Excuse me. Could you tell me which platform the train to Bukhara leav
 ? How long does the slow train take? | 7 hours | 4 hours | 12 hours | 3 hours
 W 90 | Write an email to a language school with five polite indirect questions. | Til maktabiga 5 ta xushmuomala (bilvosita) savol bilan xat yozing.
 S 90 | You are a tourist. Ask polite questions about a city. | Siz sayyohsiz: shahar haqida xushmuomala savollar bering. | Could you tell me where I can eat good food? | Do you know if the museum is open on Monday? | Do people in your country ask questions directly?
-@24 Review 4: People and places | Review & progress test | B1
+@24 If you get lost, call me | Travel mistakes | B1
+G First Conditional (2-kun): unless, if + imperative / can / might
+N Bu mavzuning 2-kuni. Natija qismida faqat will emas: If you get lost, call me. / If we hurry, we can catch it. / If it's cheap, I might buy it. unless = if not: Unless we leave now, we'll be late. Unless'dan keyin inkor qo'yilmaydi. if va unless'dan keyin will kelmaydi: If it rains (will rain emas).
+E If you make a mistake, don't panic. | Unless you book now, you won't get a ticket. | If we're lucky, we might see a whale.
+V
+dream holiday = orzudagi ta'til = It was their dream holiday.
+tiny = juda kichik = The second plane was tiny.
+land (v) = qo'nmoq = We landed an hour later.
+change planes = samolyot almashtirmoq = You have to change planes in Canada.
+adventure = sarguzasht = We told ourselves it was an adventure.
+whale = kit = They saw three whales.
+panic = vahimaga tushmoq = If you get lost, don't panic.
+travel agent = sayohat agenti = Ask your travel agent.
+summer clothes = yozgi kiyim = They only had summer clothes.
+too good to be true = ishonish qiyin darajada yaxshi = The price was too good to be true.
+make friends = do'st orttirmoq = We made friends for life.
+landlady = uy egasi (ayol) = The landlady showed us the flat.
+washing machine = kir yuvish mashinasi = There isn't a washing machine.
+area = hudud = It's a quiet area.
+check twice = ikki marta tekshirmoq = Check twice before you pay.
+P
+If you get lost, ___ me. (call) = call
+___ we leave now, we'll be late. (agar ... -masa) = Unless
+If it ___ tomorrow, we'll stay at home. (rain) = rains
+If we hurry, we ___ catch the last bus. (mumkin) = can/could/might/may
+If I ___ the bus, I'll take a taxi. (miss) = miss
+What will you do if you ___ find a hotel? (inkor) = can't/cannot/don't
+You won't pass unless you ___. (study) = study
+If you're cold, ___ the window. (close) = close/shut
 R The wrong Sydney
 Some years ago a young British couple, Olivia and Dan, booked their dream holiday online: Sydney, Australia. The flight was much cheaper than they expected. "It was too good to be true," says Olivia, "but the more we looked at the price, the more we loved it."
 They began to worry in Halifax, Canada, when they had to change planes. The second plane was tiny. "It's not very big, is it?" said Dan. Olivia looked at him. "This can't fly to Australia, can it?" It couldn't. An hour later they landed in Sydney, Nova Scotia, a small Canadian town on a cold island.
@@ -1070,7 +1182,35 @@ Interviewer: Tell me about yourself, Sardor. What are you good at? Sardor: I'm g
 ? What does the interviewer think of his last answer? | She likes it. | It's strange. | It's too long. | It's rude.
 W 95 | Write about your strengths, weaknesses and fears. How do you deal with them? | Kuchli va zaif tomonlaringiz hamda qo'rquvlaringiz haqida yozing. Ularni qanday yengasiz?
 S 90 | Answer job interview questions. | Ish suhbati savollariga javob bering. | What are you good at? | What are you worried about? | What are you proud of?
-@30 Review 5: Made by people | Review & progress test | B1
+@30 Made by hand | Paper, pottery & craft | B1
+G The passive (2-kun): questions, by / with, made of / from / in
+N Savol: How is it made? When was it built? Has it been sold? By — kim qildi: by my grandfather. With — nima bilan: cut with a knife. made of — material ko'rinib turadi (of wood); made from — boshqa narsaga aylangan (paper from bark); made in — joy. Modal bilan: must be left, can be used. Bajaruvchi noma'lum yoki muhim bo'lmasa, by kerak emas.
+E How is paper made? | It's cut with a knife. | The plate was made by my father. | This table is made of wood. | It must be dried for a day.
+V
+craft = hunar, hunarmandchilik = It's a very old craft.
+bark = daraxt po'stlog'i = The bark is boiled for five hours.
+mulberry = tut = Mulberry leaves are eaten by silkworms.
+hammer (wooden) = bolg'a (yog'och) = It is hit by a wooden hammer.
+polish = silliqlamoq, sayqallamoq = The paper is polished with a shell.
+sheet = varaq = You can make a sheet yourself.
+clay = loy = The plate is made of clay.
+shape = shakl bermoq = It is shaped by hand.
+plate = likop, lagan = This plate was made in Rishtan.
+pattern = naqsh = The pattern is painted by hand.
+mineral = mineral = The blue is made from minerals.
+chemical = kimyoviy modda = No chemicals are used.
+traditional = an'anaviy = It's made in the traditional way.
+be proud of = ... bilan faxrlanmoq = We are proud of our paper.
+last (v) = chidamoq, davom etmoq = This paper lasts for centuries.
+P
+How ___ paper made? = is
+The bread was cut ___ a knife. = with
+This plate was made ___ my father. = by
+The table is made ___ wood. = of/from
+Paper is made ___ bark. (material o'zgargan) = from
+When ___ the bridge built? = was
+It must ___ left to dry. = be
+Has the picture been ___? (sell) = sold
 R The paper that remembers
 In the village of Konigil, near Samarkand, paper is still made by hand, in the same way as a thousand years ago. The workshop, which stands beside a small river, was opened in the 1990s by the brothers Zarif and Islom Mukhtarov, who wanted to bring a lost craft back to life.
 The secret of Samarkand paper is the mulberry tree, whose leaves are also eaten by silkworms. First the bark is cut and boiled for five hours. Then it is hit by wooden hammers that are moved by the river. After that the paper is dried and polished with a shell until it shines.
@@ -1297,7 +1437,35 @@ Emma: I love this song! Jahongir: So do I. I've got all their albums. Emma: So h
 ? What do they disagree about? | sushi | music | the day | the price
 W 95 | Compare yourself with a friend or relative. What do you both like? What does neither of you do? | O'zingizni do'stingiz yoki qarindoshingiz bilan solishtiring: ikkalangizga nima yoqadi, hech biringiz nima qilmaysiz?
 S 90 | Find out what you have in common with someone. | Kimdir bilan umumiy jihatlaringizni toping. | What do you and your best friend both enjoy? | What can neither of you do? | Are you similar to your parents or the opposite?
-@36 Final review: Halfway there | Final test of the level | B1
+@36 The train had already left | A journey that changed me | B1
+G Past Perfect: had + V3 (first look)
+N Yangi mavzu. O'tmishdagi ikki voqeadan OLDINROQ bo'lgani → had + V3: When we arrived, the train had left. (avval poyezd ketdi, keyin biz keldik). Tartib oddiy bo'lsa Past Simple yetarli: He got up and left. Ko'p uchraydi: already, just, never ... before, by the time, because: He was tired because he had walked all day. Inkor: hadn't + V3.
+E When I got home, they had eaten. | I had never seen the sea before. | She was sad because she had lost her ring.
+V
+distant = uzoq, olis = He worked in a distant city.
+seriously ill = og'ir kasal = His father was seriously ill.
+sandals = sandal (oyoq kiyim) = The boy gave him his sandals.
+truck = yuk mashinasi = He slept in a truck.
+runner = yuguruvchi = He had been a runner at school.
+on foot (travel) = piyoda = He went home on foot.
+grandchild = nevara = He told the story to his grandchildren.
+towards = ... tomon = He walked towards the village.
+at last = nihoyat = At last he saw his father.
+by the time = ... paytigacha = By the time I arrived, she had left.
+earlier = avvalroq = It had happened two days earlier.
+tour guide = gid = She might become a tour guide.
+examiner = imtihon oluvchi = The examiner smiled.
+progress = yutuq, rivoj = I've made a lot of progress.
+halfway = yarim yo'lda = We're halfway there.
+P
+When we arrived, the train ___ already left. = had
+I had never ___ the sea before. (see) = seen
+She was sad because she had ___ her ring. (lose) = lost
+He ___ eaten, so he was very hungry. (inkor) = hadn't/had not
+___ the time I got home, they had gone to bed. = By
+He was tired because he had ___ all day. (walk) = walked
+Avval nima bo'ldi? "When I came, he had cooked." (came / cooked) ___ = cooked
+Had you ___ met him before? = ever
 R The man who walked home
 In 1977 a farmer called Pyari from a village in northern India was working in a distant city when he heard that his father was seriously ill. He had no money for the train. A friend told him to wait until the end of the month. "If I wait, I might not see him," said Pyari. So he started walking.
 The village was nine hundred kilometres away. He had been a runner at school, but he had neither good shoes nor a map. Despite the heat, he walked for twenty-two days. He was helped by people whose names he never learned: a driver who let him sleep in his truck, a woman who made him eat, a boy who gave him his own sandals.

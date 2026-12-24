@@ -60,7 +60,7 @@ function courseFor(user) {
     const skipped = pl.hidden || !!pl.replacement || required.length === 0;
     const status = locked ? 'locked' : skipped ? 'skipped' : required.every((s) => doneSkills.includes(s)) ? 'completed' : doneSkills.length ? 'in-progress' : 'available';
     const item = {
-      id: l.id, order_no: l.order_no, title: l.title, topic: l.topic, grammar: d.grammar, cefr: d.cefr, status, doneSkills, day: idx + 1, date: dates[idx], review: !!d.review,
+      id: l.id, order_no: l.order_no, title: l.title, topic: l.topic, grammar: d.grammar, cefr: d.cefr, status, doneSkills, day: idx + 1, date: dates[idx],
       required, note: pl.note || '', replacement: pl.replacement || null,
     };
     if (!locked && status !== 'completed' && status !== 'skipped' && !todayLesson) todayLesson = item;

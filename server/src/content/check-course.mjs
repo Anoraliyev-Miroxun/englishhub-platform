@@ -14,7 +14,7 @@ for (const [level, ls] of Object.entries(CURRICULUM)) {
     for (const v of l.vocabulary) {
       if (!v.word || !v.uz || !v.example) say(l, `so'z to'liq emas: ${JSON.stringify(v)}`);
       if (uz.has(v.uz)) say(l, `takror tarjima: ${v.uz}`); uz.add(v.uz);
-      if (!l.review) { if (seen.has(v.word)) say(l, `takror so'z: ${v.word} (${seen.get(v.word)})`); seen.set(v.word, l.key); all.add(v.word); }
+      { if (seen.has(v.word)) say(l, `takror so'z: ${v.word} (${seen.get(v.word)})`); seen.set(v.word, l.key); all.add(v.word); }
     }
     for (const p of l.practice) if (!p.q.includes('___') || !p.a) say(l, `mashq xato: ${p.q}`);
     for (const s of ['reading', 'listening']) {
@@ -24,7 +24,7 @@ for (const [level, ls] of Object.entries(CURRICULUM)) {
     }
     if (!l.writing?.prompt || !l.writing.promptUz || !(l.speaking?.questions?.length >= 3) || !l.speaking.promptUz) say(l, "writing/speaking to'liq emas");
   }
-  console.log(`${level}: ${ls.length} dars, ${seen.size} so'z, ${ls.reduce((a, l) => a + l.reading.questions.length + l.listening.questions.length, 0)} savol, ${ls.reduce((a, l) => a + (l.review ? 0 : l.practice.length), 0)} mashq, javob o'rni ${pos}`);
+  console.log(`${level}: ${ls.length} dars, ${seen.size} so'z, ${ls.reduce((a, l) => a + l.reading.questions.length + l.listening.questions.length, 0)} savol, ${ls.reduce((a, l) => a + l.practice.length, 0)} mashq, javob o'rni ${pos}`);
 }
 console.log(`Jami ${total} dars, ${all.size} xil so'z, ${bad} muammo`);
 process.exitCode = bad ? 1 : 0;

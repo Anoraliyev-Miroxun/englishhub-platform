@@ -161,7 +161,35 @@ Assistant: Skyline Tours, how can I help? Customer: I'd like to book the lake ex
 ? Where do they meet? | in the north car park | outside the museum | at the lake | at the office
 W 200 | Write your own Part 1 dialogue with at least five distractors (corrections, changes, refusals) and ten questions with answers. | Kamida 5 ta tuzoqli Part 1 dialogini va 10 ta savolni javobi bilan yozing.
 S 120 | Talk about plans that changed. | O'zgarib ketgan rejalar haqida gapiring. | Tell me about a plan that you had to change. | Are you good at listening to other people? | Why do people misunderstand each other?
-@6 Review 1: Strategy check | Review & progress test | B2+
+@6 Where do you stand? | Task 2: opinion essays | B2+
+G "To what extent do you agree?": a clear position throughout
+N Uch xil pozitsiya: to'liq roziman, to'liq qarshiman, qisman roziman. Qisman bo'lsa — aniq chegara qo'ying: "I agree that exams are useful for X, but not for Y". Pozitsiya kirishda, har paragraf boshida va xulosada bir xil bo'lsin. Band 7: "presents a clear position throughout the response". "There are many opinions" — pozitsiya emas.
+E I largely agree with this view, although exams fail to measure creativity. | I completely disagree, for two reasons.
+V
+examination hall = imtihon zali = They sat in an examination hall.
+civil service = davlat xizmati = Exams were introduced for the civil service.
+favouritism = tanish-bilishchilik = Exams reduce favouritism.
+cheating = ko'chirish, aldash = Cheating became an art.
+clerk = kotib, xodim = Clerks copied every script.
+script = imtihon ishi = The examiner reads each script.
+measure ability = qobiliyatni o'lchamoq = Can exams measure ability?
+fall short = talabga yetmaslik = The system falls short in one respect.
+in one respect = bir jihatdan = In one respect, they are right.
+position throughout = butun matndagi pozitsiya = Keep a clear position throughout.
+wholly = butunlay = I do not wholly agree.
+largely agree = asosan rozi bo'lmoq = I largely agree with this view.
+standardised = bir xil andozadagi = Standardised tests are cheap.
+privileged = imtiyozli = Privileged families hired tutors.
+merit-based = qobiliyatga asoslangan = It was a merit-based system.
+P
+To what ___ do you agree? = extent
+I agree ___ this view to some extent. = with
+Pozitsiya kirishda va xulosada bir xil bo'lishi kerakmi? (yes/no) ___ = yes
+I ___ disagree with this statement. (complete) = completely
+Exams are fair, ___ they do not measure creativity. = but/although/though/yet
+There are two main reasons ___ I hold this view. = why
+In one ___, critics are right. (jihat) = respect
+This essay will argue ___ exams are necessary. = that
 R The invention of the exam
 A. For more than thirteen hundred years the road to power in China ran through an examination hall. From about 605 until 1905, young men who hoped to serve the emperor were locked in tiny cells for up to three days with a brush, some ink and a supply of cold rice. They wrote essays on classical texts according to strict rules. In some periods fewer than one in a hundred passed.
 B. The system had an obvious attraction. In theory a farmer's son could become a minister, and once in a while one did. To keep things fair, clerks copied every script by hand so that no examiner could recognise the writing of a friend.
@@ -384,7 +412,35 @@ Tutor: You've read the three articles on city noise. Let's compare them. Ravshan
 ? Why does Ravshan prefer Hoffman? | She has more data. | She is famous. | Her article is shorter. | He knows her.
 W 250 | Present three people's opinions on one question (e.g. "Does money bring happiness?") using reporting verbs, then evaluate them. | Bitta savol bo'yicha uch kishining fikrini xabar fe'llari bilan bering va baholang (250+ so'z).
 S 120 | Report and compare opinions. | Fikrlarni yetkazing va solishtiring. | What do your parents and friends think about marriage? | Whose advice do you usually dismiss? | What makes you laugh?
-@12 Review 2: Maps, charts, minds | Review & progress test | B2+
+@12 Before and after | Task 1: maps (2-kun) | B2+
+G Maps (2-kun): location phrases and contrasting then with now
+N Bu mavzuning 2-kuni. Joylashuv: to the north OF, in the north OF (ichida), on the northern side, along the river, adjacent to, at the junction of. Zamonlar: 1950 → Past Simple (stood, was located); o'zgarish 1950–hozir → Present Perfect passive (has been converted) yoki sana bilan Past (was demolished in 1985). Solishtirish: What was once a market is now a theatre; formerly; no longer.
+E What was once a fish market is now a theatre. | The houses no longer exist. | The road runs along the northern side.
+V
+harbour = port, bandargoh = The harbour was the heart of the town.
+formerly = ilgari = It was formerly a fish market.
+no longer = endi ... emas = The houses no longer exist.
+theatre complex = teatr majmuasi = A theatre complex stands there today.
+stand (building) = joylashgan bo'lmoq = A market stood on the northern side.
+be located = joylashgan = The hotel is located near the river.
+in place of = ... o'rnida = There is a road in place of the houses.
+come full circle = boshlangan joyga qaytmoq = Have we come full circle?
+date line = sana chizig'i = The date line was moved.
+railway = temir yo'l = The railway changed everything.
+standard time = standart vaqt = Standard time was adopted in 1847.
+abstain = betaraf qolmoq (ovozda) = The French abstained.
+retail = chakana savdo = The area is now used for retail.
+the former site of = ... ning sobiq o'rni = It stands on the former site of a factory.
+overall layout = umumiy reja = The overall layout has not changed.
+P
+What was ___ a market is now a theatre. (bir paytlar) = once
+The houses no ___ exist. = longer
+A school was built to the north ___ the river. = of
+In 1950 a market ___ there. (stand) = stood
+The market has been ___ into a theatre. (convert) = converted
+The houses ___ demolished in 1985. = were
+A road runs ___ the river. (bo'ylab) = along/alongside
+There is a car park in ___ of the old houses. = place
 R The invention of time zones
 A. Until the nineteenth century every town had its own time. When the sun stood highest over Bristol, it was noon in Bristol, although the clocks of London, two hundred kilometres to the east, already said ten past twelve. Nobody minded. A traveller on horseback did not notice ten minutes.
 B. The railways changed that. Timetables were impossible to write, and two trains running on the same track by different clocks were a danger to life. In 1847 most British railway companies adopted London time. Some towns resisted. The clock on the Corn Exchange in Bristol was given a second minute hand, and it still has two.
@@ -615,7 +671,35 @@ Lecturer: Let me use a single product to illustrate globalisation: a pair of jea
 ? What should students think about for next week? | the cost of water | the price of cotton | wages in villages | the history of jeans
 W 250 | Globalisation has made the products and cultures of different countries more similar. Do you think this is a positive or a negative development? | Globallashuv mamlakatlarni bir-biriga o'xshatib qo'ymoqda. Bu ijobiymi yoki salbiymi? (250+ so'z)
 S 120 | Part 3: globalisation. | Part 3: globallashuv. | Are cities around the world becoming too similar? | Who benefits most from international trade? | Should people buy local products?
-@18 Review 3: Essays under pressure | Review & progress test | C1
+@18 Two sides, one voice | Task 2: discussion essays (2-kun) | C1
+G Discussion essays (2-kun): multi-clause sentences that weigh two views
+N Bu mavzuning 2-kuni. Murakkab gap turlarini aralashtiring: While + 1-qarash, 2-qarash; those who..., whereas...; The view that... is based on the assumption that...; not because..., but because... "Discuss both views AND give your own opinion" — o'z fikringiz bo'lmasa, Task Response 5 dan oshmaydi. Har ikki qarashga taxminan teng joy bering.
+E While global agreements set the goals, it is national laws that achieve them. | This view rests on the assumption that people are selfish.
+V
+commons = umumiy mulk = The sea is a commons.
+pasture = yaylov = The pasture was open to all.
+overgrazing = ortiqcha mol boqish = Overgrazing destroyed the grass.
+greed = ochko'zlik = Not everyone is driven by greed.
+private ownership = xususiy mulk = He recommended private ownership.
+rest on = ... ga asoslanmoq = This view rests on one assumption.
+transparent = shaffof = The fund must be transparent.
+common ground = umumiy nuqta = Is there any common ground?
+moral case = axloqiy asos = The moral case is strong.
+cooperate = hamkorlik qilmoq = Countries must cooperate.
+binding = majburiy kuchga ega = The agreement is legally binding.
+at a national level = milliy darajada = Act at a national level.
+shared responsibility = umumiy mas'uliyat = Climate is a shared responsibility.
+be capable of = ... ga qodir = People are capable of sharing.
+self-interest = shaxsiy manfaat = Self-interest is not everything.
+P
+___ some favour global action, others prefer national laws. = While/Whereas/Although
+This view rests ___ the assumption that people are selfish. = on
+It is national laws ___ achieve results. = that/which
+They failed not because of money ___ because of greed. = but
+Are people capable ___ sharing? = of
+The view ___ money solves everything is naive. = that
+Those ___ caused the damage should pay. = who
+Discussion inshosida o'z fikringiz kerakmi? (yes/no) ___ = yes
 R The commons
 In 1968 the biologist Garrett Hardin asked his readers to picture a pasture open to all. Each herdsman gains by adding one more cow, while the damage caused by overgrazing is shared by everybody. Every man therefore adds another, and another, until the grass is gone. "Freedom in a commons," Hardin concluded, "brings ruin to all." The only solutions, it appeared, were government control or private ownership.
 The article became one of the most quoted in the history of social science. It seemed to explain empty seas, polluted air and dirty office kitchens. It had, however, one weakness. Hardin had not looked at any actual pasture.
@@ -846,7 +930,35 @@ Lecturer: I'd like to tell you today about a city that drowned, or rather, was d
 ? What does the lecturer criticise? | Compensation ignored what mattered to people. | The dam was too small. | People moved too slowly. | The interviews were short.
 W 250 | Write a summary (100 words) of the reading text without copying phrases. Then write 150 words: should ancient sites be open to tourists? | Matnning 100 so'zlik xulosasini (ko'chirmasdan) va 150 so'zlik fikringizni yozing.
 S 120 | Talk about the past. | O'tmish haqida gapiring. | Which period of history would you like to visit? | Why do civilisations decline? | What would you take if you had to leave your home quickly?
-@24 Review 4: Voices and evidence | Review & progress test | C1
+@24 For better or worse? | Task 2: positive or negative development | C1
+G "Is this a positive or negative development?": evaluating a trend
+N Savol trendni BAHOLASHNI so'raydi, faqat tasvirlash yetmaydi. Javob: ijobiy / salbiy / asosan ijobiy, lekin... Tuzilish: kirish (trend + bahongiz) → asosiy sabab 1 → sabab 2 → (ixtiyoriy) qarshi tomon → xulosa. Baholovchi til: a welcome change, a worrying trend, do more harm than good, on the whole, to the detriment of. "This makes people afraid, which in turn..." zanjirini ko'rsating.
+E On the whole, I regard this as a negative development. | Such coverage does more harm than good.
+V
+eyewitness = guvoh (ko'rgan) = The eyewitness made a mistake.
+jury = hakamlar hay'ati = The jury believed her.
+trial (court) = sud jarayoni = The trial was filmed.
+wrongly convicted = nohaq hukm qilingan = He was wrongly convicted.
+coverage = yoritish (OAVda) = Media coverage can influence a jury.
+do more harm than good = foydadan ko'ra ko'proq zarar keltirmoq = It may do more harm than good.
+worrying trend = xavotirli tendensiya = This is a worrying trend.
+to the detriment of = ... ga zarar yetkazib = It is done to the detriment of victims.
+in turn = o'z navbatida = This, in turn, causes fear.
+regard as = ... deb hisoblamoq = I regard this as a mistake.
+certain (sure) = ishonchi komil = She was absolutely certain.
+memory distortion = xotira buzilishi = Memory distortion is common.
+forgiveness = kechirim = She asked for forgiveness.
+sensationalism = shov-shuvga o'chlik = Sensationalism sells newspapers.
+right to privacy = shaxsiy daxlsizlik huquqi = Victims have a right to privacy.
+P
+I regard this ___ a negative development. = as
+It does more harm ___ good. = than
+On the ___, this is a positive trend. = whole
+This causes fear, which in ___ affects daily life. = turn
+It is done to the detriment ___ the victims. = of
+This is a ___ trend. (worry) = worrying
+Faqat trendni tasvirlash yetarlimi? (yes/no) ___ = no
+The media, ___ report every detail, influence the jury. = which/who
 R The witness
 Late one night in 1984 a student named Jennifer Thompson was attacked in her flat in North Carolina. She was determined to survive and to remember. She studied the man's face, and later, from a set of photographs, she chose Ronald Cotton. In court she was absolutely certain. He was sentenced to life imprisonment.
 Eleven years afterwards a DNA test proved that she had been wrong. The real offender was another man, who had even boasted of the crime in prison. Shown his picture, Thompson had not recognised him.
@@ -1078,7 +1190,35 @@ Chair: The motion is: "This house would ban advertising to children." Speaking f
 ? What does Dale think parents should do? | switch off the television | pay more | ban adverts | talk to teachers
 W 250 | Advertising aimed at children should be banned. To what extent do you agree or disagree? Include a counter-argument and rebut it. | Bolalarga mo'ljallangan reklama taqiqlansinmi? Qarshi fikrni keltirib, rad eting (250+ so'z).
 S 120 | Defend an opinion you don't hold. | O'zingiz qo'shilmaydigan fikrni himoya qiling. | Argue that school should start at eleven. | Admit one weakness of your argument. | Is it ever right to limit freedom of speech?
-@30 Review 5: Precision | Review & progress test | C1
+@30 Less is more | Reduced clauses for band 7+ | C1
+G Reduced clauses: -ing, -ed and "when / if / once + participle"
+N Relative clause'ni qisqartirish gapni ixcham qiladi: patients who receive a placebo → patients receiving a placebo; drugs which are sold here → drugs sold here. Bog'lovchi bilan: when used correctly, if taken daily, once approved, while working. Ega bir xil bo'lishi shart: "When taking the pill, the pain stopped" — xato (pain dori ichmaydi). Yana: the first drug to be approved.
+E Patients given a sugar pill felt better. | When taken daily, it works. | Those suffering from pain improved.
+V
+placebo = platsebo, soxta dori = Half of them received a placebo.
+painkiller = og'riq qoldiruvchi = He asked for a painkiller.
+clinical trial = klinik sinov = The clinical trial took ten years.
+deception = aldov = Deception destroys trust.
+remedy (traditional) = tabiiy davo = It is a traditional remedy.
+side effect = nojo'ya ta'sir = The drug has no side effects.
+approve = ma'qullamoq, ruxsat bermoq = Once approved, it can be sold.
+pharmaceutical = farmatsevtikaga oid = The pharmaceutical industry is rich.
+relieve = yengillashtirmoq (og'riqni) = Large pills relieve pain better.
+imaginary = xayoliy = The effect is not imaginary.
+patient trust = bemor ishonchi = Patient trust is essential.
+wounded = yarador = The wounded soldier grew calm.
+alternative medicine = noan'anaviy tibbiyot = Many prefer alternative medicine.
+control group = nazorat guruhi = The control group got sugar pills.
+formidable = jiddiy, kuchli = It is a formidable competitor.
+P
+Patients ___ a placebo felt better. (receive, faol) = receiving
+Drugs ___ in this shop are cheap. (sell, passiv) = sold
+When ___ correctly, it is safe. (use) = used
+Once ___, the drug can be sold. (approve) = approved
+Those ___ from pain improved. (suffer) = suffering
+It was the first drug ___ be tested here. = to
+While ___ in the hospital, she noticed this. (work) = working
+"people who live in cities" → people ___ in cities = living
 R The placebo problem
 During the Second World War, the story goes, the American doctor Henry Beecher ran out of morphine at a field hospital. A nurse injected salt water instead and told the wounded soldier that it was a powerful painkiller. The man grew calm and survived his operation. Whether or not it happened quite like that, Beecher returned home with a question, and in 1955 published "The Powerful Placebo", in which he claimed that about a third of patients improve on treatments containing nothing.
 The figure has since been challenged. Many illnesses improve by themselves, and patients visit the doctor when they feel at their worst, so that almost any treatment appears to work. When Danish researchers compared placebo with no treatment at all, they found little effect on most conditions. Pain, however, was an exception.
@@ -1289,7 +1429,35 @@ Teacher: I've put an anonymous paragraph on the screen. You have three minutes t
 ? Who wrote the paragraph? | the teacher | student one | an examiner | student two
 W 250 | Take an essay you wrote earlier in this course. Edit it with the five-step checklist, rewrite it, and list the ten errors you corrected. | Avvalgi inshoingizni 5 bosqichli ro'yxat bilan tahrir qiling, qayta yozing va 10 ta xatoni sanang.
 S 120 | Talk about mistakes and improvement. | Xatolar va o'sish haqida gapiring. | What are your five most frequent mistakes? | Do you prefer to finish quickly or to be meticulous? | Can failure be useful?
-@36 Final review: You are ready | Final test of the course | C1
+@36 Largely, partly, solely | Success & luck | C1
+G Precise degree: largely, partly, solely, to a great extent
+N Band 7+ fikri aniq o'lchovga ega bo'ladi. Kuchli → kuchsiz: entirely / solely → largely / primarily → partly → marginally. "Success depends on hard work" → "Success depends largely, though not solely, on hard work." Yana: be a matter of, have more to do with X than with Y, play no part in. Bu usul Discussion inshosida ikki tomonni bir gapda tarozida o'lchaydi.
+E Success is largely a matter of effort. | Income has more to do with birthplace than with talent. | Luck plays only a minor part.
+V
+solely = faqatgina = It does not depend solely on talent.
+primarily = birinchi navbatda = It is primarily a question of luck.
+entirely = to'liq = That is not entirely true.
+a matter of = ... masalasi = Luck is a matter of attention.
+have to do with = ... ga bog'liq bo'lmoq = It has to do with attitude.
+exceptionally = favqulodda = She is exceptionally lucky.
+hunch = ichki sezgi = He followed a hunch.
+unfortunate = omadsiz, baxtsiz = We should help the unfortunate.
+birthplace = tug'ilgan joy = Birthplace affects income.
+doctrine = ta'limot = It is an unpleasant doctrine.
+perseverance = matonat, sabr = Perseverance pays off.
+well-connected = tanishlari ko'p = Well-connected people find jobs.
+level playing field = teng sharoit = There is no level playing field.
+cram = oxirgi kunda yodlamoq = Don't cram before the exam.
+retain knowledge = bilimni saqlab qolmoq = Practice helps you retain knowledge.
+P
+Success is largely a ___ of effort. = matter
+It has more to do with luck ___ with talent. = than
+It depends ___ solely on money, but also on time. (inkor) = not
+Luck ___ only a minor part in success. (play) = plays
+To a great ___, we make our own luck. = extent
+Kuchliroq: partly yoki largely? ___ = largely
+"Faqat" ma'nosi: solely yoki partly? ___ = solely
+Income depends ___ where you are born. = on
 R What makes us lucky?
 A. For ten years the British psychologist Richard Wiseman studied people who considered themselves exceptionally lucky or unlucky. He began by checking whether there was anything in it. Both groups were asked to predict lottery numbers. They did equally badly.
 B. Then he gave them a newspaper and told them to count the photographs. The unlucky took about two minutes on average. The lucky took seconds, because the second page carried a message in enormous letters: "Stop counting. There are 43 photographs in this newspaper." The unlucky had generally missed it. They were too busy looking for what they had been asked to look for.

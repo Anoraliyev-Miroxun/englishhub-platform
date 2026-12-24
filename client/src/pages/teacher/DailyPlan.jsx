@@ -1,5 +1,5 @@
 import { _t, lang, locale } from '../../lib/i18n.js';
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { CalendarDays, Eye, EyeOff, Copy, Replace, StickyNote, Users, CheckCircle2, BookOpen, Headphones, PenLine, Mic, Lightbulb, FilePlus2 } from 'lucide-react';
 import { api } from '../../lib/api.js';
@@ -21,7 +21,7 @@ const fmtDay = (d) => { const x = toDate(d + 'T00:00:00Z'); const m = lang === '
 function NoteModal({ item, onClose, onSave }) {
   const [note, setNote] = useState(item.plan.note || '');
   return (
-    <Modal open onClose={onClose} title={_t("{0}-kun uchun izoh", item.day)}>
+    <Modal open onClose={onClose} title={_t("{0}-dars uchun izoh", item.day)}>
       <div className="space-y-4">
         <p className="text-sm text-slate-500">{_t("Bu izoh o'quvchilarga dars sahifasining tepasida ko'rinadi (masalan: «Speaking'ni darsda birga qilamiz»).")}</p>
         <textarea className="input min-h-28" value={note} onChange={(e) => setNote(e.target.value)} />
@@ -53,12 +53,12 @@ export default function DailyPlan() {
   };
 
   if (groups.loading) return <PageLoader />;
-  if (!groups.data?.length) return <div><PageHeader icon={CalendarDays} title={_t("Kunlik dastur")} /><div className="card"><Empty title={_t("Sizga guruh biriktirilmagan")} text={_t("Administrator guruh biriktirgach, shu yerda kunlik dasturni boshqarasiz.")} /></div></div>;
+  if (!groups.data?.length) return <div><PageHeader icon={CalendarDays} title={_t("Guruh dasturi")} /><div className="card"><Empty title={_t("Sizga guruh biriktirilmagan")} text={_t("Administrator guruh biriktirgach, shu yerda guruh dasturini boshqarasiz.")} /></div></div>;
 
   const lvl = data && levelOf(data.group.level);
   return (
     <div>
-      <PageHeader icon={CalendarDays} title={_t("Kunlik dastur")} subtitle={_t("Tizim har kuni beradigan darslarni guruhingiz uchun boshqaring: yashiring, bo'limlarni o'chiring yoki o'z vazifangiz bilan almashtiring")} />
+      <PageHeader icon={CalendarDays} title={_t("Guruh dasturi")} subtitle={_t("Guruh jadvali bo'yicha ochiladigan 36 ta darsni boshqaring: yashiring, bo'limlarni o'chiring yoki o'z vazifangiz bilan almashtiring")} />
       <div className="card mb-5 flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
         <select className="input sm:w-72" value={gid} onChange={(e) => setGid(e.target.value)}>
           {groups.data.map((g) => <option key={g.id} value={g.id}>{g.name} — {levelOf(g.level).name}</option>)}
@@ -70,14 +70,16 @@ export default function DailyPlan() {
       {loading || !data ? <PageLoader /> : (
         <div className="space-y-3">
           {data.lessons.map((l) => {
+            const month = (l.day - 1) % 12 === 0 && <div className="w-fit rounded-full bg-slate-900 px-4 py-1.5 text-sm font-bold text-white">{_t("{0}-oy", (l.day - 1) / 12 + 1)}</div>;
             const off = l.plan.skills_off || [];
             const hidden = l.plan.hidden;
             const repl = l.plan.replacement;
             return (
-              <div key={l.id} className={`card overflow-hidden ${l.when === 'today' ? 'ring-2 ring-brand-500' : ''} ${hidden || repl ? 'bg-slate-50/80' : ''}`}>
+              <Fragment key={l.id}>{month}
+              <div className={`card overflow-hidden ${l.when === 'today' ? 'ring-2 ring-brand-500' : ''} ${hidden || repl ? 'bg-slate-50/80' : ''}`}>
                 <div className="flex flex-col gap-4 p-4 sm:flex-row sm:p-5">
                   <div className={`flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-2xl text-white ${hidden || repl ? 'bg-slate-300' : l.when === 'past' ? 'bg-emerald-500' : `bg-gradient-to-br ${lvl.color}`}`}>
-                    <span className="text-[10px] font-semibold uppercase opacity-90">{_t("kun")}</span><span className="text-xl font-extrabold leading-none">{l.day}</span>
+                    <span className="text-[10px] font-semibold uppercase opacity-90">{_t("dars")}</span><span className="text-xl font-extrabold leading-none">{l.day}</span>
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
@@ -118,6 +120,7 @@ export default function DailyPlan() {
                   </div>
                 </div>
               </div>
+              </Fragment>
             );
           })}
         </div>

@@ -17,7 +17,7 @@ export default function Assignments() {
   };
   return (
     <div>
-      <PageHeader icon={ClipboardList} title={_t("Vazifalar")} subtitle={_t("O'zingiz tuzgan vazifalar — shablonlar asosida")} actions={<><Link to="/plan" className="btn-outline">{_t("Kunlik dastur")}</Link><Link to="/assignments/new" className="btn-primary"><Plus className="h-4 w-4" />{_t(" Yangi vazifa")}</Link></>} />
+      <PageHeader icon={ClipboardList} title={_t("Vazifalar")} subtitle={_t("O'zingiz tuzgan vazifalar — shablonlar asosida")} actions={<><Link to="/plan" className="btn-outline">{_t("Guruh dasturi")}</Link><Link to="/assignments/new" className="btn-primary"><Plus className="h-4 w-4" />{_t(" Yangi vazifa")}</Link></>} />
       <div className="mb-5"><Tabs value={status} onChange={setStatus} tabs={[{ id: 'active', label: _t("Faol") }, { id: 'archived', label: _t("Arxiv") }]} /></div>
       {loading || !data ? <PageLoader /> : data.length === 0 ? (
         <div className="card"><Empty title={_t("Hali vazifa yo'q")} text={_t("«Yangi vazifa» tugmasini bosing va shablonni tanlang.")} /></div>
@@ -32,7 +32,7 @@ export default function Assignments() {
                     <div className="truncate text-lg font-bold">{a.title}</div>
                     <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-500">
                       <Badge color="brand"><Users className="h-3 w-3" /> {a.group_name}</Badge>
-                      {a.replaces_lesson_id && <Badge color="amber"><Replace className="h-3 w-3" />{_t(" kunlik dars o'rniga")}</Badge>}
+                      {a.replaces_lesson_id && <Badge color="amber"><Replace className="h-3 w-3" />{_t(" tizim darsi o'rniga")}</Badge>}
                       {a.due_date && <span className="inline-flex items-center gap-1"><CalendarClock className="h-3.5 w-3.5" />{_t(" {0} gacha", a.due_date)}</span>}
                       {a.available_from && a.available_from > new Date().toISOString().slice(0, 10) && <Badge>{_t("{0} da ochiladi", a.available_from)}</Badge>}
                     </div>

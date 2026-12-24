@@ -18,7 +18,7 @@ export default function Tasks() {
           {s ? <CheckCircle2 className="h-6 w-6" /> : a.overdue ? <AlertTriangle className="h-6 w-6" /> : <ClipboardList className="h-6 w-6" />}
         </div>
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2"><span className="font-bold">{a.title}</span>{a.replaces_lesson_id && <Badge color="amber">{_t("kunlik dars o'rniga")}</Badge>}</div>
+          <div className="flex flex-wrap items-center gap-2"><span className="font-bold">{a.title}</span>{a.replaces_lesson_id && <Badge color="amber">{_t("tizim darsi o'rniga")}</Badge>}</div>
           <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
             <span>{a.teacher_name}</span>
             {a.due_date && <span className={`inline-flex items-center gap-1 ${a.overdue ? 'font-semibold text-rose-600' : ''}`}><CalendarClock className="h-3.5 w-3.5" />{_t(" {0} gacha", a.due_date)}</span>}

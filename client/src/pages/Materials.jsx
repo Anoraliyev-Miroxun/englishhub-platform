@@ -29,7 +29,7 @@ export default function Materials() {
       {tab === 'sources' ? (
         <div className="space-y-3">
           <div className="rounded-xl bg-sky-50 p-4 text-sm text-sky-900">
-            <b>{_t("O'qituvchilar uchun:")}</b>{_t(" platformadagi 48 ta dars matni va mashqlari EnglishHub uchun original yozilgan (mualliflik huquqi buzilmasligi uchun). Darajalar, grammatika ketma-ketligi, lug'at darajasi va IELTS topshiriq formatlari quyidagi rasmiy manbalar asosida tanlangan. Har bir darsning \"Manbalar\" bo'limida u qaysi manbalarga tayanishi ko'rsatilgan.")}</div>
+            <b>{_t("O'qituvchilar uchun:")}</b>{_t(" platformadagi 216 ta dars matni va mashqlari EnglishHub uchun original yozilgan (mualliflik huquqi buzilmasligi uchun). Darajalar, grammatika ketma-ketligi, lug'at darajasi va IELTS topshiriq formatlari quyidagi rasmiy manbalarga moslab tuzilgan. Har bir darsning \"Manbalar\" bo'limida u qaysi manbalarga tayanishi ko'rsatilgan.")}</div>
           {sources && Object.entries(sources).map(([k, s]) => (
             <a key={k} href={s.url} target="_blank" rel="noreferrer" className="card flex items-start gap-4 p-5 transition hover:border-brand-200">
               <ShieldCheck className="mt-0.5 h-6 w-6 shrink-0 text-brand-600" />

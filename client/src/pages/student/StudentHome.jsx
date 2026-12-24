@@ -73,7 +73,7 @@ export default function StudentHome() {
               <div className="h-1.5 bg-gradient-to-r from-brand-500 via-violet-500 to-fuchsia-500" />
               <div className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center">
                 <div className="flex-1">
-                  <div className="text-xs font-bold uppercase tracking-wider text-brand-600">{_t("Bugungi dars · {0}-kun", c.today.day)}</div>
+                  <div className="text-xs font-bold uppercase tracking-wider text-brand-600">{_t("Navbatdagi dars · {0}-dars", c.today.day)}</div>
                   <div className="mt-1 text-2xl font-extrabold">{c.today.title}</div>
                   <div className="mt-1 text-slate-500">{c.today.topic} · <span className="font-medium text-slate-700">{c.today.grammar}</span></div>
                 </div>
@@ -97,8 +97,8 @@ export default function StudentHome() {
           ) : (
             <div className="card p-8 text-center">
               <div className="text-4xl">🎉</div>
-              <div className="mt-2 text-xl font-bold">{_t("Bugungi barcha darslar tugatildi!")}</div>
-              <p className="mt-1 text-slate-500">{c.unlocked < c.total ? _t("Ertaga yangi dars ochiladi. Hozircha lug'atingizni takrorlang.") : _t("Siz bu darajani tugatdingiz! O'qituvchingiz sizni keyingi darajaga o'tkazadi.")}</p>
+              <div className="mt-2 text-xl font-bold">{_t("Ochilgan barcha darslar tugatildi!")}</div>
+              <p className="mt-1 text-slate-500">{c.nextDate ? _t("Keyingi dars {0} kuni ochiladi. Hozircha lug'atingizni takrorlang.", dayMonth(new Date(c.nextDate + 'T12:00:00'))) : _t("Siz bu darajani tugatdingiz! O'qituvchingiz sizni keyingi darajaga o'tkazadi.")}</p>
               <Link to="/words" className="btn-outline mt-4">{_t("Lug'atni takrorlash")}</Link>
             </div>
           )}
@@ -108,13 +108,13 @@ export default function StudentHome() {
               <h2 className="text-lg font-bold">{_t("Kurs xaritasi")}</h2>
               <Link to="/course" className="text-sm font-semibold text-brand-600">{_t("Barchasi")}</Link>
             </div>
-            <div className="grid grid-cols-4 gap-2 sm:grid-cols-8">
+            <div className="grid grid-cols-6 gap-2 sm:grid-cols-12">
               {c.lessons.map((l) => {
                 const cls =
                   l.status === 'completed' ? 'bg-emerald-500 text-white' : l.status === 'locked' ? 'bg-slate-100 text-slate-400' : l.status === 'in-progress' ? 'bg-amber-400 text-white' : 'bg-brand-600 text-white';
                 const inner = (
                   <div className={`flex aspect-square flex-col items-center justify-center rounded-xl text-sm font-bold ${cls}`} title={l.title}>
-                    {l.status === 'locked' ? <Lock className="h-4 w-4" /> : l.status === 'completed' ? <CheckCircle2 className="h-5 w-5" /> : l.day}
+                    {l.status === 'locked' ? <Lock className="h-3.5 w-3.5" /> : l.status === 'completed' ? <CheckCircle2 className="h-5 w-5" /> : l.day}
                   </div>
                 );
                 return l.status === 'locked' ? <div key={l.id}>{inner}</div> : <Link key={l.id} to={`/lesson/${l.id}`}>{inner}</Link>;

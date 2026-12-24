@@ -113,7 +113,7 @@ export default function Lessons() {
 
   return (
     <div>
-      <PageHeader icon={GraduationCap} title={_t("Darslar dasturi")} subtitle={_t("Har bir daraja uchun kunlik darslar. O'quvchiga har kuni bitta dars ochiladi.")} actions={user.role === 'teacher' ? <Link to="/assignments/new" className="btn-primary"><Plus className="h-4 w-4" />{_t(" Guruhimga vazifa")}</Link> : <button className="btn-primary" onClick={() => setEditor({})}><Plus className="h-4 w-4" />{_t(" Dars qo'shish")}</button>} />
+      <PageHeader icon={GraduationCap} title={_t("Darslar dasturi")} subtitle={_t("Har bir daraja — 36 ta dars, 3 oy. O'quvchiga guruh jadvali bo'yicha (haftada 3 marta) ochiladi.")} actions={user.role === 'teacher' ? <Link to="/assignments/new" className="btn-primary"><Plus className="h-4 w-4" />{_t(" Guruhimga vazifa")}</Link> : <button className="btn-primary" onClick={() => setEditor({})}><Plus className="h-4 w-4" />{_t(" Dars qo'shish")}</button>} />
       <div className="mb-5 flex flex-wrap gap-2">
         {LEVELS.map((l) => <button key={l.id} onClick={() => setLevel(l.id)} className={`rounded-xl px-4 py-2 text-sm font-bold transition ${level === l.id ? `bg-gradient-to-r ${l.color} text-white shadow` : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50'}`}>{l.name}</button>)}
       </div>

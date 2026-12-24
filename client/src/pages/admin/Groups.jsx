@@ -17,7 +17,7 @@ function GroupForm({ initial, teachers, onClose, onSaved }) {
           <Field label={_t("Daraja")}><select className="input" value={f.level} onChange={set('level')}>{LEVELS.map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}</select></Field>
           <Field label={_t("O'qituvchi")}><select className="input" value={f.teacher_id || ''} onChange={set('teacher_id')}><option value="">—</option>{teachers.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select></Field>
         </div>
-        <Field label={_t("Dars jadvali")}><input className="input" value={f.schedule || ''} onChange={set('schedule')} placeholder={_t("Du/Chor/Ju 16:30–18:00")} /></Field>
+        <Field label={_t("Dars jadvali")}><input className="input" value={f.schedule || ''} onChange={set('schedule')} placeholder={_t("Du/Chor/Ju 16:30–18:00")} /><span className="mt-1 block text-xs text-slate-500">{_t("Kunlari yozilsa (Du/Chor/Ju, toq kunlar…), yangi darslar aynan shu kunlarda ochiladi.")}</span></Field>
         <button className="btn-primary w-full">{_t("Saqlash")}</button>
       </form>
     </Modal>

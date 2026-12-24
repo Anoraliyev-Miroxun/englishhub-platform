@@ -90,6 +90,18 @@ function Detail({ id, onClose }) {
             </div>
           )}
 
+          {d.gaps?.length > 0 && (
+            <div className="space-y-2">
+              <h3 className="font-bold">{_t("Grammatika mashqi")}</h3>
+              {d.gaps.map((g, i) => (
+                <div key={i} className={`rounded-xl border p-3 text-sm ${g.isCorrect ? 'border-emerald-200 bg-emerald-50/50' : 'border-rose-200 bg-rose-50/50'}`}>
+                  <div className="flex items-start gap-2"><span className="flex-1 font-medium">{i + 1}. {g.q}</span>{g.isCorrect ? <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600" /> : <XCircle className="h-5 w-5 shrink-0 text-rose-600" />}</div>
+                  <div className="mt-1 text-slate-600">{_t("O'quvchi javobi")}: <b>{g.given || '—'}</b>{!g.isCorrect && <span className="ml-3 text-emerald-700">{_t("To'g'ri javob: {0}", g.correct.split('/').join(' / '))}</span>}</div>
+                </div>
+              ))}
+            </div>
+          )}
+
           {d.skill === 'writing' && (
             <div className="space-y-3">
               <div className="rounded-xl bg-brand-50/60 p-4 text-sm"><b>{_t("Topshiriq:")}</b> {d.task?.prompt}</div>

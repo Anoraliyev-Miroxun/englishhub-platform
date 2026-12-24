@@ -4,7 +4,8 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { db, LEVELS, parseLesson, UPLOAD_DIR } from '../db.js';
 import { requireAuth, requireRole, touchActivity, today } from '../auth.js';
-import { planFor } from './assignments.js';
+import { planFor, norm } from './assignments.js';
+import { lessonDates } from '../schedule.js';
 
 const r = Router();
 r.use(requireAuth);
@@ -20,15 +21,14 @@ const upload = multer({
   fileFilter: (_req, file, cb) => cb(null, /^audio\//.test(file.mimetype) || file.mimetype === 'video/webm'),
 });
 
-function daysSince(dateStr) {
-  if (!dateStr) return 0;
-  return Math.max(0, Math.floor((Date.parse(today()) - Date.parse(dateStr.slice(0, 10))) / 86400000));
-}
+// Grammatika mashqi: "/" — bir nechta to'g'ri variant, qisqa va to'liq shakl teng (isn't = is not)
+const full = (s) => norm(s).replace(/\bwon't\b/g, 'will not').replace(/\bcan't\b|\bcan not\b/g, 'cannot').replace(/n't\b/g, ' not').replace(/'re\b/g, ' are').replace(/'ll\b/g, ' will').replace(/'ve\b/g, ' have').replace(/\bi'm\b/g, 'i am');
+const gapOk = (given, a) => !!norm(given) && a.split('/').some((x) => full(x) === full(given));
 
 /** Javoblarni yashirib, o'quvchiga xavfsiz ko'rinish */
 function stripAnswers(lesson) {
   const strip = (sec) => sec && { ...sec, questions: (sec.questions || []).map(({ answer, explain, ...q }) => q) };
-  return { ...lesson, reading: strip(lesson.reading), listening: strip(lesson.listening) };
+  return { ...lesson, reading: strip(lesson.reading), listening: strip(lesson.listening), practice: (lesson.practice || []).map(({ q }) => ({ q })) };
 }
 
 function progressFor(userId, lessonId) {
@@ -40,7 +40,10 @@ function progressFor(userId, lessonId) {
 
 function courseFor(user) {
   const lessons = db.prepare('SELECT id, level, order_no, title, topic, data FROM lessons WHERE level = ? ORDER BY order_no, id').all(user.level || 'beginner');
-  const unlocked = daysSince(user.level_started_at) + 1; // har kuni bitta yangi dars ochiladi
+  // Guruhning har dars kunida (odatda haftada 3 marta) bitta yangi dars ochiladi
+  const schedule = user.group_id ? db.prepare('SELECT schedule FROM groups WHERE id = ?').get(user.group_id)?.schedule : '';
+  const dates = lessonDates(user.level_started_at || today(), schedule, lessons.length);
+  const unlocked = dates.filter((d) => d <= today()).length;
   const done = db.prepare('SELECT lesson_id, skill, status, score, max_score FROM progress WHERE user_id = ?').all(user.id);
   const byLesson = {};
   done.forEach((p) => ((byLesson[p.lesson_id] ||= []).push(p)));
@@ -52,19 +55,18 @@ function courseFor(user) {
     const pl = plan[l.id] || {};
     const required = SKILLS.filter((s) => !(pl.skills_off || []).includes(s));
     const doneSkills = SKILLS.filter((s) => skills.some((p) => p.skill === s));
-    const locked = idx >= unlocked;
+    const locked = idx >= Math.max(1, unlocked) && !skills.length; // boshlangan dars qayta yopilmaydi
     // O'qituvchi darsni yashirgan yoki o'z vazifasi bilan almashtirgan bo'lsa — "skipped"
     const skipped = pl.hidden || !!pl.replacement || required.length === 0;
     const status = locked ? 'locked' : skipped ? 'skipped' : required.every((s) => doneSkills.includes(s)) ? 'completed' : doneSkills.length ? 'in-progress' : 'available';
     const item = {
-      id: l.id, order_no: l.order_no, title: l.title, topic: l.topic, grammar: d.grammar, cefr: d.cefr, status, doneSkills, day: idx + 1,
+      id: l.id, order_no: l.order_no, title: l.title, topic: l.topic, grammar: d.grammar, cefr: d.cefr, status, doneSkills, day: idx + 1, date: dates[idx], review: !!d.review,
       required, note: pl.note || '', replacement: pl.replacement || null,
     };
     if (!locked && status !== 'completed' && status !== 'skipped' && !todayLesson) todayLesson = item;
     return item;
   });
-  const nextUnlockInDays = unlocked < lessons.length ? 1 : null;
-  return { level: user.level, lessons: list, today: todayLesson, unlocked: Math.min(unlocked, lessons.length), total: lessons.length, nextUnlockInDays };
+  return { level: user.level, lessons: list, today: todayLesson, unlocked: Math.min(unlocked, lessons.length), total: lessons.length, nextDate: list.find((l) => l.status === 'locked')?.date || null };
 }
 
 // O'quvchining kursi va bugungi darsi
@@ -95,7 +97,7 @@ r.get('/:id', (req, res) => {
   if (lesson.level !== req.user.level) return res.status(403).json({ error: 'Bu dars sizning darajangizga tegishli emas' });
   const course = courseFor(req.user);
   const item = course.lessons.find((l) => l.id === lesson.id);
-  if (!item || item.status === 'locked') return res.status(403).json({ error: 'Bu dars hali ochilmagan. Har kuni bitta yangi dars ochiladi' });
+  if (!item || item.status === 'locked') return res.status(403).json({ error: "Bu dars hali ochilmagan. Darslar guruh jadvali bo'yicha ochiladi" });
   if (item.status === 'skipped') return res.status(403).json({ error: item.replacement ? `O'qituvchingiz bu darsni «${item.replacement.title}» vazifasi bilan almashtirgan` : "O'qituvchingiz bu darsni dasturdan olib tashlagan" });
   const progress = progressFor(req.user.id, lesson.id);
   const pl = planFor(req.user.group_id)[lesson.id] || {};
@@ -104,6 +106,10 @@ r.get('/:id', (req, res) => {
   ['reading', 'listening'].forEach((s) => {
     if (progress[s]) safe[s] = lesson[s];
   });
+  if (Array.isArray(progress.vocabulary?.answer?.__g)) {
+    safe.practice = lesson.practice || [];
+    progress.vocabulary.gapCorrect = safe.practice.map((p, i) => gapOk(progress.vocabulary.answer.__g[i], p.a));
+  }
   res.json({ ...safe, progress, skills_off: pl.skills_off || [], teacher_note: pl.note || '' });
 });
 
@@ -137,12 +143,16 @@ r.post('/:id/submit', upload.single('audio'), (req, res) => {
     xp = existing ? 0 : score * 5 + 5;
   } else if (skill === 'vocabulary') {
     const vocab = lesson.vocabulary || [];
-    max = vocab.length;
-    const obj = answers && typeof answers === 'object' ? answers : {};
-    result.correct = vocab.map((v) => (obj[v.word] || '').trim().toLowerCase() === v.uz.trim().toLowerCase());
-    score = result.correct.filter(Boolean).length;
-    answer = obj;
-    xp = existing ? 0 : score * 2;
+    const practice = lesson.practice || [];
+    max = vocab.length + practice.length;
+    const obj = answers && typeof answers === 'object' && !Array.isArray(answers) ? answers : {};
+    const gaps = practice.map((_, i) => String(obj.__g?.[i] ?? '').slice(0, 200));
+    answer = { ...Object.fromEntries(vocab.map((v) => [v.word, String(obj[v.word] ?? '').slice(0, 200)])), __g: gaps };
+    result.correct = vocab.map((v) => norm(answer[v.word]) === norm(v.uz));
+    result.gapCorrect = practice.map((p, i) => gapOk(gaps[i], p.a));
+    result.gapAnswers = practice.map((p) => p.a);
+    score = [...result.correct, ...result.gapCorrect].filter(Boolean).length;
+    xp = existing ? 0 : score;
   } else if (skill === 'writing') {
     const text = String(req.body.text || '').trim();
     const words = text.split(/\s+/).filter(Boolean).length;
@@ -226,7 +236,10 @@ r.get('/homework/:progressId', requireRole('teacher', 'admin', 'superadmin'), (r
     out.text = p.skill === 'reading' ? d.reading?.text : d.listening?.script;
   } else if (p.skill === 'vocabulary') {
     const obj = answer && typeof answer === 'object' ? answer : {};
-    out.items = (d.vocabulary || []).map((v) => {
+    // Mashqlar qo'shilishidan oldingi ishlarda faqat o'sha paytdagi so'zlar ko'rsatiladi
+    const isNew = Array.isArray(obj.__g);
+    out.gaps = isNew ? (d.practice || []).map((x, i) => ({ q: x.q, given: obj.__g[i] || '', correct: x.a, isCorrect: gapOk(obj.__g[i], x.a) })) : [];
+    out.items = (d.vocabulary || []).filter((v) => isNew || v.word in obj).map((v) => {
       const given = (obj[v.word] || '').trim();
       return { word: v.word, given, correct: v.uz, isCorrect: given.toLowerCase() === v.uz.trim().toLowerCase() };
     });

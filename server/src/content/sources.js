@@ -12,13 +12,13 @@ export const SOURCES = {
     name: 'English Grammar Profile',
     org: 'Cambridge University Press & Assessment / English Profile',
     url: 'https://www.englishprofile.org/english-grammar-profile',
-    use: 'Har bir grammatik mavzu qaysi CEFR darajasida o\'rgatilishi shu profil asosida tanlangan.',
+    use: "Grammatika mavzularining darajalar bo'yicha tartibi shu profilga moslab tuzilgan.",
   },
   evp: {
     name: 'English Vocabulary Profile',
     org: 'Cambridge University Press & Assessment / English Profile',
     url: 'https://www.englishprofile.org/wordlists',
-    use: "Lug'at so'zlarining darajasi (A1, A2, B1...) shu ro'yxat bo'yicha tekshirilgan.",
+    use: "So'z darajasini (A1, A2, B1...) shu ro'yxatdan tekshirib ko'rishingiz mumkin; lug'at tanlovi shunga moslangan.",
   },
   coreInventory: {
     name: 'British Council – EAQUALS Core Inventory for General English',

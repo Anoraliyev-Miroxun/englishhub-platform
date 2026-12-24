@@ -29,7 +29,7 @@ function PresetGallery({ onPick, groupId }) {
         ))}
         <button onClick={() => setLessonPick(true)} className="card flex items-start gap-4 border-dashed p-5 text-left transition hover:border-brand-300 hover:shadow-lg">
           <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-600"><Copy className="h-6 w-6" /></span>
-          <span><span className="block font-bold">{_t("Tizim darsidan nusxa")}</span><span className="text-sm text-slate-500">{_t("Kunlik darsni nusxalab, o'zingizga moslang")}</span></span>
+          <span><span className="block font-bold">{_t("Tizim darsidan nusxa")}</span><span className="text-sm text-slate-500">{_t("Tizim darsini nusxalab, o'zingizga moslang")}</span></span>
         </button>
       </div>
       <Modal open={lessonPick} onClose={() => setLessonPick(false)} title={_t("Qaysi darsdan nusxa olamiz?")} wide>
@@ -40,7 +40,7 @@ function PresetGallery({ onPick, groupId }) {
           <div className="max-h-96 divide-y divide-slate-100 overflow-y-auto rounded-xl border border-slate-100">
             {(plan.data?.lessons || []).map((l) => (
               <button key={l.id} onClick={async () => { const d = await api(`/assignments/from-lesson/${l.id}`); onPick({ ...d, template: 'lesson-copy', group_id: gid }); }} className="flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-slate-50">
-                <span className="w-12 text-sm font-bold text-slate-400">{_t("{0}-kun", l.day)}</span>
+                <span className="w-12 text-sm font-bold text-slate-400">{_t("{0}-dars", l.day)}</span>
                 <span className="min-w-0 flex-1"><span className="block truncate font-semibold">{l.title}</span><span className="text-xs text-slate-500">{l.grammar}</span></span>
               </button>
             ))}
@@ -118,13 +118,13 @@ export default function AssignmentEditor() {
             <span className="label">{_t("Vazifa turi")}</span>
             <div className="flex overflow-hidden rounded-xl border border-slate-200">
               <button type="button" onClick={() => set({ replaces_lesson_id: '' })} className={`flex-1 px-3 py-2.5 text-sm font-semibold ${!f.replaces_lesson_id ? 'bg-brand-600 text-white' : 'bg-white text-slate-600'}`}>{_t("Qo'shimcha")}</button>
-              <button type="button" onClick={() => set({ replaces_lesson_id: String(lessonsOfGroup.data?.lessons?.find((l) => l.when === 'today')?.id || lessonsOfGroup.data?.lessons?.[0]?.id || '') })} className={`flex-1 px-3 py-2.5 text-sm font-semibold ${f.replaces_lesson_id ? 'bg-amber-500 text-white' : 'bg-white text-slate-600'}`}>{_t("Kunlik dars o'rniga")}</button>
+              <button type="button" onClick={() => set({ replaces_lesson_id: String(lessonsOfGroup.data?.lessons?.find((l) => l.when !== 'past')?.id || lessonsOfGroup.data?.lessons?.[0]?.id || '') })} className={`flex-1 px-3 py-2.5 text-sm font-semibold ${f.replaces_lesson_id ? 'bg-amber-500 text-white' : 'bg-white text-slate-600'}`}>{_t("Tizim darsi o'rniga")}</button>
             </div>
           </div>
           {f.replaces_lesson_id ? (
             <label><span className="label">{_t("Qaysi kunning o'rniga")}</span>
               <select className="input" value={f.replaces_lesson_id} onChange={(e) => set({ replaces_lesson_id: e.target.value })}>
-                {(lessonsOfGroup.data?.lessons || []).map((l) => <option key={l.id} value={l.id}>{_t("{0}-kun: {1}", l.day, l.title)}</option>)}
+                {(lessonsOfGroup.data?.lessons || []).map((l) => <option key={l.id} value={l.id}>{_t("{0}-dars: {1}", l.day, l.title)}</option>)}
               </select>
             </label>
           ) : (

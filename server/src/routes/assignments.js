@@ -1,4 +1,5 @@
 // O'qituvchi vazifalari (shablonlar asosida) va guruhning kunlik dasturini boshqarish.
+import { lessonDates } from '../schedule.js';
 import { Router } from 'express';
 import multer from 'multer';
 import path from 'node:path';
@@ -54,7 +55,7 @@ export const BLOCK_TYPES = ['mcq', 'truefalse', 'gapfill', 'matching', 'reading'
 const MANUAL = new Set(['writing', 'speaking']);
 const QUESTION_BLOCKS = new Set(['mcq', 'reading', 'listening']);
 
-const norm = (s) => String(s ?? '').toLowerCase().replace(/[’‘`]/g, "'").replace(/[.,!?;:]+$/g, '').replace(/\s+/g, ' ').trim();
+export const norm = (s) => String(s ?? '').toLowerCase().replace(/[’‘`]/g, "'").replace(/[.,!?;:]+$/g, '').replace(/\s+/g, ' ').trim();
 const alts = (s) => String(s ?? '').split('|').map(norm).filter(Boolean);
 const GAP_RE = /\[([^\]]+)\]/g;
 export const gapsOf = (text) => [...String(text || '').matchAll(GAP_RE)].map((m) => m[1]);
@@ -214,6 +215,7 @@ assignments.get('/from-lesson/:lessonId', requireRole('teacher', 'admin', 'super
   const qs = (arr) => (arr || []).map(({ q, options, answer }) => ({ q, options: [...options], answer }));
   const blocks = [];
   if (l.vocabulary?.length) blocks.push({ id: id(), type: 'vocab', title: "Yangi so'zlar", items: l.vocabulary.map((v) => ({ word: v.word, answer: v.uz })) });
+  if (l.practice?.length) blocks.push({ id: id(), type: 'gapfill', title: 'Grammatika mashqi', text: l.practice.map((p, i) => `${i + 1}. ${p.q.replace('___', `[${p.a.split('/').join('|')}]`)}`).join('\n') });
   if (l.reading) blocks.push({ id: id(), type: 'reading', title: l.reading.title || 'Reading', text: l.reading.text, questions: qs(l.reading.questions) });
   if (l.listening) blocks.push({ id: id(), type: 'listening', title: l.listening.title || 'Listening', script: l.listening.script, voice: l.listening.voice, questions: qs(l.listening.questions) });
   if (l.writing) blocks.push({ id: id(), type: 'writing', title: 'Writing', prompt: l.writing.prompt, promptUz: l.writing.promptUz, minWords: l.writing.minWords });
@@ -405,17 +407,17 @@ plan.get('/:groupId', (req, res) => {
   const p = planFor(gid);
   const ids = students.map((s) => s.id);
   const prog = ids.length ? db.prepare(`SELECT lesson_id, user_id, skill FROM progress WHERE user_id IN (${ids.map(() => '?').join(',')})`).all(...ids) : [];
-  const todayIdx = Math.floor((Date.parse(today()) - Date.parse(start)) / 86400000);
+  const dates = lessonDates(start, group.schedule, lessons.length);
   res.json({
     group, start, students: students.length,
     lessons: lessons.map((l, i) => {
       const done = new Set(prog.filter((x) => x.lesson_id === l.id).map((x) => x.user_id)).size;
-      const date = new Date(Date.parse(start) + i * 86400000).toISOString().slice(0, 10);
+      const date = dates[i];
       return {
         id: l.id, day: i + 1, date, title: l.title, topic: l.topic, grammar: l.grammar, cefr: l.cefr, is_custom: l.is_custom,
-        when: i < todayIdx ? 'past' : i === todayIdx ? 'today' : 'future',
+        when: date < today() ? 'past' : date === today() ? 'today' : 'future',
         started: done, plan: p[l.id] || { hidden: false, skills_off: [], note: '' },
-        counts: { vocabulary: l.vocabulary?.length || 0, reading: l.reading?.questions?.length || 0, listening: l.listening?.questions?.length || 0 },
+        counts: { vocabulary: (l.vocabulary?.length || 0) + (l.practice?.length || 0), reading: l.reading?.questions?.length || 0, listening: l.listening?.questions?.length || 0 },
       };
     }),
   });

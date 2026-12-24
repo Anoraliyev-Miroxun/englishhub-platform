@@ -117,15 +117,35 @@ function Quiz({ questions, onSubmit, result, preview }) {
   );
 }
 
+const splitGap = (q) => { const i = q.indexOf('___'); return i < 0 ? [q, ''] : [q.slice(0, i), q.slice(i + 3)]; };
+
 function VocabSection({ lesson, progress, onSubmitted, preview }) {
   const vocab = lesson.vocabulary || [];
+  const practice = lesson.practice || [];
+  // Har bir so'zga 5 ta variant: to'g'ri tarjima va shu darsdagi boshqa 4 ta so'z
   const options = useMemo(() => {
-    const all = vocab.map((v) => v.uz);
-    return Object.fromEntries(vocab.map((v) => [v.word, [...all].sort(() => Math.random() - 0.5)]));
+    const mix = (arr) => arr.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+    return Object.fromEntries(vocab.map((v) => [v.word, mix([v.uz, ...mix(vocab.filter((x) => x.uz !== v.uz).map((x) => x.uz)).slice(0, 4)])]));
   }, [vocab]);
   const [ans, setAns] = useState({});
-  const [res, setRes] = useState(progress ? { done: true, score: progress.score, max: progress.max_score } : null);
-  const [quiz, setQuiz] = useState(false);
+  const [gaps, setGaps] = useState({});
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  const [res, setRes] = useState(progress ? { score: progress.score, max: progress.max_score, given: progress.answer?.__g ? progress.answer : null } : null);
+  const [quiz, setQuiz] = useState(!!progress);
+  const same = (a, b) => String(a || '').trim().toLowerCase() === String(b || '').trim().toLowerCase();
+  const left = vocab.filter((v) => !ans[v.word]).length + practice.filter((_, i) => !gaps[i]?.trim()).length;
+
+  const submit = async () => {
+    setBusy(true); setErr('');
+    try {
+      const answers = { ...ans, __g: practice.map((_, i) => gaps[i] || '') };
+      const r = await api(`/lessons/${lesson.id}/submit`, { method: 'POST', body: { skill: 'vocabulary', answers } });
+      setRes({ score: r.score, max: r.max, given: answers, gapCorrect: r.gapCorrect, gapAnswers: r.gapAnswers });
+      onSubmitted(r);
+    } catch (e) { setErr(e.message); } finally { setBusy(false); }
+  };
+
   return (
     <div className="space-y-6">
       <div className="rounded-2xl border border-brand-100 bg-gradient-to-br from-brand-50 to-white p-5">
@@ -144,9 +164,9 @@ function VocabSection({ lesson, progress, onSubmitted, preview }) {
       </div>
 
       <div>
-        <div className="mb-3 flex items-center justify-between">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h3 className="font-bold">{_t("Yangi so'zlar")}</h3>
-          {!preview && <button className="btn-outline py-2 text-xs" onClick={() => setQuiz((q) => !q)}>{quiz ? _t("Ro'yxatga qaytish") : _t("So'zlarni tekshirish")}</button>}
+          {!preview && <button className={quiz ? 'btn-outline py-2 text-xs' : 'btn-primary py-2 text-xs'} onClick={() => setQuiz((q) => !q)}>{quiz ? _t("Ro'yxatga qaytish") : _t("Testni boshlash: {0} ta so'z, {1} ta mashq", vocab.length, practice.length)}</button>}
         </div>
         {!quiz ? (
           <div className="grid gap-3 sm:grid-cols-2">
@@ -160,36 +180,65 @@ function VocabSection({ lesson, progress, onSubmitted, preview }) {
               </div>
             ))}
           </div>
-        ) : res?.done ? (
-          <div className="rounded-xl bg-emerald-50 p-4 font-semibold text-emerald-800">{_t("✅ Natija: {0}/{1}. ", res.score, res.max)}<button className="ml-2 underline" onClick={() => { setRes(null); setAns({}); }}>{_t("Qayta urinish")}</button></div>
         ) : (
           <div className="space-y-3">
-            {vocab.map((v, i) => (
-              <div key={v.word} className="flex flex-col gap-2 rounded-xl border border-slate-100 p-3 sm:flex-row sm:items-center">
-                <div className="w-40 font-bold">{v.word}</div>
-                <select className={`input flex-1 ${res?.correct ? (res.correct[i] ? 'border-emerald-400 bg-emerald-50' : 'border-rose-300 bg-rose-50') : ''}`} value={ans[v.word] || ''} onChange={(e) => setAns({ ...ans, [v.word]: e.target.value })}>
-                  <option value="">{_t("Tarjimasini tanlang…")}</option>
-                  {options[v.word].map((o) => <option key={o} value={o}>{o}</option>)}
-                </select>
-              </div>
-            ))}
-            <button
-              className="btn-primary"
-              disabled={Object.keys(ans).length < vocab.length}
-              onClick={async () => {
-                const r = await api(`/lessons/${lesson.id}/submit`, { method: 'POST', body: { skill: 'vocabulary', answers: ans } });
-                setRes({ ...r, done: false });
-                onSubmitted(r);
-                setTimeout(() => setRes({ done: true, score: r.score, max: r.max }), 2500);
-              }}
-            >
-              <Send className="h-4 w-4" />{_t(" Tekshirish")}</button>
+            {res && <div className="rounded-xl bg-emerald-50 p-4 font-semibold text-emerald-800">{_t("✅ Natija: {0}/{1}. ", res.score, res.max)}<button className="ml-2 underline" onClick={() => { setRes(null); setAns({}); setGaps({}); }}>{_t("Qayta urinish")}</button></div>}
+            {!res && <p className="text-sm text-slate-500">{_t("So'z tarjimasini tanlang")}</p>}
+            {(!res || res.given) && vocab.map((v) => {
+              const ok = res && same(res.given[v.word], v.uz);
+              return (
+                <div key={v.word} className={`flex flex-col gap-2 rounded-xl border p-3 sm:flex-row sm:items-center ${res ? (ok ? 'border-emerald-200 bg-emerald-50/50' : 'border-rose-200 bg-rose-50/50') : 'border-slate-100'}`}>
+                  <div className="font-bold sm:w-48">{v.word}</div>
+                  {res ? (
+                    <div className="flex-1 text-sm">{ok ? <span className="text-emerald-700">{v.uz}</span> : <><span className="text-rose-700 line-through">{res.given[v.word] || '—'}</span> <span className="ml-2 font-semibold text-emerald-700">{v.uz}</span></>}</div>
+                  ) : (
+                    <select aria-label={v.word} className="input flex-1" value={ans[v.word] || ''} onChange={(e) => setAns({ ...ans, [v.word]: e.target.value })}>
+                      <option value="">{_t("Tarjimasini tanlang…")}</option>
+                      {options[v.word].map((o) => <option key={o} value={o}>{o}</option>)}
+                    </select>
+                  )}
+                </div>
+              );
+            })}
           </div>
         )}
       </div>
+
+      {practice.length > 0 && (quiz || preview) && (!res || res.given) && (
+        <div>
+          <h3 className="font-bold">{_t("Grammatika mashqi")}</h3>
+          <p className="mb-3 text-sm text-slate-500">{_t("Bo'sh joyga mos so'zni yozing")}</p>
+          <ol className="space-y-2.5">
+            {practice.map((p, i) => {
+              const [a, b] = splitGap(p.q);
+              const right = (res?.gapAnswers?.[i] ?? p.a ?? '').split('/').join(' / ');
+              const given = res?.given?.__g?.[i];
+              const ok = res && (res.gapCorrect ? res.gapCorrect[i] : progress?.gapCorrect?.[i]);
+              return (
+                <li key={i} className={`rounded-xl border p-3 leading-loose ${res ? (ok ? 'border-emerald-200 bg-emerald-50/50' : 'border-rose-200 bg-rose-50/50') : 'border-slate-100'}`}>
+                  <span className="mr-2 font-bold text-slate-400">{i + 1}.</span>{a}
+                  {preview ? <b className="rounded-md bg-emerald-100 px-2 py-0.5 text-emerald-800">{right}</b>
+                    : res ? <b className={ok ? 'text-emerald-700' : 'text-rose-700 line-through'}>{given || '—'}</b>
+                      : <input aria-label={`${_t("Mashq")} ${i + 1}`} autoCapitalize="off" autoCorrect="off" autoComplete="off" spellCheck={false} placeholder={_t("javobingiz")} className="mx-1 w-36 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-base font-semibold text-brand-700 outline-none placeholder:text-sm placeholder:font-normal placeholder:text-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20" value={gaps[i] || ''} onChange={(e) => setGaps({ ...gaps, [i]: e.target.value })} />}
+                  {b}
+                  {res && !ok && <span className="ml-2 text-sm font-semibold text-emerald-700">{_t("To'g'ri javob: {0}", right)}</span>}
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      )}
+      {quiz && !res && !preview && (
+        <div>
+          {err && <div className="mb-3 rounded-xl bg-rose-50 p-3 text-sm text-rose-700">{_s(err)}</div>}
+          <button className="btn-primary" disabled={busy || left > 0} onClick={submit}><Send className="h-4 w-4" />{_t(" Tekshirish")}{left > 0 && ` (${vocab.length + practice.length - left}/${vocab.length + practice.length})`}</button>
+        </div>
+      )}
     </div>
   );
 }
+
+const PLAN_2H = [[10, _t("Eski dars va vazifani tekshirish")], [25, _t("Grammatika")], [20, _t("So'zlar va mashq")], [20, 'Reading'], [15, 'Listening'], [15, 'Speaking'], [15, _t("Writing — boshlash, uyda tugatish")]];
 
 function ListeningSection({ lesson, progress, onSubmit, preview }) {
   const [playing, setPlaying] = useState(false);
@@ -452,13 +501,19 @@ export default function LessonPage() {
         })}
       </div>
 
+      {preview && (
+        <div className="card mt-4 p-4 text-sm">
+          <b>{_t("2 soatlik dars rejasi")}</b>
+          <div className="mt-2 flex flex-wrap gap-2">{PLAN_2H.map(([m, l]) => <span key={l} className="rounded-lg bg-slate-100 px-2.5 py-1"><b>{m}′</b> {l}</span>)}</div>
+        </div>
+      )}
       {lesson.teacher_note && <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">📌 <b>{_t("O'qituvchi izohi:")}</b> {lesson.teacher_note}</div>}
       {!preview && totalSections > 0 && doneCount === totalSections && (
         <div className="mt-4 flex items-center gap-4 rounded-2xl border border-emerald-200 bg-gradient-to-r from-emerald-50 to-teal-50 p-4">
           <div className="text-3xl">🎉</div>
           <div className="flex-1">
             <div className="font-bold text-emerald-900">{_t("Dars tugatildi! Barakalla!")}</div>
-            <div className="text-sm text-emerald-800">{_t("Ertaga yangi dars ochiladi. Writing va Speaking bahosini o'qituvchingiz qo'yadi.")}</div>
+            <div className="text-sm text-emerald-800">{_t("Keyingi dars guruh jadvali bo'yicha ochiladi. Writing va Speaking bahosini o'qituvchingiz qo'yadi.")}</div>
           </div>
           <Link to="/course" className="btn-primary hidden sm:inline-flex">{_t("Kursga")}</Link>
         </div>

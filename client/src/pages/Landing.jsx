@@ -5,7 +5,7 @@ import { CalendarCheck, Headphones, BookOpen, PenLine, Mic, MessageCircle, Langu
 import { LEVELS } from '../lib/levels.js';
 
 const FEATURES = [
-  { icon: CalendarCheck, title: _t("Har kuni yangi dars"), text: _t("Darajangizga mos dars har kuni avtomatik ochiladi — reja tuzish shart emas.") },
+  { icon: CalendarCheck, title: _t("Har daraja — 3 oy, 36 dars"), text: _t("Haftada 3 marta, guruh jadvalingiz bo'yicha yangi dars o'zi ochiladi. Har 6-dars — takrorlash va test.") },
   { icon: Headphones, title: _t("4 ko'nikma"), text: _t("Har darsda Reading, Listening, Writing va Speaking topshiriqlari.") },
   { icon: Mic, title: _t("Ovozli javoblar"), text: _t("Speaking vazifasini brauzerda yozib yuborasiz, o'qituvchi tinglab baholaydi.") },
   { icon: MessageCircle, title: _t("O'qituvchi bilan chat"), text: _t("Savollaringizni darhol o'qituvchingizga yozing; admin bilan alohida murojaat kanali.") },
@@ -35,13 +35,14 @@ export default function Landing() {
           <span className="inline-flex items-center gap-2 rounded-full bg-white/80 px-4 py-1.5 text-sm font-semibold text-brand-700 shadow-sm">
             <Sparkles className="h-4 w-4" />{_t(" Beginner dan IELTS 7+ gacha")}</span>
           <h1 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">{_t("Ingliz tilini ")}<span className="bg-gradient-to-r from-brand-600 to-fuchsia-500 bg-clip-text text-transparent">{_t("har kuni")}</span>{_t(", o'qituvchingiz bilan o'rganing")}</h1>
-          <p className="mt-5 max-w-xl text-lg text-slate-600">{_t("EnglishHub — o'quv markazlari va o'qituvchilar uchun onlayn platforma. O'qituvchi o'z o'quvchilarini masofadan o'qitadi, platforma esa har kuni darajaga mos dars beradi.")}</p>
+          <p className="mt-5 max-w-xl text-lg text-slate-600">{_t("EnglishHub — o'quv markazlari va o'qituvchilar uchun onlayn platforma. O'qituvchi o'z o'quvchilarini masofadan o'qitadi, platforma esa haftada 3 marta darajaga mos dars beradi.")}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to="/register" className="btn-primary px-6 py-3.5 text-base">{_t("Bepul boshlash ")}<ArrowRight className="h-5 w-5" /></Link>
             <Link to="/login" className="btn-outline px-6 py-3.5 text-base">{_t("Hisobim bor")}</Link>
           </div>
           <div className="mt-8 flex gap-8 text-sm">
             <div><div className="text-2xl font-extrabold text-slate-900">6</div><div className="text-slate-500">{_t("daraja")}</div></div>
+            <div><div className="text-2xl font-extrabold text-slate-900">216</div><div className="text-slate-500">{_t("ta dars")}</div></div>
             <div><div className="text-2xl font-extrabold text-slate-900">4</div><div className="text-slate-500">{_t("ko'nikma")}</div></div>
             <div><div className="text-2xl font-extrabold text-slate-900">CEFR</div><div className="text-slate-500">{_t("standarti")}</div></div>
           </div>
@@ -51,7 +52,7 @@ export default function Landing() {
           <div className="absolute -inset-4 -z-10 rounded-[2rem] bg-gradient-to-br from-brand-500/20 to-fuchsia-500/20 blur-2xl" />
           <div className="card overflow-hidden p-0">
             <div className="bg-gradient-to-br from-brand-600 to-violet-600 p-6 text-white">
-              <div className="text-sm opacity-80">{_t("Bugungi dars · 4-kun")}</div>
+              <div className="text-sm opacity-80">{_t("Bugungi dars · 4-dars")}</div>
               <div className="mt-1 text-2xl font-bold">Last weekend</div>
               <div className="mt-1 text-sm opacity-80">Past Simple: regular & irregular verbs</div>
             </div>

@@ -32,7 +32,7 @@ const NAV = {
   teacher: [
     { to: '/', label: _t("Bosh sahifa"), icon: Home, end: true },
     { to: '/students', label: _t("O'quvchilarim"), icon: Users },
-    { to: '/plan', label: _t("Kunlik dastur"), icon: CalendarDays },
+    { to: '/plan', label: _t("Guruh dasturi"), icon: CalendarDays },
     { to: '/assignments', label: _t("Vazifalar yaratish"), icon: ClipboardList },
     { to: '/homework', label: _t("Uy vazifalari"), icon: NotebookPen },
     { to: '/review', label: _t("Tekshirish"), icon: ClipboardCheck },
@@ -50,7 +50,7 @@ const NAV = {
     { to: '/users', label: _t("Foydalanuvchilar"), icon: Users, section: _t("Boshqaruv") },
     { to: '/groups', label: _t("Guruhlar"), icon: GraduationCap },
     { to: '/exchanges', label: _t("Ball almashtirish"), icon: Coins },
-    { to: '/plan', label: _t("Kunlik dastur"), icon: CalendarDays, section: _t("O'quv jarayoni") },
+    { to: '/plan', label: _t("Guruh dasturi"), icon: CalendarDays, section: _t("O'quv jarayoni") },
     { to: '/assignments', label: _t("Vazifalar"), icon: ClipboardList },
     { to: '/homework', label: _t("Uy vazifalari"), icon: NotebookPen },
     { to: '/review', label: _t("Tekshirish"), icon: ClipboardCheck },

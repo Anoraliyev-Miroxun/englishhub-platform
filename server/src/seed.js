@@ -5,21 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { db } from './db.js';
-import beginner from './content/beginner.js';
-import elementary from './content/elementary.js';
-import preIntermediate from './content/preIntermediate.js';
-import intermediate from './content/intermediate.js';
-import preIelts from './content/preIelts.js';
-import ielts from './content/ielts.js';
-
-const CURRICULUM = {
-  beginner,
-  elementary,
-  'pre-intermediate': preIntermediate,
-  intermediate,
-  'pre-ielts': preIelts,
-  ielts,
-};
+import { CURRICULUM } from './content/course.js';
 
 const DEFAULT_MATERIALS = [
   ['LearnEnglish — Grammar (A1–C1)', null, 'grammar', 'https://learnenglish.britishcouncil.org/grammar', "Darajalar bo'yicha grammatika tushuntirishlari va mashqlar.", 'British Council'],
@@ -33,8 +19,28 @@ const DEFAULT_MATERIALS = [
   ['IELTS — official band descriptors', 'ielts', 'exam', 'https://ielts.org/researchers/our-research/ielts-scoring-in-detail', 'Writing va Speaking baholash mezonlari.', 'IELTS (British Council, IDP, Cambridge)'],
 ];
 
+/** Savol variantlari tartibi o'zgarsa, saqlangan javob raqamlarini yangi tartibga o'tkazadi */
+function remapAnswers(lessonId, before, after) {
+  for (const skill of ['reading', 'listening']) {
+    const old = before[skill]?.questions || [];
+    const now = after[skill]?.questions || [];
+    if (JSON.stringify(old.map((q) => q.options)) === JSON.stringify(now.map((q) => q.options))) continue;
+    db.prepare('SELECT id, answer FROM progress WHERE lesson_id = ? AND skill = ?').all(lessonId, skill).forEach((p) => {
+      const arr = p.answer ? JSON.parse(p.answer) : null;
+      if (!Array.isArray(arr)) return;
+      const next = now.map((q) => {
+        const i = old.findIndex((x) => x.q === q.q);
+        const chosen = i < 0 || arr[i] === null || arr[i] === undefined || arr[i] === '' ? undefined : old[i].options[Number(arr[i])];
+        const j = q.options.indexOf(chosen);
+        return j < 0 ? null : j;
+      });
+      db.prepare('UPDATE progress SET answer = ? WHERE id = ?').run(JSON.stringify(next), p.id);
+    });
+  }
+}
+
 export function syncCurriculum() {
-  const find = db.prepare("SELECT id FROM lessons WHERE is_custom = 0 AND json_extract(data, '$.key') = ?");
+  const find = db.prepare("SELECT id, data FROM lessons WHERE is_custom = 0 AND json_extract(data, '$.key') = ?");
   const ins = db.prepare('INSERT INTO lessons (level, order_no, title, topic, data, is_custom) VALUES (?,?,?,?,?,0)');
   const upd = db.prepare('UPDATE lessons SET level = ?, order_no = ?, title = ?, topic = ?, data = ? WHERE id = ?');
   let added = 0;
@@ -43,7 +49,7 @@ export function syncCurriculum() {
       lessons.forEach((l, i) => {
         const { title, topic, ...data } = l;
         const row = find.get(l.key);
-        if (row) upd.run(level, i + 1, title, topic, JSON.stringify(data), row.id);
+        if (row) { remapAnswers(row.id, JSON.parse(row.data), data); upd.run(level, i + 1, title, topic, JSON.stringify(data), row.id); }
         else { ins.run(level, i + 1, title, topic, JSON.stringify(data)); added++; }
       });
     }

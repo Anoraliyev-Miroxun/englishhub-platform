@@ -20,9 +20,9 @@ function Shell({ children, title, subtitle }) {
         </Link>
         <div className="relative my-auto">
           <h2 className="text-4xl font-extrabold leading-tight">{_t("Har kuni bir qadam —")}<br />{_t("ingliz tilida erkin gapirishgacha.")}</h2>
-          <p className="mt-4 max-w-md text-white/80">{_t("Beginner dan IELTS gacha 6 daraja, kunlik darslar va o'qituvchingiz bilan doimiy aloqa.")}</p>
+          <p className="mt-4 max-w-md text-white/80">{_t("Beginner dan IELTS gacha 6 daraja, 216 ta dars va o'qituvchingiz bilan doimiy aloqa.")}</p>
           <div className="mt-8 grid max-w-md grid-cols-2 gap-3">
-            {[['📚', _t("Kunlik darslar")], ['🎧', _t("4 ko'nikma")], ['💬', _t("O'qituvchi bilan chat")], ['🏆', _t("XP va reyting")]].map(([e, t]) => (
+            {[['📚', _t("Haftada 3 ta dars")], ['🎧', _t("4 ko'nikma")], ['💬', _t("O'qituvchi bilan chat")], ['🏆', _t("XP va reyting")]].map(([e, t]) => (
               <div key={t} className="rounded-2xl bg-white/15 px-4 py-3 text-sm font-semibold backdrop-blur">{e} {t}</div>
             ))}
           </div>

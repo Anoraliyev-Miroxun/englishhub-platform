@@ -1,10 +1,16 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Award, Clock, Play, ChevronRight, Hourglass } from 'lucide-react';
+import { Award, Clock, Play, ChevronRight, Hourglass, ExternalLink } from 'lucide-react';
 import { api } from '../../lib/api.js';
 import { useApi, timeAgo } from '../../lib/hooks.js';
 import { PageHeader, PageLoader, Badge } from '../../components/ui.jsx';
 import { SECTIONS, ORDER, fmtBand } from '../../components/mock.jsx';
+
+const OFFICIAL = [
+  ['IELTS.org', 'Rasmiy sayt: namuna savollar', 'https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test'],
+  ['British Council', 'Bepul Academic mock testlar', 'https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic'],
+  ['IDP IELTS', 'Bepul mashq testlari va javoblari', 'https://ielts.idp.com/prepare/article-free-practice-tests'],
+];
 
 export function BandRow({ a }) {
   return (
@@ -68,6 +74,13 @@ export default function Mock() {
             </div>
           );
         })}
+      </div>
+      <div className="mt-7">
+        <h2 className="text-lg font-extrabold">Rasmiy bepul testlar</h2>
+        <p className="mb-3 text-sm text-slate-500">IELTS tashkilotchilarining o'z saytlarida ishlanadi, natijasi bu yerda saqlanmaydi.</p>
+        <div className="grid gap-2.5 sm:grid-cols-3">
+          {OFFICIAL.map(([n, d, u]) => <a key={u} href={u} target="_blank" rel="noreferrer" className="card flex items-start gap-2 p-4 transition hover:border-brand-200 hover:shadow-md"><span className="min-w-0 flex-1"><span className="block font-bold">{n}</span><span className="text-sm text-slate-500">{d}</span></span><ExternalLink className="h-4 w-4 shrink-0 text-slate-400" /></a>)}
+        </div>
       </div>
       {past.length > 0 && (
         <div className="mt-7">

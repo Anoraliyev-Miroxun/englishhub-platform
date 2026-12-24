@@ -129,6 +129,10 @@ function Choice({ on, review, right, onClick, className, children }) {
   );
 }
 
+export function Source({ s }) {
+  return s ? <p className="mt-3 text-xs text-slate-500">Source: <a href={s.url} target="_blank" rel="noreferrer" className="underline">{s.name}</a></p> : null;
+}
+
 export function Passage({ p }) {
   return (
     <article className="text-[15px] leading-7 text-slate-800">
@@ -136,6 +140,7 @@ export function Passage({ p }) {
       {p.paragraphs.map((t, i) => (
         <p key={i} className="mb-4">{p.letters && <b className="mr-2 text-brand-700">{'ABCDEFGHIJ'[i]}</b>}{t}</p>
       ))}
+      <Source s={p.source} />
     </article>
   );
 }
@@ -143,7 +148,7 @@ export function Passage({ p }) {
 /** Writing Task 1 ustunli diagrammasi: yillar bitta rangning och → to'q tuslarida */
 export function MockChart({ chart }) {
   const shades = ['#a5b4fc', '#6366f1', '#312e81'];
-  const max = 60; const H = 200; const W = 560; const left = 34; const gw = (W - left) / chart.rows.length; const bw = 26;
+  const max = chart.max || 60; const step = max / (max > 60 ? 5 : 3); const H = 200; const W = 560; const left = 34; const gw = (W - left) / chart.rows.length; const bw = 26;
   const y = (v) => 24 + H - (v / max) * H;
   return (
     <figure className="rounded-2xl border border-slate-200 bg-white p-4">
@@ -153,7 +158,7 @@ export function MockChart({ chart }) {
       </div>
       <div className="overflow-x-auto">
         <svg viewBox={`0 0 ${W} ${H + 52}`} className="w-full min-w-[460px]" role="img" aria-label={`${chart.title}. ${chart.rows.map(([n, v]) => `${n}: ${v.map((x, i) => `${chart.years[i]} — ${x}%`).join(', ')}`).join('; ')}`}>
-          {[0, 20, 40, 60].map((v) => <g key={v}><line x1={left} x2={W} y1={y(v)} y2={y(v)} stroke="#e2e8f0" /><text x={left - 6} y={y(v) + 4} textAnchor="end" fontSize="11" fill="#64748b">{v}</text></g>)}
+          {Array.from({ length: max / step + 1 }, (_, i) => i * step).map((v) => <g key={v}><line x1={left} x2={W} y1={y(v)} y2={y(v)} stroke="#e2e8f0" /><text x={left - 6} y={y(v) + 4} textAnchor="end" fontSize="11" fill="#64748b">{v}</text></g>)}
           {chart.rows.map(([name, vals], r) => {
             const x0 = left + r * gw + (gw - bw * 3 - 4) / 2;
             return (
@@ -165,6 +170,7 @@ export function MockChart({ chart }) {
           })}
         </svg>
       </div>
+      <Source s={chart.source} />
     </figure>
   );
 }

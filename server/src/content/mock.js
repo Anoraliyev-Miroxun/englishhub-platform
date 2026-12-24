@@ -8,6 +8,8 @@
 //  match — options: [[harf, matn]], items: [savol, harf]
 // Audio satri: [ovoz, matn]; ovozlar: N (diktor), F, M, F2, M2
 
+import { full2, full3 } from './mock-extra.js';
+
 const full = {
   id: 'academic-1',
   title: 'IELTS Academic Mock 1',
@@ -456,5 +458,5 @@ function build(t) {
   return { ...out, key, counts: { listening: Object.keys(key.listening).length, reading: Object.keys(key.reading).length } };
 }
 
-export const MOCK_TESTS = [build(full), build(mini)];
+export const MOCK_TESTS = [build(full), build(full2), build(full3), build(mini)];
 export const mockById = (id) => MOCK_TESTS.find((t) => t.id === id);

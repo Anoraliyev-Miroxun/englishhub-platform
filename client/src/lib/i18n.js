@@ -42,7 +42,7 @@ export function _s(text) {
   for (const p of patterns) { const m = text.match(p.re); if (m) { const a = []; p.order.forEach((n, i) => { a[n] = m[i + 1]; }); return fill(p.out, a); } }
   return text;
 }
-const SERVER = /ovozli javob yozib yuboring|ta so'z yozing|^Balansingizda|ball almashtirish mumkin$|almashtirish so'rovi$|^✅ \{|^❌|^🎓|^📝|vazifasini topshirdi$|: yangi \{1\} vazifasi$|^Vazifangiz baholandi|^O'quvchi · |^Murojaat: |^Guruh: \{0\}$/;
+const SERVER = /^\{0\}-topshiriq: |ovozli javob yozib yuboring|ta so'z yozing|^Balansingizda|ball almashtirish mumkin$|almashtirish so'rovi$|^✅ \{|^❌|^🎓|^📝|vazifasini topshirdi$|: yangi \{1\} vazifasi$|^Vazifangiz baholandi|^O'quvchi · |^Murojaat: |^Guruh: \{0\}$/;
 
 const LOC = { uz: 'uz-UZ', ru: 'ru-RU', en: 'en-GB' }[lang];
 export const locale = LOC;

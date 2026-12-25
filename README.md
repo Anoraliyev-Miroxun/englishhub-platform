@@ -1,6 +1,8 @@
 # EnglishHub — ingliz tilini onlayn o'rganish platformasi
 
-O'quv markazlari va o'qituvchilar uchun platforma: o'qituvchi o'z o'quvchilarini masofadan o'qitadi, platforma esa har bir o'quvchiga **har kuni** uning darajasiga mos dars beradi.
+**To'liq hujjat: [LOYIHA.md](LOYIHA.md)** — havolalar, sahifalar, texnik tuzilish, manbalar, server, zaxira nusxa.
+
+O'quv markazlari va o'qituvchilar uchun platforma: o'qituvchi o'z o'quvchilarini masofadan o'qitadi, platforma esa har bir o'quvchiga guruhining dars kunlarida uning darajasiga mos yangi dars ochadi.
 
 **Darajalar:** Beginner → Elementary → Pre-Intermediate → Intermediate → Pre-IELTS → IELTS
 
@@ -11,9 +13,9 @@ O'quv markazlari va o'qituvchilar uchun platforma: o'qituvchi o'z o'quvchilarini
 | **Super admin** | Hammasi + administratorlarni yaratish/boshqarish |
 | **Admin** | O'qituvchi va o'quvchilarni qo'shish, guruhlar, statistika, murojaatlarga javob, e'lonlar |
 | **O'qituvchi** | O'z o'quvchilari, Writing/Speaking tekshirish (baho + izoh), darajani o'zgartirish, o'z darslarini qo'shish, jonli dars, guruhga e'lon, materiallar (manbasi bilan) |
-| **O'quvchi** | Kunlik dars (Reading, Listening, Writing, Speaking + grammatika va lug'at), natijalar, XP/streak/reyting, shaxsiy lug'at va kartochkalar, daraja testi |
+| **O'quvchi** | Darslar (Reading, Listening, Writing, Speaking + grammatika va lug'at), natijalar, XP/streak/reyting, so'z takrorlash, IELTS mock testlar, daraja testi |
 
-- **Kunlik darslar:** har darajada 8 ta tayyor dars (jami 48). Har kuni bitta yangi dars ochiladi. Reading va Listening avtomatik tekshiriladi; Writing va Speaking (ovoz yozib yuboriladi) o'qituvchiga boradi.
+- **Darslar:** har darajada 36 ta (jami 216), 3 oyga, haftada 3 marta. Reading va Listening avtomatik tekshiriladi; Writing va Speaking (ovoz yozib yuboriladi) o'qituvchiga boradi.
 - **Chatlar (real vaqt, Socket.io):** o'qituvchi ↔ o'quvchi, guruh chati, administratsiyaga murojaat, barcha o'quvchilar uchun umumiy chat. Har bir xabarni bir bosishda tarjima qilish mumkin.
 - **Tarjimon:** 12 til, izohli inglizcha lug'at va talaffuz; dars matnidagi istalgan so'zni bosib tarjimasini ko'rish va lug'atga saqlash.
 - **Jonli darslar:** Jitsi Meet orqali guruh video darslari.
@@ -21,7 +23,7 @@ O'quv markazlari va o'qituvchilar uchun platforma: o'qituvchi o'z o'quvchilarini
 
 ## Texnologiyalar
 
-- Backend: Node.js 20, Express, Socket.io, SQLite (better-sqlite3), JWT
+- Backend: Node.js 22, Express, Socket.io, SQLite (better-sqlite3), JWT
 - Frontend: React 19, Vite, Tailwind CSS v4, lucide-react
 
 ## Lokal ishga tushirish

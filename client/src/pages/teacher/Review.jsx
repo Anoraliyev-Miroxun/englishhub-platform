@@ -14,6 +14,7 @@ function ReviewCard({ p, onDone }) {
   const [score, setScore] = useState(p.status === 'reviewed' ? p.score : 7);
   const [feedback, setFeedback] = useState(p.feedback || '');
   const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
   const words = p.answer?.words;
   return (
     <div className="card p-5 sm:p-6">
@@ -21,7 +22,7 @@ function ReviewCard({ p, onDone }) {
         <Avatar name={p.student_name} size={40} />
         <div className="min-w-0 flex-1">
           <div className="font-bold">{p.student_name}</div>
-          <div className="text-xs text-slate-500">{p.group_name} · {timeAgo(p.updated_at)}</div>
+          <div className="text-xs text-slate-500">{p.group_name || _t("guruhsiz")} · {timeAgo(p.updated_at)}</div>
         </div>
         <LevelBadge level={p.student_level} />
         <Badge color={p.skill === 'writing' ? 'amber' : 'red'}>{p.skill === 'writing' ? <PenLine className="h-3 w-3" /> : <Mic className="h-3 w-3" />} {p.skill}</Badge>
@@ -47,8 +48,9 @@ function ReviewCard({ p, onDone }) {
         </div>
         <textarea className="input flex-1" rows={3} placeholder={_t("Izoh: kuchli tomonlari, xatolar va tavsiyalar...")} value={feedback} onChange={(e) => setFeedback(e.target.value)} />
       </div>
+      {err && <div className="mt-2 text-sm text-rose-600">{err}</div>}
       <div className="mt-3 flex justify-end">
-        <button className="btn-primary" disabled={busy} onClick={async () => { setBusy(true); await api(`/lessons/review/${p.id}`, { method: 'POST', body: { score, feedback } }); setBusy(false); onDone(); }}>
+        <button className="btn-primary" disabled={busy} onClick={async () => { setBusy(true); setErr(''); try { await api(`/lessons/review/${p.id}`, { method: 'POST', body: { score, feedback } }); onDone(); } catch (e) { setErr(e.message); } setBusy(false); }}>
           <CheckCircle2 className="h-4 w-4" /> {p.status === 'reviewed' ? _t("Yangilash") : _t("Baholash")}
         </button>
       </div>

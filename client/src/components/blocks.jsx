@@ -5,7 +5,7 @@ import {
   ListChecks, ToggleLeft, TextCursorInput, Shuffle, BookOpen, Headphones, Languages, PenLine, Mic,
   Plus, Trash2, Volume2, Square, RotateCcw, CheckCircle2, XCircle, Clock,
 } from 'lucide-react';
-import { speak, stopSpeaking } from '../lib/hooks.js';
+import { speak, stopSpeaking, countWords } from '../lib/hooks.js';
 import { fileUrl } from '../lib/api.js';
 
 const uid = () => Math.random().toString(36).slice(2, 10);
@@ -385,7 +385,7 @@ export function BlockPlayer({ block: b, value, onChange, result, keyBlock, readO
 
   if (b.type === 'writing') {
     const text = typeof value === 'string' ? value : value?.text || '';
-    const words = text.split(/\s+/).filter(Boolean).length;
+    const words = countWords(text);
     return (
       <div className="space-y-3">
         {prompt}

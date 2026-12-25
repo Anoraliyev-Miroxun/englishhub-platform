@@ -1,4 +1,5 @@
 // O'qituvchi vazifalari (shablonlar asosida) va guruhning kunlik dasturini boshqarish.
+import { checkEssay } from '../review.js';
 import { lessonDates } from '../schedule.js';
 import { Router } from 'express';
 import multer from 'multer';
@@ -316,8 +317,9 @@ assignments.post('/:id/submit', requireRole('student'), upload.any(), (req, res)
     let ans = answers[b.id];
     if (b.type === 'writing') {
       const text = String(ans?.text ?? ans ?? '').trim();
-      const words = text.split(/\s+/).filter(Boolean).length;
-      if (words < Math.min(b.minWords || 1, 10)) return res.status(400).json({ error: `«${b.title || 'Writing'}»: kamida ${b.minWords} ta so'z yozing` });
+      const { words, few, repeated } = checkEssay(text, b.minWords);
+      if (few) return res.status(400).json({ error: `«${b.title || 'Writing'}»: kamida ${b.minWords || 1} ta so'z yozing` });
+      if (repeated) return res.status(400).json({ error: "Bir xil so'zlar ko'p takrorlangan. Javobni to'liq gaplar bilan yozing" });
       ans = { text, words };
     }
     if (b.type === 'speaking') {

@@ -6,6 +6,7 @@ import { db, LEVELS, parseLesson, UPLOAD_DIR } from '../db.js';
 import { requireAuth, requireRole, touchActivity, today } from '../auth.js';
 import { planFor, norm } from './assignments.js';
 import { lessonDates } from '../schedule.js';
+import { canReview, reviewWhere, notifyReviewers, checkEssay } from '../review.js';
 
 const r = Router();
 r.use(requireAuth);
@@ -155,9 +156,10 @@ r.post('/:id/submit', upload.single('audio'), (req, res) => {
     xp = existing ? 0 : score;
   } else if (skill === 'writing') {
     const text = String(req.body.text || '').trim();
-    const words = text.split(/\s+/).filter(Boolean).length;
     const minWords = lesson.writing?.minWords || 20;
-    if (words < Math.min(minWords, 10)) return res.status(400).json({ error: `Kamida ${minWords} ta so'z yozing (hozir ${words} ta)` });
+    const { words, few, repeated } = checkEssay(text, minWords);
+    if (few) return res.status(400).json({ error: `Kamida ${minWords} ta so'z yozing (hozir ${words} ta)` });
+    if (repeated) return res.status(400).json({ error: "Bir xil so'zlar ko'p takrorlangan. Javobni to'liq gaplar bilan yozing" });
     answer = { text, words };
     status = 'pending';
     max = 10;
@@ -171,7 +173,11 @@ r.post('/:id/submit', upload.single('audio'), (req, res) => {
     xp = existing ? 0 : 15;
   }
 
-  db.prepare(
+  if (existing && status === 'auto') {
+    // Baho birinchi urinishda qo'yiladi: javoblar ko'rsatilgandan keyingi urinish faqat mashq
+    db.prepare("UPDATE progress SET last_percent = ?, attempts = COALESCE(attempts,1)+1, updated_at = datetime('now') WHERE id = ?").run(max ? Math.round((100 * score) / max) : 0, existing.id);
+    result.first = { score: existing.score, max: existing.max_score };
+  } else db.prepare(
     `INSERT INTO progress (user_id, lesson_id, skill, score, max_score, answer, audio_path, status, updated_at)
      VALUES (?,?,?,?,?,?,?,?, datetime('now'))
      ON CONFLICT(user_id, lesson_id, skill) DO UPDATE SET score=excluded.score, max_score=excluded.max_score, answer=excluded.answer,
@@ -179,10 +185,7 @@ r.post('/:id/submit', upload.single('audio'), (req, res) => {
   ).run(req.user.id, lesson.id, skill, score, max, JSON.stringify(answer), audioPath, status);
 
   touchActivity(req.user.id, xp);
-  if (status === 'pending') {
-    const g = req.user.group_id && db.prepare('SELECT teacher_id FROM groups WHERE id = ?').get(req.user.group_id);
-    if (g?.teacher_id) req.app.get('io')?.to(`user:${g.teacher_id}`).emit('notify', { type: 'submission', text: `${req.user.name}: yangi ${skill} vazifasi` });
-  }
+  if (status === 'pending') notifyReviewers(req, req.user.id, `${req.user.name}: yangi ${skill} vazifasi`);
   res.json({ ok: true, skill, score, max, status, xp, ...result, course: courseFor(db.prepare('SELECT * FROM users WHERE id = ?').get(req.user.id)) });
 });
 
@@ -201,7 +204,7 @@ r.get('/homework/list', requireRole('teacher', 'admin', 'superadmin'), (req, res
   if (req.query.groupId) { where.push('u.group_id = ?'); args.push(Number(req.query.groupId)); }
   if (req.query.skill) { where.push('p.skill = ?'); args.push(String(req.query.skill)); }
   const rows = db.prepare(
-    `SELECT p.id, p.user_id, p.lesson_id, p.skill, p.score, p.max_score, p.status, p.created_at, p.updated_at, p.attempts,
+    `SELECT p.id, p.user_id, p.lesson_id, p.skill, p.score, p.max_score, p.status, p.created_at, p.updated_at, p.attempts, p.last_percent,
             u.name AS student_name, u.username AS student_username, g.name AS group_name, l.title AS lesson_title, l.level, l.order_no
      FROM progress p JOIN users u ON u.id = p.user_id JOIN lessons l ON l.id = p.lesson_id LEFT JOIN groups g ON g.id = u.group_id
      ${where.length ? 'WHERE ' + where.join(' AND ') : ''} ORDER BY p.updated_at DESC LIMIT 500`,
@@ -257,7 +260,7 @@ r.get('/review/submissions', requireRole('teacher', 'admin', 'superadmin'), (req
      WHERE p.status = ? AND p.skill IN ('writing','speaking')`;
   const rows =
     req.user.role === 'teacher'
-      ? db.prepare(base + ' AND g.teacher_id = ? ORDER BY p.updated_at DESC LIMIT 200').all(status, req.user.id)
+      ? db.prepare(`${base} AND ${reviewWhere('p')} ORDER BY p.updated_at DESC LIMIT 200`).all(status, req.user.id, req.user.id)
       : db.prepare(base + ' ORDER BY p.updated_at DESC LIMIT 200').all(status);
   res.json(
     rows.map(({ lesson_data, ...p }) => {
@@ -269,10 +272,10 @@ r.get('/review/submissions', requireRole('teacher', 'admin', 'superadmin'), (req
 
 r.post('/review/:progressId', requireRole('teacher', 'admin', 'superadmin'), (req, res) => {
   const p = db
-    .prepare('SELECT p.*, g.teacher_id FROM progress p JOIN users u ON u.id = p.user_id LEFT JOIN groups g ON g.id = u.group_id WHERE p.id = ?')
+    .prepare("SELECT * FROM progress WHERE id = ? AND skill IN ('writing','speaking')")
     .get(req.params.progressId);
   if (!p) return res.status(404).json({ error: 'Topilmadi' });
-  if (req.user.role === 'teacher' && p.teacher_id !== req.user.id) return res.status(403).json({ error: "Bu o'quvchi sizning guruhingizda emas" });
+  if (!canReview(req.user, p.user_id, p.reviewed_by)) return res.status(403).json({ error: p.reviewed_by ? "Bu ishni boshqa o'qituvchi baholagan" : "Bu o'quvchi sizning guruhingizda emas" });
   const score = Math.max(0, Math.min(10, Number(req.body.score) || 0));
   const feedback = String(req.body.feedback || '').slice(0, 5000);
   const firstReview = p.status !== 'reviewed';
@@ -286,7 +289,7 @@ r.post('/review/:progressId', requireRole('teacher', 'admin', 'superadmin'), (re
 r.get('/me/results', (req, res) => {
   const rows = db
     .prepare(
-      `SELECT p.id, p.skill, p.score, p.max_score, p.status, p.feedback, p.updated_at, l.title AS lesson_title, l.id AS lesson_id
+      `SELECT p.id, p.skill, p.score, p.max_score, p.status, p.feedback, p.updated_at, p.attempts, p.last_percent, l.title AS lesson_title, l.id AS lesson_id
        FROM progress p JOIN lessons l ON l.id = p.lesson_id WHERE p.user_id = ? ORDER BY p.updated_at DESC LIMIT 100`,
     )
     .all(req.user.id);

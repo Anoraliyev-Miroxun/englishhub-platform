@@ -1,6 +1,6 @@
 import { _t, dayMonth } from '../../lib/i18n.js';
 import { Link } from 'react-router-dom';
-import { BookOpen, Headphones, PenLine, Mic, Flame, Star, CheckCircle2, Lock, ArrowRight, Video, Megaphone, MessageCircle, ClipboardList, Award } from 'lucide-react';
+import { BookOpen, Headphones, PenLine, Mic, Flame, Star, CheckCircle2, Lock, ArrowRight, Video, Megaphone, MessageCircle, ClipboardList, Award, BookMarked } from 'lucide-react';
 import { useAuth } from '../../lib/auth.jsx';
 import { useApi, timeAgo, toDate } from '../../lib/hooks.js';
 import { levelOf } from '../../lib/levels.js';
@@ -15,6 +15,7 @@ export default function StudentHome() {
   const live = useApi('/live');
   const results = useApi('/lessons/me/results');
   const tasks = useApi('/assignments/my');
+  const words = useApi('/tools/words/daily');
   if (course.loading) return <PageLoader />;
   const c = course.data;
   const lvl = levelOf(user.level);
@@ -50,6 +51,14 @@ export default function StudentHome() {
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-500 text-white"><ClipboardList className="h-5 w-5" /></div>
           <div className="flex-1"><div className="font-bold text-amber-900">{_t("{0} ta yangi vazifa", tasks.data.filter((t) => !t.submission).length)}</div><div className="text-sm text-amber-800">{_t("O'qituvchingiz vazifa berdi — bajarishni unutmang")}</div></div>
           <ArrowRight className="h-5 w-5 text-amber-600" />
+        </Link>
+      )}
+
+      {words.data?.due > 0 && (
+        <Link to="/words" className="flex items-center gap-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 transition hover:shadow-md">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white"><BookMarked className="h-5 w-5" /></div>
+          <div className="flex-1"><div className="font-bold text-emerald-900">{_t("Bugun {0} ta so'zni takrorlang", words.data.due)}</div><div className="text-sm text-emerald-800">{words.data.bonus ? _t("Taxminan 5 daqiqa · tugatsangiz +{0} XP", words.data.bonus) : _t("Taxminan 5 daqiqa")}</div></div>
+          <ArrowRight className="h-5 w-5 text-emerald-600" />
         </Link>
       )}
 

@@ -41,7 +41,7 @@ function Detail({ id, onClose }) {
           <div className="grid gap-2 text-sm sm:grid-cols-3">
             <div className="rounded-xl border border-slate-100 p-3"><div className="text-xs text-slate-400">{_t("Birinchi topshirgan")}</div><div className="font-semibold">{fmtDate(d.created_at)}</div></div>
             <div className="rounded-xl border border-slate-100 p-3"><div className="text-xs text-slate-400">{_t("Oxirgi topshirgan")}</div><div className="font-semibold">{fmtDate(d.updated_at)}</div></div>
-            <div className="rounded-xl border border-slate-100 p-3"><div className="text-xs text-slate-400">{_t("Urinishlar soni")}</div><div className="font-semibold">{_t("{0} marta", d.attempts || 1)}</div></div>
+            <div className="rounded-xl border border-slate-100 p-3"><div className="text-xs text-slate-400">{_t("Urinishlar soni")}</div><div className="font-semibold">{_t("{0} marta", d.attempts || 1)}</div>{d.last_percent !== null && d.last_percent !== undefined && <div className="mt-0.5 text-xs text-slate-500">{_t("Baho — birinchi urinish. Oxirgi mashq: {0}%", d.last_percent)}</div>}</div>
           </div>
 
           {(d.skill === 'reading' || d.skill === 'listening') && (
@@ -204,7 +204,7 @@ export default function Homework() {
                       <td className="p-4 font-semibold">{SKILL_NAMES[x.skill]}</td>
                       <td className="p-4"><div className="flex items-center gap-2"><Percent value={x.percent} status={x.status} />{x.status !== 'pending' && <span className="text-xs text-slate-400">{x.score}/{x.max_score}</span>}</div></td>
                       <td className="whitespace-nowrap p-4 text-slate-600">{fmtDate(x.updated_at)}</td>
-                      <td className="p-4">{(x.attempts || 1) > 1 ? <Badge><RotateCcw className="h-3 w-3" /> {x.attempts}</Badge> : <span className="text-slate-400">1</span>}</td>
+                      <td className="p-4">{(x.attempts || 1) > 1 ? <Badge><RotateCcw className="h-3 w-3" /> {x.attempts}</Badge> : <span className="text-slate-400">1</span>}{x.last_percent !== null && <div className="mt-1 whitespace-nowrap text-xs text-slate-400">{_t("oxirgisi {0}%", x.last_percent)}</div>}</td>
                     </tr>
                   ))}
                 </tbody>

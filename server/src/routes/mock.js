@@ -1,3 +1,4 @@
+import { canReview, reviewWhere, notifyReviewers } from '../review.js';
 // IELTS mock testlar: vaqt serverda hisoblanadi, Listening/Reading avtomatik, Writing/Speaking o'qituvchi tomonidan baholanadi.
 import { Router } from 'express';
 import multer from 'multer';
@@ -105,9 +106,8 @@ function finishSection(a, t, req) {
   save(a);
   touchActivity(a.user_id, xp);
   if (a.status === 'pending') {
-    const u = db.prepare('SELECT u.name, g.teacher_id FROM users u LEFT JOIN groups g ON g.id = u.group_id WHERE u.id = ?').get(a.user_id);
-    const ids = u.teacher_id ? [u.teacher_id] : db.prepare("SELECT id FROM users WHERE role IN ('admin','superadmin')").all().map((x) => x.id);
-    ids.forEach((id) => req.app.get('io')?.to(`user:${id}`).emit('notify', { type: 'submission', text: `🎓 ${u.name}: IELTS mock testni topshirdi` }));
+    const u = db.prepare('SELECT name FROM users WHERE id = ?').get(a.user_id);
+    notifyReviewers(req, a.user_id, `🎓 ${u.name}: IELTS mock testni topshirdi`);
   }
 }
 
@@ -169,14 +169,13 @@ const active = (req, res, next) => {
   next();
 };
 
-const canReview = (user, studentId) => user.role !== 'teacher' || !!db.prepare('SELECT 1 FROM users u JOIN groups g ON g.id = u.group_id WHERE u.id = ? AND g.teacher_id = ?').get(studentId, user.id);
 
 r.get('/attempts/:id', (req, res) => {
   const a = getA(req.params.id);
   const t = a && mockById(a.test_id);
   if (!t) return res.status(404).json({ error: 'Test topilmadi' });
   if (a.user_id === req.user.id) return res.json(view(settle(a, t, req), t));
-  if (!STAFF.includes(req.user.role) || !canReview(req.user, a.user_id)) return res.status(403).json({ error: "Ruxsat yo'q" });
+  if (!STAFF.includes(req.user.role) || !canReview(req.user, a.user_id, a.reviewed_by)) return res.status(403).json({ error: "Ruxsat yo'q" });
   settle(a, t, req);
   if (a.status === 'in_progress') return res.status(400).json({ error: "O'quvchi hali testni tugatmagan" });
   const u = db.prepare('SELECT u.name, g.name AS group_name FROM users u LEFT JOIN groups g ON g.id = u.group_id WHERE u.id = ?').get(a.user_id);
@@ -236,8 +235,8 @@ r.get('/review', requireRole(...STAFF), (req, res) => {
     .forEach((a) => { const t = mockById(a.test_id); if (t) settle(a, t, req); });
   const rows = db.prepare(
     `SELECT a.*, u.name AS student_name, g.name AS group_name FROM mock_attempts a JOIN users u ON u.id = a.user_id LEFT JOIN groups g ON g.id = u.group_id
-     WHERE a.status = ? ${teacher ? 'AND g.teacher_id = ?' : ''} ORDER BY a.finished_at DESC LIMIT 200`,
-  ).all(...(teacher ? [status, req.user.id] : [status]));
+     WHERE a.status = ? ${teacher ? `AND ${reviewWhere('a')}` : ''} ORDER BY a.finished_at DESC LIMIT 200`,
+  ).all(...(teacher ? [status, req.user.id, req.user.id] : [status]));
   res.json(rows.map((x) => ({ ...summary(parse(x)), student_name: x.student_name, group_name: x.group_name })));
 });
 
@@ -245,7 +244,7 @@ const okBand = (x) => typeof x === 'number' && x >= 0 && x <= 9 && Number.isInte
 r.post('/attempts/:id/grade', requireRole(...STAFF), (req, res) => {
   const a = getA(req.params.id); const t = a && mockById(a.test_id);
   if (!t || a.status === 'in_progress') return res.status(404).json({ error: 'Test topilmadi' });
-  if (!canReview(req.user, a.user_id)) return res.status(403).json({ error: "Bu o'quvchi sizning guruhingizda emas" });
+  if (!canReview(req.user, a.user_id, a.reviewed_by)) return res.status(403).json({ error: "Bu o'quvchi sizning guruhingizda emas" });
   const avg = (sec, g) => CRITERIA[sec].reduce((x, c) => x + g[c], 0) / 4;
   for (const sec of ['writing', 'speaking']) {
     if (!a.sections.includes(sec) || a.result[sec]?.empty) continue;

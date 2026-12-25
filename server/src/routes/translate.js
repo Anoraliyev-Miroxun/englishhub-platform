@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { db } from '../db.js';
 import { requireAuth } from '../auth.js';
+import { dailyWords, answerWord, restartWord } from '../words.js';
 
 const r = Router();
 r.use(requireAuth);
@@ -69,6 +70,14 @@ r.get('/dictionary/:word', async (req, res) => {
 // Shaxsiy lug'at
 r.get('/words', (req, res) => res.json(db.prepare('SELECT * FROM saved_words WHERE user_id = ? ORDER BY learned, id DESC').all(req.user.id)));
 
+// Kunlik takrorlash
+r.get('/words/daily', (req, res) => res.json(dailyWords(req.user)));
+r.post('/words/daily/:id', (req, res) => {
+  const out = answerWord(req.user, Number(req.params.id), String(req.body?.answer ?? '').slice(0, 300));
+  if (!out) return res.status(404).json({ error: 'Topilmadi' });
+  res.json(out);
+});
+
 r.post('/words', (req, res) => {
   const word = String(req.body?.word || '').trim().slice(0, 200);
   if (!word) return res.status(400).json({ error: "So'z bo'sh" });
@@ -80,6 +89,8 @@ r.post('/words', (req, res) => {
 
 r.put('/words/:id', (req, res) => {
   db.prepare('UPDATE saved_words SET learned = ? WHERE id = ? AND user_id = ?').run(req.body?.learned ? 1 : 0, req.params.id, req.user.id);
+  const w = !req.body?.learned && db.prepare('SELECT word FROM saved_words WHERE id = ? AND user_id = ?').get(req.params.id, req.user.id);
+  if (w) restartWord(req.user.id, w.word);
   res.json({ ok: true });
 });
 

@@ -8,6 +8,7 @@ import helmet from 'helmet';
 import compression from 'compression';
 import cors from 'cors';
 import { rateLimit } from 'express-rate-limit';
+import { canReview } from './review.js';
 import { Server } from 'socket.io';
 
 import { db, UPLOAD_DIR } from './db.js';
@@ -55,11 +56,11 @@ app.get('/api/uploads/:file', requireAuth, (req, res) => {
   const file = path.basename(req.params.file);
   if (file.length < 20) return res.status(404).end();
   // Fayl dars, o'qituvchi vazifasi yoki mock testga tegishli bo'lishi mumkin
-  const owner = (from, where) => db.prepare(`SELECT p.user_id, g.teacher_id FROM ${from} p JOIN users u ON u.id = p.user_id LEFT JOIN groups g ON g.id = u.group_id WHERE ${where}`).get(file);
-  const p = owner('progress', 'p.audio_path = ?') || owner('assignment_submissions', 'instr(p.answers, ?) > 0') || owner('mock_attempts', 'instr(p.answers, ?) > 0');
+  const owner = (from, where, by = 'p.reviewed_by') => db.prepare(`SELECT p.user_id, ${by} AS reviewed_by FROM ${from} p WHERE ${where}`).get(file);
+  const p = owner('progress', 'p.audio_path = ?') || owner('assignment_submissions', 'instr(p.answers, ?) > 0', 'NULL') || owner('mock_attempts', 'instr(p.answers, ?) > 0');
   if (!p) return res.status(404).end();
   const u = req.user;
-  if (u.id !== p.user_id && u.id !== p.teacher_id && !['admin', 'superadmin'].includes(u.role)) return res.status(403).end();
+  if (u.id !== p.user_id && !canReview(u, p.user_id, p.reviewed_by)) return res.status(403).end();
   res.sendFile(path.join(UPLOAD_DIR, file));
 });
 

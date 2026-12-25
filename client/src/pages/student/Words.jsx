@@ -1,24 +1,33 @@
 import { _t } from '../../lib/i18n.js';
 import { useState } from 'react';
-import { Volume2, Trash2, Check, RotateCcw, Layers, List, BookMarked } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
+import { Volume2, Trash2, Check, RotateCcw, Layers, List, BookMarked, CalendarCheck } from 'lucide-react';
 import { api } from '../../lib/api.js';
 import { useApi, speak } from '../../lib/hooks.js';
 import { PageLoader, PageHeader, Empty, Tabs } from '../../components/ui.jsx';
+import DailyWords from './DailyWords.jsx';
 
 export default function Words() {
   const { data, loading, reload } = useApi('/tools/words');
-  const [mode, setMode] = useState('list');
+  const daily = useApi('/tools/words/daily');
+  const [round, setRound] = useState(0);
+  const [params, setParams] = useSearchParams();
+  const mode = params.get('tab') || 'daily';
+  const fresh = async () => { await daily.reload(); setRound((r) => r + 1); };
+  const setMode = (m) => { setParams({ tab: m }, { replace: true }); if (m === 'daily' && mode !== 'daily') fresh(); };
   const [idx, setIdx] = useState(0);
   const [flip, setFlip] = useState(false);
-  if (loading) return <PageLoader />;
+  if (loading || !data || (daily.loading && !daily.data)) return <PageLoader />;
   const toLearn = data.filter((w) => !w.learned);
   const card = toLearn[idx % Math.max(1, toLearn.length)];
 
   return (
     <div>
-      <PageHeader icon={BookMarked} title={_t("Lug'atim")} subtitle={_t("{0} ta so'z · {1} tasi yodlangan", data.length, data.filter((w) => w.learned).length)} />
-      <div className="mb-5 max-w-xs"><Tabs value={mode} onChange={setMode} tabs={[{ id: 'list', label: _t("Ro'yxat"), icon: List }, { id: 'cards', label: _t("Kartochkalar"), icon: Layers }]} /></div>
-      {data.length === 0 ? (
+      <PageHeader icon={BookMarked} title={_t("Lug'atim")} subtitle={mode === 'daily' && daily.data ? _t("{0} ta so'z · {1} tasi yodlangan", daily.data.total, daily.data.learned) : _t("{0} ta so'z · {1} tasi yodlangan", data.length, data.filter((w) => w.learned).length)} />
+      <div className="mb-5 max-w-md"><Tabs value={mode} onChange={setMode} tabs={[{ id: 'daily', label: _t("Takrorlash"), icon: CalendarCheck }, { id: 'list', label: _t("Ro'yxat"), icon: List }, { id: 'cards', label: _t("Kartochkalar"), icon: Layers }]} /></div>
+      {mode === 'daily' ? (
+        daily.data ? <DailyWords key={round} data={daily.data} reload={() => { fresh(); reload(); }} /> : <div className="card p-6 text-center text-rose-600">{daily.error}</div>
+      ) : data.length === 0 ? (
         <div className="card"><Empty title={_t("Lug'atingiz bo'sh")} text={_t("Dars matnlaridagi so'zlarni bosing yoki tarjimondan foydalanib so'zlarni saqlang.")} /></div>
       ) : mode === 'list' ? (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

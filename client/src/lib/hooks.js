@@ -37,6 +37,8 @@ export function speak(text, { lang = 'en-GB', rate = 0.95, onend } = {}) {
   window.speechSynthesis.speak(u);
   return true;
 }
+/** Insho so'zlari soni — server bilan bir xil hisob (faqat tinish belgisi so'z emas) */
+export const countWords = (text) => String(text || '').split(/\s+/).filter((w) => /[a-z0-9]/i.test(w)).length;
 export const stopSpeaking = () => window.speechSynthesis?.cancel();
 
 export function timeAgo(iso) {

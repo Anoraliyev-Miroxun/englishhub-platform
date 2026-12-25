@@ -6,7 +6,7 @@ import {
   Eye, ExternalLink, ShieldCheck, Languages, RotateCcw, Loader2, BookmarkPlus, ArrowRight,
 } from 'lucide-react';
 import { api, fileUrl } from '../../lib/api.js';
-import { useApi, speak, stopSpeaking } from '../../lib/hooks.js';
+import { useApi, speak, stopSpeaking, countWords } from '../../lib/hooks.js';
 import { useAuth } from '../../lib/auth.jsx';
 import { PageLoader, Toast, ProgressRing } from '../../components/ui.jsx';
 import { levelOf } from '../../lib/levels.js';
@@ -141,7 +141,7 @@ function VocabSection({ lesson, progress, onSubmitted, preview }) {
     try {
       const answers = { ...ans, __g: practice.map((_, i) => gaps[i] || '') };
       const r = await api(`/lessons/${lesson.id}/submit`, { method: 'POST', body: { skill: 'vocabulary', answers } });
-      setRes({ score: r.score, max: r.max, given: answers, gapCorrect: r.gapCorrect, gapAnswers: r.gapAnswers });
+      setRes({ score: r.score, max: r.max, first: r.first, given: answers, gapCorrect: r.gapCorrect, gapAnswers: r.gapAnswers });
       onSubmitted(r);
     } catch (e) { setErr(e.message); } finally { setBusy(false); }
   };
@@ -182,7 +182,7 @@ function VocabSection({ lesson, progress, onSubmitted, preview }) {
           </div>
         ) : (
           <div className="space-y-3">
-            {res && <div className="rounded-xl bg-emerald-50 p-4 font-semibold text-emerald-800">{_t("✅ Natija: {0}/{1}. ", res.score, res.max)}<button className="ml-2 underline" onClick={() => { setRes(null); setAns({}); setGaps({}); }}>{_t("Qayta urinish")}</button></div>}
+            {res && <div className="rounded-xl bg-emerald-50 p-4 font-semibold text-emerald-800">{_t("✅ Natija: {0}/{1}. ", res.score, res.max)}<button className="ml-2 underline" onClick={() => { setRes(null); setAns({}); setGaps({}); }}>{_t("Qayta urinish")}</button><div className="mt-1 text-sm font-medium">{res.first ? _t("Baho birinchi urinishdan: {0}/{1}. Bu urinish mashq hisoblanadi.", res.first.score, res.first.max) : _t("Bahoga shu birinchi natija yoziladi, qayta urinish faqat mashq uchun.")}</div></div>}
             {!res && <p className="text-sm text-slate-500">{_t("So'z tarjimasini tanlang")}</p>}
             {(!res || res.given) && vocab.map((v) => {
               const ok = res && same(res.given[v.word], v.uz);
@@ -283,7 +283,7 @@ function WritingSection({ lesson, progress, onSubmitted, preview }) {
   const [text, setText] = useState(progress?.answer?.text || '');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
-  const words = text.trim().split(/\s+/).filter(Boolean).length;
+  const words = countWords(text);
   const locked = progress?.status === 'reviewed';
   return (
     <div className="space-y-4">
@@ -299,7 +299,7 @@ function WritingSection({ lesson, progress, onSubmitted, preview }) {
           <div className="flex items-center justify-between">
             <span className={`text-sm font-semibold ${words >= W.minWords ? 'text-emerald-600' : 'text-slate-400'}`}>{_t("{0} / {1} so'z", words, W.minWords)}</span>
             {!locked && (
-              <button className="btn-primary" disabled={busy || words < Math.min(W.minWords, 10)} onClick={async () => {
+              <button className="btn-primary" disabled={busy || words < W.minWords} onClick={async () => {
                 setBusy(true); setErr('');
                 try { onSubmitted(await api(`/lessons/${lesson.id}/submit`, { method: 'POST', body: { skill: 'writing', text } })); } catch (e) { setErr(e.message); }
                 setBusy(false);

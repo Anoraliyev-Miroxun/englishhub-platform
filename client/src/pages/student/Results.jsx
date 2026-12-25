@@ -31,7 +31,7 @@ export default function Results() {
           <div key={r.id} className="flex flex-col gap-2 p-4 sm:flex-row sm:items-start">
             <div className="flex-1">
               <Link to={`/lesson/${r.lesson_id}`} className="font-semibold hover:text-brand-600">{r.lesson_title}</Link>
-              <div className="text-xs text-slate-400">{SKILL_NAMES[r.skill]} · {timeAgo(r.updated_at)}</div>
+              <div className="text-xs text-slate-400">{SKILL_NAMES[r.skill]} · {timeAgo(r.updated_at)}{r.last_percent !== null && <> · {_t("oxirgi mashq {0}%", r.last_percent)}</>}</div>
               {r.feedback && <div className="mt-2 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-900">💬 {r.feedback}</div>}
             </div>
             {r.status === 'pending' ? <Badge color="amber">{_t("Tekshiruvda")}</Badge> : <Badge color={r.score / (r.max_score || 1) >= 0.7 ? 'green' : 'red'}>{r.score}/{r.max_score}</Badge>}

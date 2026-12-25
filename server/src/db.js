@@ -133,6 +133,8 @@ CREATE TABLE IF NOT EXISTS saved_words (
 
 // Migratsiyalar (eski bazalar uchun)
 try { db.exec('ALTER TABLE progress ADD COLUMN attempts INTEGER DEFAULT 1'); } catch {}
+// Baho — birinchi urinish; qayta urinishning oxirgi natijasi (%) alohida
+try { db.exec('ALTER TABLE progress ADD COLUMN last_percent INTEGER'); } catch {}
 
 export const LEVELS = ['beginner', 'elementary', 'pre-intermediate', 'intermediate', 'pre-ielts', 'ielts'];
 

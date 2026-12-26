@@ -11,6 +11,7 @@ import Results from './pages/student/Results.jsx';
 import Words from './pages/student/Words.jsx';
 import Leaderboard from './pages/student/Leaderboard.jsx';
 import Placement from './pages/student/Placement.jsx';
+import LevelExam, { LevelExamAttempt } from './pages/student/LevelExam.jsx';
 import Chat from './pages/Chat.jsx';
 import Live from './pages/Live.jsx';
 import Materials from './pages/Materials.jsx';
@@ -69,6 +70,8 @@ export default function App() {
         <Route path="results" element={<Only roles={['student']}><Results /></Only>} />
         <Route path="words" element={<Words />} />
         <Route path="placement" element={<Placement />} />
+        <Route path="level-exam" element={<Only roles={['student']}><LevelExam /></Only>} />
+        <Route path="level-exam/:id" element={<LevelExamAttempt />} />
         <Route path="leaderboard" element={<Leaderboard />} />
         <Route path="rewards" element={<Only roles={['student']}><Rewards /></Only>} />
         <Route path="chat" element={<Chat />} />

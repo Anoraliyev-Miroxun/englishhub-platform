@@ -28,14 +28,14 @@ Rasmiyroq so'z: "He got a visa." → He ___ a visa. (obtain) = obtained
 "enough evidence" → ___ evidence (rasmiy) = sufficient
 "People believe that..." → It is ___ that... = believed
 R The art of saying it again
-In 1956 a small book for American schoolchildren listed the 850 words that every learner should know. Its author promised that with these one could "say anything". Technically he was right. The problem was that everything one said sounded the same.
+In 1930 the British linguist C. K. Ogden published a list of 850 words which, he believed, were enough for everyday communication. In a way he was right. The problem was that everything one said sounded the same.
 Good writers in English avoid repeating a noun too closely, a habit that is not shared by every language. In a scientific paper in German, for instance, repetition is considered clear and responsible. In an English essay it is usually regarded as a sign of limited vocabulary. Students who move between the two systems often receive confusing advice.
 Examiners of English therefore pay attention to paraphrase, the ability to express an idea in different words. This does not mean replacing every word with a longer one. A candidate who writes "juvenile individuals" instead of "young people" has not improved the sentence; he has only made it strange. Skilled paraphrase tends to change the structure first. "The number of visitors fell sharply" becomes "There was a sharp fall in visitor numbers". The facts are identical, but the grammar is new.
-Research on second-language writers supports this. In one study, students who were taught to change word forms improved more than those who memorised lists of synonyms. The researchers suggested that synonyms are rarely exact, whereas grammar can be trusted. Their advice was simple: move the furniture before you buy a new sofa.
-? The author of the 1956 book was a school teacher. | Not Given | True | False
+Many teachers of academic writing agree. In their experience, students who learn to change word forms improve more than those who memorise lists of synonyms. Synonyms, they say, are rarely exact, whereas grammar can be trusted. Their advice is simple: move the furniture before you buy a new sofa.
+? Ogden had once been a school teacher. | Not Given | True | False
 ? Repetition is seen negatively in German scientific writing. | False | True | Not Given
 ? "Juvenile individuals" is given as an example of good paraphrase. | False | True | Not Given
-? Learning word forms helped students more than learning synonyms. | True | False | Not Given
+? According to teachers, changing word forms helps more than memorising synonyms. | True | False | Not Given
 ? What does "move the furniture before you buy a new sofa" mean? | Change the structure before the words. | Buy better books. | Write shorter essays. | Learn more synonyms.
 L
 Tutor: Let's look at your essay, Kamola. The ideas are good, but the style changes. Here you've written "kids". Kamola: Should it be "children"? Tutor: Yes, or "young people". And here: "Tons of folks can't get jobs." Kamola: "Many individuals are unable to obtain employment"? Tutor: Excellent. What's wrong with the first sentence of your introduction? Kamola: Nothing! It's exactly the same as the question. Tutor: That's the problem. The examiner won't count those words. You need to paraphrase. Kamola: So "Some people think that zoos are cruel" becomes... "It is sometimes argued that keeping animals in zoos is cruel"? Tutor: Perfect. You changed the structure, not just the words. Kamola: How many words will I lose if I copy? Tutor: All the copied ones. In your last essay, that was twenty-six.
@@ -212,7 +212,7 @@ The ___ of car users was 60%. (percent / percentage) = percentage/proportion
 R Pies, and why experts dislike them
 The pie chart was born in 1801 in a book by the Scottish engineer William Playfair, who wanted to show how the land of the Turkish Empire was divided between Asia, Europe and Africa. Playfair, who also invented the bar chart and the line graph for economic data, led an adventurous life and died poor. His circles, on the other hand, conquered the world.
 Today they are found in school books, company reports and the IELTS exam. Statisticians, however, are not fond of them. The human eye is good at comparing lengths but bad at comparing angles. Shown two slices of 23 and 26 per cent, most people cannot say which is bigger without the numbers. Three-dimensional pies are worse still, because the slices at the front look larger than they are.
-Why, then, have they survived? One reason is that they do a single job extremely well: they show that parts belong to a whole. A reader sees at a glance that rent swallows half of a salary. Another reason may be simply that people like circles. In one survey readers judged reports containing pie charts to be easier, although they did not in fact remember more of them.
+Why, then, have they survived? One reason is that they do a single job extremely well: they show that parts belong to a whole. A reader sees at a glance that rent swallows half of a salary. Another reason may be simply that people like circles. A report with a few circles looks friendlier than a page of numbers, even if we do not remember more of it.
 The usual advice is to use a pie only when there are few categories, when they add up to a hundred per cent, and when the differences are obvious. A pie with fourteen slices, as one designer put it, is not a chart. It is an accident.
 ? Playfair became rich because of his charts. | False | True | Not Given
 ? People compare lengths better than angles. | True | False | Not Given
@@ -466,11 +466,11 @@ There are two ___ on this issue. (qarash) = views
 "Discuss both views and give your own ___." = opinion
 An introduction should be about two or ___ sentences long. = three
 R Forty minutes
-Every week tens of thousands of people around the world sit down to answer a question they have never seen before, in a language that is not their own, in forty minutes. What do they do with the first five? According to one study of test-takers, stronger writers spent longer thinking before they wrote, although they felt that they were wasting time.
+Every week tens of thousands of people around the world sit down to answer a question they have never seen before, in a language that is not their own, in forty minutes. What do they do with the first five? Teachers often notice that stronger writers spend longer thinking before they write, although they may feel that they are wasting time.
 The most common problem at this stage is not grammar. It is answering a different question. A candidate reads the words "young people" and "crime", feels relieved because he has written an essay about crime before, and begins. The task, however, asked whether parents should be punished for what their children do. Such an essay may be fluent, but the examiner has to mark it down for its response to the task.
 Another trap is the grand opening. "Since the beginning of time, humanity has been interested in shopping." Sentences like this fit any topic and therefore say nothing about any of them. Teachers sometimes encourage them because they give nervous students something to hold on to. Examiners have seen them thousands of times.
 What does a good beginning look like? It shows in one sentence that the writer has understood the topic, and in another where the essay is going. It is short. It may even be a little boring. An introduction is a door, not the house, and nobody has ever admired a door for being forty metres long.
-? Better writers began writing immediately. | False | True | Not Given
+? Stronger writers usually begin writing immediately. | False | True | Not Given
 ? Many candidates misunderstand the question. | True | False | Not Given
 ? Examiners spend forty minutes on each essay. | Not Given | True | False
 ? What is wrong with "Since the beginning of time..."? | It is too general. | It is ungrammatical. | It is too short. | It is too personal.
@@ -514,12 +514,12 @@ This ___ shows that education matters. (clear) = clearly
 P-E-E-L: Point, Explain, ___, Link. = Example
 R The sandwich and its critics
 Generations of students have been taught to build a paragraph like a sandwich. The top slice of bread is a sentence announcing the idea; the filling is explanation and example; the bottom slice connects everything back to the question. In Britain it is often called PEEL, in America TEEL or MEAL. The names change but the recipe does not.
-Does it work? For beginners, research suggests that it does. In a study of twelve-year-olds, those given a clear structure wrote longer and better organised texts than those told simply to "express themselves". Structure, it seems, frees attention for thinking.
+Does it work? For beginners, many teachers believe that it does. Twelve-year-olds who are given a clear structure, they report, write longer and better organised texts than those who are told simply to "express themselves". Structure, it seems, frees attention for thinking.
 Yet some university teachers complain that they spend the first year undoing it. Real writers, they say, do not begin every paragraph in the same way, and good arguments do not come in identical boxes. A paragraph may need two examples, or none. One professor compares the formula to the small wheels on a child's bicycle: essential at five, embarrassing at fifteen.
 Both sides probably agree on more than they admit. No one defends a paragraph with four ideas and no explanation, which is what most unplanned paragraphs turn out to be. In a timed exam, where readers have only a few minutes for each script, clarity is worth more than originality.
 The most useful question to ask, then, is not "Have I followed the recipe?" but "Can a tired stranger understand my point at the first reading?" If the answer is yes, the bread can be any shape you like.
 ? PEEL and MEAL describe basically the same structure. | True | False | Not Given
-? The twelve-year-olds with a structure wrote less. | False | True | Not Given
+? According to teachers, twelve-year-olds who are given a structure write less. | False | True | Not Given
 ? Most British universities have banned PEEL. | Not Given | True | False
 ? What does the bicycle comparison suggest? | Formulas help at first, but should be left later. | Writing is like sport. | Children write well. | Structure is always bad.
 ? What matters most in an exam, according to the writer? | clarity | originality | length | humour
@@ -563,13 +563,13 @@ Use linking words, but don't ___ them. (ortiqcha ishlatmoq) = overuse
 R How a text holds together
 Consider these sentences. "My uncle bought a red car. Red is the colour of tomatoes. Tomatoes are cheap in July. July has thirty-one days." Every sentence is linked to the one before by a repeated word, and yet the whole thing is nonsense. Now consider: "The bridge was closed. We were three hours late." There is no link at all, and any reader understands immediately.
 Linguists use examples of this kind to separate two ideas. Cohesion is the visible glue: pronouns, repeated words, connectors. Coherence is the sense that a text makes as a whole. The first can be seen on the page; the second exists largely in the reader's mind.
-Learners preparing for examinations tend to concentrate on the visible part. In one collection of student essays, words such as "moreover" and "furthermore" appeared up to ten times more often than in newspaper articles on the same subjects. The effect on readers is not what the writers hope. Heavy use of connectors was associated with lower, not higher, marks.
+Learners preparing for examinations tend to concentrate on the visible part. Words such as "moreover" and "furthermore" are therefore far more frequent in their essays than in newspaper articles. The effect on readers is not what the writers hope. The public IELTS band descriptors treat connectors that are used mechanically as a weakness, not a strength.
 Experienced writers rely on quieter tools. One of the most effective is a simple noun phrase: this problem, such changes, the same idea. It looks back and moves forward at once. Another is order. Sentences in English are easiest to follow when they begin with something the reader already knows and end with something new.
 A good test is to remove all your connectors. If the paragraph still makes sense, put back only those you miss. If it does not, no connector will save it.
 ? The first example shows that repeated words guarantee good sense. | False | True | Not Given
 ? Coherence depends partly on the reader. | True | False | Not Given
 ? Newspaper articles never use "moreover". | False | True | Not Given
-? What was found about essays with many connectors? | They got lower marks. | They got higher marks. | They were shorter. | They were easier to read.
+? How do the IELTS band descriptors treat mechanical connectors? | as a weakness | as a strength | as a spelling error | They do not mention them.
 ? What should sentences usually begin with? | known information | new information | a connector | a noun
 L
 Tutor: I've counted the linking words in your essay, Bobur. Do you want to guess? Bobur: Ten? Tutor: Twenty-three, in two hundred and sixty words. Every sentence starts with one. Bobur: I thought examiners liked them. Tutor: They like clear connections. Look: "Moreover, tourism creates jobs. Furthermore, these jobs are seasonal. In addition, workers have no money in winter." What's the real relationship here? Bobur: Well... the jobs are seasonal, SO workers have no money in winter. It's a result. Tutor: Right. "Furthermore" just means "here's another thing". Try again. Bobur: "Tourism creates jobs. However, most of these are seasonal, which leaves workers without an income in winter." Tutor: Beautiful! One connector, one "these" and one "which". Bobur: So less is more? Tutor: In this case, twenty less.
@@ -995,10 +995,10 @@ E. Today most money is neither metal nor paper. More than ninety per cent of it 
 ? Which paragraph contains a comparison between the present and the ancient past? | E | C | A | D
 ? Which paragraph contains an example of help between neighbours? | B | A | D | E
 L
-Guide: This is the money room of our museum. In the first case you can see a clay tablet. It isn't a poem or a law; it's a receipt for beer. In the second case are coins from the Silk Road. Notice the hole in the middle of the Chinese ones, which allowed people to carry them on a string. The third case is my favourite. This is a banknote from Bukhara, printed on silk in 1920. When a note got dirty, you could wash it, and some women sewed them into blankets. Visitor: How much would it be worth now? Guide: Collectors pay a few hundred dollars. The fourth case is empty, as you see. It's reserved for the last coin. Visitor: The last coin? Guide: We think that in twenty or thirty years nobody will use cash. When the last coin is made, we'd like to have it.
+Guide: This is the money room of our museum. In the first case you can see a clay tablet. It isn't a poem or a law; it's a receipt for beer. In the second case are coins from the Silk Road. Notice the hole in the middle of the Chinese ones, which allowed people to carry them on a string. The third case is my favourite. This is a banknote from Khiva, printed on silk in 1920. When a note got dirty, you could wash it, and some women sewed them into blankets. Visitor: How much would it be worth now? Guide: Collectors pay a few hundred dollars. The fourth case is empty, as you see. It's reserved for the last coin. Visitor: The last coin? Guide: We think that in twenty or thirty years nobody will use cash. When the last coin is made, we'd like to have it.
 ? What is written on the clay tablet? | a receipt | a poem | a law | a letter
 ? Why do the Chinese coins have holes? | to carry them on a string | to make them lighter | for decoration | to save metal
-? What was unusual about the Bukhara banknote? | It was made of silk. | It was round. | It had a hole. | It was very small.
+? What was unusual about the Khiva banknote? | It was made of silk. | It was round. | It had a hole. | It was very small.
 ? Why is the fourth case empty? | It's waiting for the last coin. | The object was stolen. | It's being cleaned. | It is broken.
 W 180 | Will cash disappear? Write two paragraphs: a prediction with reasons, and one possible problem. | Naqd pul yo'qoladimi? Ikki paragraf: sababli bashorat va bitta ehtimoliy muammo.
 S 90 | Talk about money. | Pul haqida gapiring. | Do you prefer cash or cards? | What was the first thing you bought with your own money? | How might we pay in thirty years?
@@ -1388,7 +1388,7 @@ R The errors that stay
 Every language leaves fingerprints. A French speaker of English says "I have twenty years"; a Russian drops the article; a Japanese speaker may struggle with "l" and "r". Teachers can often guess where an anonymous essay was written. Linguists call this "transfer": when we do not know how the new language says something, we borrow from the old one.
 Uzbek, for example, has no articles, no grammatical gender and one basic plural ending which is often left out after numbers. It is hardly surprising that learners write "five student" or "I bought car". The verb, moreover, comes at the end of the Uzbek sentence, so that a long English one can feel like walking backwards.
 Most such errors disappear with practice, but some do not. Researchers use the word "fossilised" for mistakes that remain in the speech of people who have used a language for decades. One reason is that they cause no trouble. If a waiter brings the right soup, nobody learns that a verb was wrong.
-Does correction help? Studies suggest that it does, on two conditions: it must concentrate on a few types of error at a time, and the learner must do something with it. A page covered with red ink is mostly ignored. Students who kept a short personal list of their own five most frequent mistakes, and checked for those alone, improved more than those who tried to check everything.
+Does correction help? Studies suggest that it does, on two conditions: it must concentrate on a few types of error at a time, and the learner must do something with it. A page covered with red ink is mostly ignored. In many teachers' experience, students who keep a short personal list of their own five most frequent mistakes, and check for those alone, improve more than those who try to check everything.
 There is also some consolation. Perfect grammar is not required even for a high score. What examiners look for is that errors become rare, and that they do not make the reader stop.
 ? Uzbek has two basic articles. | False | True | Not Given
 ? Errors may remain because people are understood anyway. | True | False | Not Given

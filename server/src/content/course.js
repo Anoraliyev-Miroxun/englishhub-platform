@@ -8,6 +8,7 @@ import preIntermediate from './preIntermediate.js';
 import intermediate from './intermediate.js';
 import preIelts from './preIelts.js';
 import ielts from './ielts.js';
+import { FACT_SOURCES } from './fact-sources.js';
 
 // Oldingi 8 ta darsning yangi dasturdagi o'rni
 const LEVELS = {
@@ -22,7 +23,7 @@ export const LESSONS_PER_LEVEL = 36;
 
 const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.codePointAt(0), 16777619); return h >>> 0; };
 const FIXED = [['True', 'False', 'Not Given'], ['Yes', 'No', 'Not Given'], ['True', 'False'], ['Yes', 'No']];
-function question(line) {
+export function question(line) {
   const [q, ...opts] = line.split(' | ').map((x) => x.trim());
   const right = opts[0];
   const fixed = FIXED.find((f) => f.length === opts.length && opts.every((o) => f.includes(o)));
@@ -81,7 +82,7 @@ function buildLevel(level, { file, old, at, sources }) {
     const key = `${file}-u${String(u.n).padStart(2, '0')}`;
     slots[u.n - 1] = { ...lesson({ ...u, key, sources, extra }), practice: u.practice };
   });
-  return slots.filter(Boolean);
+  return slots.filter(Boolean).map((l) => ({ ...l, facts: (FACT_SOURCES[l.key] || []).map(([title, url]) => ({ title, url })) }));
 }
 
 export const CURRICULUM = Object.fromEntries(Object.entries(LEVELS).map(([k, v]) => [k, buildLevel(k, v)]));

@@ -264,7 +264,7 @@ export function BlockPlayer({ block: b, value, onChange, result, keyBlock, readO
         {b.type === 'reading' && b.text && <div className="whitespace-pre-line rounded-2xl bg-slate-50 p-5 leading-relaxed text-slate-800">{b.text}</div>}
         {b.type === 'listening' && (
           <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-fuchsia-50 p-4">
-            {b.audioUrl ? <audio controls src={b.audioUrl} className="w-full" /> : (
+            {b.audioUrl || b.audio ? <audio controls src={b.audioUrl || b.audio} className="w-full" /> : (
               <button type="button" className="btn-primary" onClick={() => { if (playing) { stopSpeaking(); setPlaying(false); } else { setPlaying(true); speak(b.script, { lang: b.voice, onend: () => setPlaying(false) }); } }}>
                 {playing ? <Square className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />} {playing ? _t("To'xtatish") : _t("Tinglash")}
               </button>

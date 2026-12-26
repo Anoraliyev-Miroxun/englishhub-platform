@@ -26,5 +26,13 @@ for (const [level, ls] of Object.entries(CURRICULUM)) {
   }
   console.log(`${level}: ${ls.length} dars, ${seen.size} so'z, ${ls.reduce((a, l) => a + l.reading.questions.length + l.listening.questions.length, 0)} savol, ${ls.reduce((a, l) => a + l.practice.length, 0)} mashq, javob o'rni ${pos}`);
 }
+const { FACT_SOURCES } = await import('./fact-sources.js');
+const keys = new Set(Object.values(CURRICULUM).flat().map((l) => l.key));
+for (const k of Object.keys(FACT_SOURCES)) if (!keys.has(k)) say({ key: k }, "fact-sources.js da bor, lekin bunday dars yo'q");
 console.log(`Jami ${total} dars, ${all.size} xil so'z, ${bad} muammo`);
 process.exitCode = bad ? 1 : 0;
+
+// Tayyor audiosi yo'q darslar (deploy/lesson-audio)
+const { audioFor } = await import('../audio.js');
+const mute = Object.entries(CURRICULUM).flatMap(([lv, ls]) => ls.map((l, i) => [lv, i + 1, l.listening.script])).filter((x) => !audioFor(x[2]));
+console.log(mute.length ? `Audiosi yo'q: ${mute.length} ta — ${mute.slice(0, 10).map((x) => `${x[0]} ${x[1]}`).join(', ')}` : "Hamma darsning audiosi bor");

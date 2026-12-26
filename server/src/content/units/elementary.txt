@@ -367,12 +367,12 @@ She played the piano ___ the age of five. = at
 R Hear the music
 Imagine you can't hear anything. Could you play the drums? Evelyn Glennie can. She was born in Scotland in 1965. When she was a little girl, she could play the piano and she could remember every song after hearing it once. But at the age of eight she started to lose her hearing. By twelve she was almost completely deaf.
 Evelyn didn't give up. She found that she could feel music with her body. She took off her shoes, and the sound came through the floor to her feet. Some music schools didn't want a deaf student, but the Royal Academy of Music in London said yes.
-Today she is one of the most famous drummers in the world. She has about two thousand instruments at home. Many people think that deaf people live in silence, but she shows that the whole body can be an ear.
+Today she is one of the most famous percussionists in the world: she plays drums and many other instruments. She has more than three thousand of them in her collection. Many people think that deaf people live in silence, but she shows that the whole body can be an ear.
 ? What could Evelyn do as a small child? | play the piano | play the drums | dance | speak three languages
 ? What happened when she was eight? | She began to lose her hearing. | She moved to London. | She won a prize. | She bought drums.
 ? Why does she take off her shoes? | to feel the music | to be comfortable | to dance | to be quiet
 ? Where did she study? | in London | in Scotland | in Paris | at home
-? How many instruments does she have? | about 2,000 | about 200 | twelve | 1965
+? How many instruments does she have? | more than 3,000 | about 300 | twelve | 1965
 L
 Reporter: You're only eleven, Amir, and you won the national chess competition. When did you start playing? Amir: When I was four. My grandfather taught me. Reporter: Could you read at that age? Amir: No, I couldn't read or write, but I could remember all the chess moves! Reporter: Could you win against your grandfather? Amir: Not at first. I won my first game when I was six. He was surprised, and then he bought me an ice cream. Reporter: Does he still play with you? Amir: Yes, but now I buy the ice cream!
 ? How old is Amir now? | 11 | 4 | 6 | 7
@@ -1396,7 +1396,7 @@ although = garchi = Although she's young, she's wise.
 while = ... payt davomida = While I was sleeping, he left.
 suddenly = to'satdan = Suddenly the door opened.
 finally = nihoyat = Finally, the bus came.
-luckily = baxtga qarshi emas, omadga = Luckily, nobody was hurt.
+luckily = xayriyatki, baxtga = Luckily, nobody was hurt.
 unfortunately = afsuski = Unfortunately, we were late.
 in the end = oxir-oqibat = In the end, they got married.
 at last = va nihoyat = At last we saw the lights.

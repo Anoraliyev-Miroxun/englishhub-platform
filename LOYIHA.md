@@ -32,7 +32,7 @@ EnglishHub — ingliz tilini **Beginner'dan IELTS'gacha** onlayn o'rgatadigan pl
 
 - Brauzerda ham, Telegram ichida (Mini App) ham ishlaydi.
 - Sayt yozuvlari 3 tilda: o'zbek, rus, ingliz. Dars matnlari tarjima qilinmaydi.
-- 6 daraja × 36 dars = **216 dars**, 3131 ta so'z, 1821 ta savol, 1728 ta grammatika mashqi, 4 ta IELTS mock test.
+- 6 daraja × 36 dars = **216 dars**, 3131 ta so'z, 1821 ta savol, 1728 ta grammatika mashqi, 10 ta IELTS mock test (9 tasi to'liq, 1 tasi mini), 5 ta darajadan darajaga o'tish imtihoni.
 
 ## 2. Muhim havolalar
 
@@ -96,6 +96,7 @@ Sahifa kodi: `client/src/pages/`.
 | `/course` | `student/Course.jsx` | 36 ta dars ro'yxati, qaysi kuni ochilishi |
 | `/lesson/:id` | `student/LessonPage.jsx` | Dars: grammatika va so'z, Reading, Listening, Writing, Speaking. Xodimlar uchun to'g'ri javoblari bilan ko'rinadi |
 | `/tasks`, `/tasks/:id` | `student/Tasks.jsx`, `TaskPage.jsx` | O'qituvchi bergan vazifalar |
+| `/level-exam`, `/level-exam/:id` | `student/LevelExam.jsx` | Keyingi darajaga o'tish imtihoni va natijasi (natijani o'qituvchi ham ochadi) |
 | `/mock`, `/mock/:id` | `student/Mock.jsx`, `MockAttempt.jsx`, `MockExam.jsx` | IELTS mock test va natijasi |
 | `/words` | `student/Words.jsx`, `DailyWords.jsx` | Kunlik so'z takrorlash, shaxsiy lug'at, kartochkalar |
 | `/results` | `student/Results.jsx` | Natijalar va o'qituvchi izohlari |
@@ -144,6 +145,12 @@ Sahifa kodi: `client/src/pages/`.
 - Writing va Speaking'ni o'qituvchi 0–10 ball bilan baholaydi. Writing'da so'z soni to'liq bo'lishi va bir xil so'z bilan to'ldirilmasligi kerak.
 - Guruhsiz o'quvchining ishini barcha o'qituvchilar ko'radi, kim baholasa o'shaniki bo'ladi (`server/src/review.js`).
 
+**Darajadan darajaga o'tish imtihoni** (`server/src/level-exam.js`)
+- 5 ta: Beginner'dan IELTS darajasigacha. IELTS darajasining oxirida imtihon yo'q, o'rniga mock testlar.
+- Darslarning 80% i (36 tadan 29 tasi) tugasa ochiladi. 45 daqiqa, 40 savol: 16 grammatika, 12 so'z, 6 Reading, 6 Listening. Grammatika va so'zlar har safar shu daraja darslaridan tasodifiy olinadi.
+- **O'tish: 70%** (28 ta to'g'ri javob). O'ta olmasa, 1 kundan keyin boshqa savollar bilan qayta topshiradi.
+- Guruhsiz o'quvchi o'tsa, keyingi darajaga avtomatik o'tadi. Guruhdagi o'quvchini **o'qituvchi o'tkazadi**: unga xabar boradi, `/students` sahifasida natija va "o'tkazish" tugmasi chiqadi.
+
 **So'z takrorlash** (`server/src/words.js`)
 - Boshlangan dars so'zlari 1, 3, 7, 30 kun oralab so'raladi. Xato qilinsa boshidan. To'rtta bosqichdan o'tsa yodlangan hisoblanadi.
 
@@ -176,7 +183,8 @@ Har darsda: grammatika izohi (o'zbekcha), yangi so'zlar, 8 ta mashq, Reading mat
 - Dars matnlari: `server/src/content/units/*.txt`, har darajaga bitta fayl. Yozilish formati va reja: `units/PLAN.md`.
 - Eski 48 ta dars: `server/src/content/{beginner,elementary,preIntermediate,intermediate,preIelts,ielts}.js`.
 - Hammasini yig'adigan fayl: `course.js`. Tekshiruvchi: `check-course.mjs`.
-- Mock testlar: `mock.js`, `mock-extra.js`, `mock-texts.js`. Daraja testi: `placement.js`.
+- Mock testlar: `mock.js`, `mock-extra.js`, `mock-texts.js`, `mock-4-5.js`, `mock-6-7.js`, `mock-8-9.js` (yordamchi: `mock-kit.js`). O'zgarsa: `node server/src/content/check-mock.mjs` — 0 muammo bo'lishi kerak.
+- Daraja imtihonining Reading va Listening matnlari: `level-exams.txt` (har darajaga 2 variant). Kirish testi: `placement.js`.
 
 ## 8. Ma'lumotlar qayerdan olingan
 
@@ -185,18 +193,23 @@ Har darsda: grammatika izohi (o'zbekcha), yangi so'zlar, 8 ta mashq, Reading mat
 | Manba | Nima uchun ishlatilgan |
 |---|---|
 | [CEFR (Council of Europe)](https://www.coe.int/en/web/common-european-framework-reference-languages) | Darajalar A1–C1 |
-| [English Grammar Profile (Cambridge)](https://www.englishprofile.org/english-grammar-profile) | Grammatika tartibi |
-| [English Vocabulary Profile (Cambridge)](https://www.englishprofile.org/wordlists) | So'z darajasi |
+| [English Grammar Profile (Cambridge)](https://englishprofile.org/) | Grammatika tartibi |
+| [English Vocabulary Profile (Cambridge)](https://englishprofile.org/) | So'z darajasi |
 | [British Council – EAQUALS Core Inventory](https://www.teachingenglish.org.uk/) | Mavzular ketma-ketligi |
-| [Cambridge English](https://www.cambridgeenglish.org/learning-english/) | Topshiriq turlari |
+| [Cambridge English](https://www.cambridgeenglish.org/learners/) | Topshiriq turlari |
 | [IELTS.org](https://ielts.org/) | IELTS formati va baholash mezonlari |
 | [LearnEnglish](https://learnenglish.britishcouncil.org/), [BBC Learning English](https://www.bbc.co.uk/learningenglish), [Take IELTS](https://takeielts.britishcouncil.org/take-ielts/prepare) | Qo'shimcha mashq havolalari |
 
 **Mock testlar**
 - 1-test va mini test: matn, savol va audio ssenariylari original.
 - 2- va 3-test: Reading matnlari NASA, NOAA va NPS'ning ochiq matnlaridan qisqartirilgan. Writing Task 1 raqamlari [Jahon banki](https://data.worldbank.org) ma'lumoti (CC BY 4.0, manbasi ko'rsatilishi shart). Savollar original.
+- 4–9-testlar: matn, savol va audio ssenariylari original. Har Reading matni ostida faktlar manbasi bor, asosiy sana va raqamlar Wikipedia bilan solishtirilgan. Task 1 raqamlari Jahon bankidan. Listening'dagi ismlar, joylar va narxlar o'ylab topilgan.
 
 Bu ro'yxat kodda: `server/src/content/sources.js`.
+
+**Matndagi haqiqiy faktlar.** Haqiqiy odam, voqea yoki raqam haqidagi darslarda (masalan Titanik, Orol dengizi, Kiruna) "Manbalar" bo'limida o'sha mavzu bo'yicha havola bor: NASA, UNESCO, NobelPrize.org, ielts.org, ilmiy maqolalar, muzey va statistika saytlari, qolganlariga Wikipedia. Ro'yxat: `server/src/content/fact-sources.js`. Ro'yxatda yo'q darslar asosan o'ylab topilgan hikoya, namuna insho yoki imtihon maslahati. Raqamlar 2026-yil dekabr holatiga, vaqt o'tishi bilan eskirishi mumkin.
+
+**Audiolar:** 216 ta dars, daraja imtihonlari va mock testlarning Listening matni uchun audio [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) ovoz modeli (bepul, Apache 2.0) bilan oldindan yasaladi (qaysilari tayyorligi 17-bo'limda). Bu sun'iy, lekin tabiiyga yaqin ovoz: suhbatda har kimning ovozi alohida, britan va amerika talaffuzi bor. Fayllar `client/public/lesson-audio/` da, yasash yo'li `deploy/lesson-audio/README.md` da.
 
 **Tashqi xizmatlar** (hammasi bepul, kalitsiz; o'zgarib yoki to'xtab qolishi mumkin)
 
@@ -206,7 +219,7 @@ Bu ro'yxat kodda: `server/src/content/sources.js`.
 | dictionaryapi.dev | Inglizcha izohli lug'at va talaffuz |
 | meet.jit.si | Jonli video dars |
 | Telegram Bot API | Bot va Mini App (token kerak) |
-| Brauzerning o'z ovozi (Web Speech) | Darslardagi Listening. Mock testda zaxira MP3 ham bor |
+| Brauzerning o'z ovozi (Web Speech) | So'z talaffuzi, tayyor audiosi topilmagan dars, imtihon yoki mock test Listeningi |
 
 ## 9. Texnologiyalar
 
@@ -242,7 +255,7 @@ teachingPlatform/
 ├─ CLAUDE.md               AI yordamchi uchun qoidalar
 ├─ Dockerfile              konteyner yig'ish
 ├─ client/                 SAYT KO'RINISHI
-│  ├─ public/              logo, ikonka, mock-audio (MP3)
+│  ├─ public/              logo, ikonka, lesson-audio (darslar, daraja imtihonlari va mock testlar MP3 fayllari)
 │  └─ src/
 │     ├─ App.jsx           barcha manzillar va kim kira olishi
 │     ├─ pages/            sahifalar (5-bo'lim)
@@ -256,12 +269,14 @@ teachingPlatform/
 │     ├─ db.js, auth.js    baza jadvallari; kirish, rol, streak va XP
 │     ├─ schedule.js       dars kunlari
 │     ├─ words.js          so'z takrorlash
+│     ├─ audio.js          dars matniga mos tayyor MP3 ni topadi
+│     ├─ level-exam.js     daraja imtihoni savollarini tuzadi
 │     ├─ review.js         kim baholaydi, insho so'z soni
 │     ├─ telegram.js       bot va Mini App
 │     ├─ seed.js           darslarni bazaga yozadi, superadmin yaratadi
 │     ├─ routes/           API (pastdagi jadval)
 │     └─ content/          darslar va mock testlar (7-bo'lim)
-├─ deploy/                 joylash skripti, mock audio yasovchi skript
+├─ deploy/                 joylash skripti, audio yasovchi skript (lesson-audio)
 └─ design/logos/           logo variantlari
 ```
 
@@ -271,6 +286,7 @@ teachingPlatform/
 | `/api/users` | `routes/users.js` | Foydalanuvchilar, o'qituvchining o'quvchilari |
 | `/api/lessons` | `routes/lessons.js` | Kurs, dars, topshirish, uy vazifasi, baholash |
 | `/api/assignments`, `/api/plan` | `routes/assignments.js` | O'qituvchi vazifalari, guruh dasturi |
+| `/api/level-exam` | `routes/level-exam.js` | Darajadan darajaga o'tish imtihoni |
 | `/api/mock` | `routes/mock.js` | Mock testlar |
 | `/api/chat` | `routes/chat.js` | Chat |
 | `/api/tools` | `routes/translate.js` | Tarjimon, lug'at, shaxsiy so'zlar, kunlik takrorlash |
@@ -291,6 +307,7 @@ Bitta fayl: `englishhub.db`. Jadvallarni server o'zi yaratadi.
 | `progress` | O'quvchining har dars bo'limi natijasi, javobi, bahosi |
 | `assignments`, `assignment_submissions` | O'qituvchi vazifalari va topshirilgan ishlar |
 | `group_plan` | Guruh dasturidagi o'zgarishlar |
+| `level_exams` | Daraja imtihoni urinishlari: savollar, javoblar, foiz |
 | `mock_attempts` | Mock test urinishlari |
 | `saved_words`, `word_reviews` | Shaxsiy lug'at; so'z takrorlash jadvali |
 | `messages`, `room_reads` | Chat xabarlari; qayergacha o'qilgani |
@@ -371,14 +388,15 @@ Ovozli javoblar alohida turadi: `/data/uploads`.
 | Hamma hisobidan chiqib ketgan | `JWT_SECRET` o'zgargan, qayta kirish yetarli |
 | Bot javob bermayapti | `.env.production` da `TELEGRAM_BOT_TOKEN` va `PUBLIC_URL` bormi, tekshiring. Token @BotFather'da |
 | Tarjimon ishlamayapti | Tashqi bepul xizmat to'xtagan bo'lishi mumkin: `server/src/routes/translate.js` |
-| Listening ovozi chiqmayapti | Telefon brauzerida ingliz ovozi yo'q. Chrome yoki Edge'da ochish kerak |
+| Dars Listening ovozi sun'iy, bitta ovozda chiqyapti | O'sha dars matni o'zgargan yoki o'qituvchi qo'shgan dars: tayyor audiosi yo'q. `deploy/lesson-audio/README.md` bo'yicha yasang |
+| Umuman ovoz chiqmayapti | Internet va telefon ovozini tekshiring. Tayyor audiosi yo'q darslar uchun Chrome yoki Edge kerak |
 | Dars ochilmayapti | Guruh jadvalini va o'quvchi boshlagan sanani tekshiring |
 
 ## 16. Biror narsani o'zgartirish
 
 | Nimani | Qayerda |
 |---|---|
-| Dars matni, savoli, so'zi | `server/src/content/units/*.txt`, keyin `node server/src/content/check-course.mjs` bilan tekshirish |
+| Dars matni, savoli, so'zi | `server/src/content/units/*.txt`, keyin `node server/src/content/check-course.mjs` bilan tekshirish. Listening matni o'zgarsa, audiosini qayta yasash |
 | Sayt yozuvi | Tegishli sahifa fayli. Rus va inglizcha tarjimasi `client/src/lib/i18n-dict.js` |
 | Menyu | `client/src/components/Layout.jsx` |
 | Yangi sahifa | `client/src/pages/` va `client/src/App.jsx` |
@@ -389,14 +407,16 @@ Ovozli javoblar alohida turadi: `/data/uploads`.
 ## 17. Ma'lum kamchiliklar va rejalar
 
 **Kamchiliklar**
-- Darslardagi Listening telefonning sun'iy ovozida, bitta ovoz bilan o'qiladi. Ba'zi telefonlarda chiqmasligi mumkin.
+- Audiolar kompyuter ovozida, jonli diktor emas. Hammasini odam eshitib chiqmagan.
+- 2026-12-25 holatiga 216 darsdan 114 tasining audiosi tayyor (Beginner, Elementary to'liq; Pre-Intermediate deyarli to'liq). Qolgan darslar, daraja imtihonlari va yangi mock testlarda hozircha brauzer ovozi ishlaydi. Yasash: `deploy/lesson-audio/README.md`.
+- O'qituvchi qo'shgan darslarda tayyor audio yo'q, telefonning o'z ovozi o'qiydi.
 - Savollarning ko'pida "nega shu javob to'g'ri" degan izoh yo'q.
-- Daraja oxirida imtihon yo'q.
+- Daraja imtihonida Writing va Speaking yo'q: ularni o'qituvchi darslarda ko'radi.
 - Daraja testi faqat grammatika va so'zni tekshiradi.
-- Dars matnlari dastur bilan tekshirilgan, lekin o'qituvchi hammasini o'qib chiqmagan.
+- 216 dars, 10 mock test va daraja imtihonlarini sun'iy intellekt to'liq o'qib, faktlarini saytlar bilan solishtirgan (2026-12-25). O'qituvchi hammasini o'qib chiqmagan, xato qolgan bo'lishi mumkin.
 - Avtomatik zaxira nusxa yo'q.
 
-**Rejalar:** darslarga tayyor audio, daraja imtihoni va sertifikat, Writing/Speaking uchun sun'iy intellekt yordamchisi (pullik).
+**Rejalar:** daraja sertifikati, Writing/Speaking uchun sun'iy intellekt yordamchisi (pullik).
 
 ## 18. O'zgarishlar tarixi
 
@@ -404,6 +424,9 @@ Batafsili: `git log` yoki GitHub'dagi Commits.
 
 | Sana | Nima o'zgardi |
 |---|---|
+| 2026-12-25 | Darajadan darajaga o'tish imtihonlari qo'shildi. Mock testlar 4 tadan 10 taga yetdi |
+| 2026-12-25 | Hamma dars, savol va test qayta tekshirildi: noto'g'ri yoki eskirgan faktlar tuzatildi, darslarga fakt manbalari qo'shildi, ishlamaydigan havolalar almashtirildi. IELTS endi faqat kompyuterda topshirilishi yozildi |
+| 2026-12-25 | Darslarga har xil ovozda tayyor audio (hozircha 114 tasiga) va yangi pleyer |
 | 2026-12-25 | Kunlik so'z takrorlash. Baho birinchi urinishdan. Writing so'z soni qat'iy. Guruhsiz o'quvchi ishini o'qituvchilar ko'radi. Shu hujjat yozildi |
 | 2026-12-24 | 4 ta IELTS mock test. Sayt 3 tilda (uz/ru/en). Yangi dastur: 6 × 36 = 216 dars, guruh jadvali bo'yicha ochiladi. Takrorlash darslari o'rniga 36 ta yangi dars |
 | 2026-12-23 | Platforma yaratildi va serverga qo'yildi. Telegram Mini App. Yangi dizayn va logo. Uy vazifalari sahifasi. Ballarni to'lovga almashtirish. O'qituvchi vazifalari va guruh dasturi |

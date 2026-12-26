@@ -11,13 +11,13 @@ export const SOURCES = {
   egp: {
     name: 'English Grammar Profile',
     org: 'Cambridge University Press & Assessment / English Profile',
-    url: 'https://www.englishprofile.org/english-grammar-profile',
+    url: 'https://englishprofile.org/',
     use: "Grammatika mavzularining darajalar bo'yicha tartibi shu profilga moslab tuzilgan.",
   },
   evp: {
     name: 'English Vocabulary Profile',
     org: 'Cambridge University Press & Assessment / English Profile',
-    url: 'https://www.englishprofile.org/wordlists',
+    url: 'https://englishprofile.org/',
     use: "So'z darajasini (A1, A2, B1...) shu ro'yxatdan tekshirib ko'rishingiz mumkin; lug'at tanlovi shunga moslangan.",
   },
   coreInventory: {
@@ -41,7 +41,7 @@ export const SOURCES = {
   cambridge: {
     name: 'Cambridge English — A2 Key, B1 Preliminary, B2 First',
     org: 'Cambridge University Press & Assessment',
-    url: 'https://www.cambridgeenglish.org/learning-english/',
+    url: 'https://www.cambridgeenglish.org/learners/',
     use: "Topshiriq turlari Cambridge imtihonlari formatiga yaqinlashtirilgan; bepul namunaviy mashqlar.",
   },
   ieltsOfficial: {

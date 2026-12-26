@@ -5,6 +5,7 @@ import { Lock, CheckCircle2, PlayCircle, Clock, BookOpen, ClipboardList } from '
 import { useAuth } from '../../lib/auth.jsx';
 import { useApi } from '../../lib/hooks.js';
 import { levelOf, LEVELS } from '../../lib/levels.js';
+import { LevelExamCard } from './LevelExam.jsx';
 import { PageLoader, PageHeader, Badge } from '../../components/ui.jsx';
 
 export default function Course() {
@@ -31,6 +32,8 @@ export default function Course() {
           ))}
         </div>
       </div>
+
+      <LevelExamCard />
 
       <div className="relative space-y-3 before:absolute before:bottom-6 before:left-[2.1rem] before:top-6 before:w-0.5 before:bg-slate-200 sm:before:left-[2.35rem]">
         {c.lessons.map((l) => {

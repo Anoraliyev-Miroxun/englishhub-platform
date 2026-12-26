@@ -83,7 +83,7 @@ function Result({ d, staff, reload }) {
         <div key={i} className="mb-8 space-y-5">
           <h2 className="text-lg font-extrabold">{tab === 'reading' ? `Passage ${i + 1}` : p.title}</h2>
           <details className="card p-5"><summary className="cursor-pointer font-bold">{tab === 'reading' ? _t("Matn: {0}", p.title) : _t("Audio va uning matni")}</summary>
-            <div className="mt-4">{tab === 'reading' ? <Passage p={p} /> : <><audio controls preload="none" src={p.file} className="mb-4 w-full" /><div className="space-y-2 text-sm leading-6">{p.script.map(([w, t], k) => <p key={k}><b className="mr-1.5 text-slate-500">{{ N: 'Narrator', F: 'Woman', F2: 'Woman', M: 'Man', M2: 'Man' }[w]}:</b>{t}</p>)}</div></>}</div>
+            <div className="mt-4">{tab === 'reading' ? <Passage p={p} /> : <>{p.file && <audio controls preload="none" src={p.file} className="mb-4 w-full" />}<div className="space-y-2 text-sm leading-6">{p.script.map(([w, t], k) => <p key={k}><b className="mr-1.5 text-slate-500">{{ N: 'Narrator', F: 'Woman', F2: 'Woman', M: 'Man', M2: 'Man' }[w]}:</b>{t}</p>)}</div></>}</div>
           </details>
           {p.groups.map((g) => <QuestionGroup key={g.from} g={g} value={d.answers[tab] || {}} review={{ right: d.result[tab].right, key: d.key[tab] }} />)}
         </div>

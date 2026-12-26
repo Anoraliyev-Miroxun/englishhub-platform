@@ -6,6 +6,7 @@ import { db, LEVELS, parseLesson, UPLOAD_DIR } from '../db.js';
 import { requireAuth, requireRole, touchActivity, today } from '../auth.js';
 import { planFor, norm } from './assignments.js';
 import { lessonDates } from '../schedule.js';
+import { audioFor } from '../audio.js';
 import { canReview, reviewWhere, notifyReviewers, checkEssay } from '../review.js';
 
 const r = Router();
@@ -24,7 +25,7 @@ const upload = multer({
 
 // Grammatika mashqi: "/" — bir nechta to'g'ri variant, qisqa va to'liq shakl teng (isn't = is not)
 const full = (s) => norm(s).replace(/\bwon't\b/g, 'will not').replace(/\bcan't\b|\bcan not\b/g, 'cannot').replace(/n't\b/g, ' not').replace(/'re\b/g, ' are').replace(/'ll\b/g, ' will').replace(/'ve\b/g, ' have').replace(/\bi'm\b/g, 'i am');
-const gapOk = (given, a) => !!norm(given) && a.split('/').some((x) => full(x) === full(given));
+export const gapOk = (given, a) => !!norm(given) && a.split('/').some((x) => full(x) === full(given));
 
 /** Javoblarni yashirib, o'quvchiga xavfsiz ko'rinish */
 function stripAnswers(lesson) {
@@ -39,7 +40,7 @@ function progressFor(userId, lessonId) {
   return map;
 }
 
-function courseFor(user) {
+export function courseFor(user) {
   const lessons = db.prepare('SELECT id, level, order_no, title, topic, data FROM lessons WHERE level = ? ORDER BY order_no, id').all(user.level || 'beginner');
   // Guruhning har dars kunida (odatda haftada 3 marta) bitta yangi dars ochiladi
   const schedule = user.group_id ? db.prepare('SELECT schedule FROM groups WHERE id = ?').get(user.group_id)?.schedule : '';
@@ -94,6 +95,7 @@ r.get('/:id', (req, res) => {
   const row = db.prepare('SELECT * FROM lessons WHERE id = ?').get(req.params.id);
   if (!row) return res.status(404).json({ error: 'Dars topilmadi' });
   const lesson = parseLesson(row);
+  if (lesson.listening) lesson.listening.audio = audioFor(lesson.listening.script);
   if (req.user.role !== 'student') return res.json({ ...lesson, progress: {} });
   if (lesson.level !== req.user.level) return res.status(403).json({ error: 'Bu dars sizning darajangizga tegishli emas' });
   const course = courseFor(req.user);
@@ -311,6 +313,7 @@ function validateLesson(b) {
 
 function lessonData(b) {
   const { level, order_no, title, topic, id, progress, is_custom, created_by, created_at, ...data } = b;
+  if (data.listening) delete data.listening.audio; // har safar matndan topiladi
   return data;
 }
 

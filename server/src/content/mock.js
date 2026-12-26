@@ -9,6 +9,9 @@
 // Audio satri: [ovoz, matn]; ovozlar: N (diktor), F, M, F2, M2
 
 import { full2, full3 } from './mock-extra.js';
+import { full4, full5 } from './mock-4-5.js';
+import { full6, full7 } from './mock-6-7.js';
+import { full8, full9 } from './mock-8-9.js';
 
 const full = {
   id: 'academic-1',
@@ -458,5 +461,5 @@ function build(t) {
   return { ...out, key, counts: { listening: Object.keys(key.listening).length, reading: Object.keys(key.reading).length } };
 }
 
-export const MOCK_TESTS = [build(full), build(full2), build(full3), build(mini)];
+export const MOCK_TESTS = [build(full), build(full2), build(full3), build(full4), build(full5), build(full6), build(full7), build(full8), build(full9), build(mini)];
 export const mockById = (id) => MOCK_TESTS.find((t) => t.id === id);

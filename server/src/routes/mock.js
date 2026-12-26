@@ -6,6 +6,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { db, UPLOAD_DIR } from '../db.js';
+import { audioFor } from '../audio.js';
 import { requireAuth, requireRole, touchActivity } from '../auth.js';
 import { MOCK_TESTS, mockById } from '../content/mock.js';
 
@@ -118,17 +119,23 @@ function settle(a, t, req) {
   return a;
 }
 
-const examPart = ({ audio, ...p }, i, sec, testId) => (sec === 'listening' ? { ...p, script: audio, file: `/mock-audio/${testId}-${i + 1}.mp3` } : p);
+// Tabiiy ovozli audio yasalguncha eski testlarning zaxira fayllari
+const OLD_AUDIO = ['academic-1', 'academic-2', 'academic-3', 'mini-1'];
+const examPart = ({ audio, ...p }, i, testId, sec, done) => {
+  if (sec !== 'listening') return p;
+  const ready = audioFor(JSON.stringify(audio)); // tabiiy ovozli tayyor fayl bo'lsa, faqat o'sha ishlatiladi
+  return ready ? { ...p, file: ready, ready: true, script: done ? audio : undefined } : { ...p, script: audio, file: OLD_AUDIO.includes(testId) ? `/mock-audio/${testId}-${i + 1}.mp3` : null };
+};
 
 function view(a, t) {
   const base = { id: a.id, test_id: a.test_id, title: t.title, kind: t.kind, minutes: t.minutes, sections: a.sections, cur: a.cur, status: a.status, created_at: a.created_at, finished_at: a.finished_at };
   if (a.status === 'in_progress') {
     const sec = a.sections[a.cur];
     const d = deadline(a, t);
-    return { ...base, section: sec, started: !!d, remaining: d ? Math.max(0, d - Date.now()) : null, answers: a.answers[sec] || {}, content: d ? t[sec].map((p, i) => examPart(p, i, sec, t.id)) : null, parts: t[sec].length, count: t.counts[sec] };
+    return { ...base, section: sec, started: !!d, remaining: d ? Math.max(0, d - Date.now()) : null, answers: a.answers[sec] || {}, content: d ? t[sec].map((p, i) => examPart(p, i, t.id, sec)) : null, parts: t[sec].length, count: t.counts[sec] };
   }
   const content = {}; const key = {};
-  a.sections.forEach((s) => { content[s] = t[s].map((p, i) => examPart(p, i, s, t.id)); if (t.key[s]) key[s] = t.key[s]; });
+  a.sections.forEach((s) => { content[s] = t[s].map((p, i) => examPart(p, i, t.id, s, true)); if (t.key[s]) key[s] = t.key[s]; });
   return { ...base, overall: a.overall, feedback: a.feedback, result: a.result, answers: a.answers, content, key };
 }
 

@@ -1,3 +1,4 @@
+import { audioFor } from '../audio.js';
 // O'qituvchi vazifalari (shablonlar asosida) va guruhning kunlik dasturini boshqarish.
 import { checkEssay } from '../review.js';
 import { lessonDates } from '../schedule.js';
@@ -118,7 +119,7 @@ function seeded(arr, seed) {
 }
 function stripBlock(b, seed) {
   const base = { id: b.id, type: b.type, title: b.title || '', instructions: b.instructions || '', max: maxOf(b) };
-  if (QUESTION_BLOCKS.has(b.type)) return { ...base, text: b.text, script: b.type === 'listening' ? b.script : undefined, audioUrl: b.audioUrl, voice: b.voice, questions: b.questions.map(({ q, options }) => ({ q, options })) };
+  if (QUESTION_BLOCKS.has(b.type)) return { ...base, text: b.text, script: b.type === 'listening' ? b.script : undefined, audioUrl: b.audioUrl, audio: b.type === 'listening' && !b.audioUrl ? audioFor(b.script) : undefined, voice: b.voice, questions: b.questions.map(({ q, options }) => ({ q, options })) };
   if (b.type === 'truefalse') return { ...base, items: b.items.map(({ s }) => ({ s })) };
   if (b.type === 'gapfill') return { ...base, parts: String(b.text).split(GAP_RE).map((t, i) => (i % 2 ? { gap: true } : { t })) };
   if (b.type === 'matching') return { ...base, lefts: b.pairs.map((p) => p.left), rights: seeded(b.pairs.map((p) => p.right), seed) };

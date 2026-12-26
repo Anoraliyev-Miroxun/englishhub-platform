@@ -107,7 +107,8 @@ export default function StudentHome() {
             <div className="card p-8 text-center">
               <div className="text-4xl">🎉</div>
               <div className="mt-2 text-xl font-bold">{_t("Ochilgan barcha darslar tugatildi!")}</div>
-              <p className="mt-1 text-slate-500">{c.nextDate ? _t("Keyingi dars {0} kuni ochiladi. Hozircha lug'atingizni takrorlang.", dayMonth(new Date(c.nextDate + 'T12:00:00'))) : _t("Siz bu darajani tugatdingiz! O'qituvchingiz sizni keyingi darajaga o'tkazadi.")}</p>
+              <p className="mt-1 text-slate-500">{c.nextDate ? _t("Keyingi dars {0} kuni ochiladi. Hozircha lug'atingizni takrorlang.", dayMonth(new Date(c.nextDate + 'T12:00:00'))) : _t("Siz bu darajadagi hamma darslarni tugatdingiz. Endi keyingi darajaga o'tish imtihonini topshiring.")}</p>
+              {!c.nextDate && <Link to="/level-exam" className="btn-primary mr-2 mt-4">{_t("Daraja imtihoni")}</Link>}
               <Link to="/words" className="btn-outline mt-4">{_t("Lug'atni takrorlash")}</Link>
             </div>
           )}

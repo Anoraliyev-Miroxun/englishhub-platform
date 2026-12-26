@@ -11,12 +11,12 @@ const DEFAULT_MATERIALS = [
   ['LearnEnglish — Grammar (A1–C1)', null, 'grammar', 'https://learnenglish.britishcouncil.org/grammar', "Darajalar bo'yicha grammatika tushuntirishlari va mashqlar.", 'British Council'],
   ['LearnEnglish — Listening practice', null, 'listening', 'https://learnenglish.britishcouncil.org/skills/listening', "A1 dan C1 gacha tinglash mashqlari, transkriptlari bilan.", 'British Council'],
   ['BBC Learning English', null, 'general', 'https://www.bbc.co.uk/learningenglish', "6 Minute English, talaffuz va yangiliklar orqali til o'rganish.", 'BBC'],
-  ['English Vocabulary Profile', null, 'vocabulary', 'https://www.englishprofile.org/wordlists', "Har bir so'z qaysi CEFR darajasiga tegishli ekanini tekshirish uchun.", 'Cambridge University Press & Assessment'],
+  ['English Vocabulary Profile', null, 'vocabulary', 'https://englishprofile.org/', "Har bir so'z qaysi CEFR darajasiga tegishli ekanini tekshirish uchun.", 'Cambridge University Press & Assessment'],
   ['Cambridge A2 Key — sample papers', 'elementary', 'exam', 'https://www.cambridgeenglish.org/exams-and-tests/key/preparation/', 'Rasmiy namunaviy testlar.', 'Cambridge University Press & Assessment'],
   ['Cambridge B1 Preliminary — sample papers', 'pre-intermediate', 'exam', 'https://www.cambridgeenglish.org/exams-and-tests/preliminary/preparation/', 'Rasmiy namunaviy testlar.', 'Cambridge University Press & Assessment'],
   ['Cambridge B2 First — sample papers', 'intermediate', 'exam', 'https://www.cambridgeenglish.org/exams-and-tests/first/preparation/', 'Rasmiy namunaviy testlar.', 'Cambridge University Press & Assessment'],
   ['IELTS — free practice tests', 'pre-ielts', 'exam', 'https://takeielts.britishcouncil.org/take-ielts/prepare/free-ielts-english-practice-tests', 'Rasmiy bepul IELTS mashq testlari.', 'British Council'],
-  ['IELTS — official band descriptors', 'ielts', 'exam', 'https://ielts.org/researchers/our-research/ielts-scoring-in-detail', 'Writing va Speaking baholash mezonlari.', 'IELTS (British Council, IDP, Cambridge)'],
+  ['IELTS — official band descriptors', 'ielts', 'exam', 'https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail', 'Writing va Speaking baholash mezonlari.', 'IELTS (British Council, IDP, Cambridge)'],
 ];
 
 /** Savol variantlari tartibi o'zgarsa, saqlangan javob raqamlarini yangi tartibga o'tkazadi */
@@ -65,6 +65,10 @@ export function ensureSeed() {
     const ins = db.prepare('INSERT INTO materials (title, level, skill, url, description, source) VALUES (?,?,?,?,?,?)');
     DEFAULT_MATERIALS.forEach((m) => ins.run(...m));
   }
+  // Manzili o'zgargan rasmiy sahifalar: bazadagi eski havolalarni yangilash
+  const moved = db.prepare('UPDATE materials SET url = ? WHERE url = ?');
+  moved.run('https://englishprofile.org/', 'https://www.englishprofile.org/wordlists');
+  moved.run('https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail', 'https://ielts.org/researchers/our-research/ielts-scoring-in-detail');
 
   if (!db.prepare("SELECT 1 FROM users WHERE role = 'superadmin'").get()) {
     const username = (process.env.SUPERADMIN_USERNAME || 'superadmin').toLowerCase();

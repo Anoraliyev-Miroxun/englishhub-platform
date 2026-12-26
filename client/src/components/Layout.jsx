@@ -215,7 +215,7 @@ export default function Layout() {
           })}
         </div>
       </nav>
-      {!loc.pathname.startsWith('/translator') && !loc.pathname.startsWith('/chat') && !loc.pathname.startsWith('/mock/') && !/^\/assignments\/(new|\d+\/edit)/.test(loc.pathname) && <TranslatorWidget />}
+      {!loc.pathname.startsWith('/translator') && !loc.pathname.startsWith('/chat') && !loc.pathname.startsWith('/mock/') && !loc.pathname.startsWith('/level-exam/') && !/^\/assignments\/(new|\d+\/edit)/.test(loc.pathname) && <TranslatorWidget />}
       <Toast message={toast} onClose={() => setToast('')} />
     </div>
   );

@@ -23,6 +23,7 @@ import translateRoutes from './routes/translate.js';
 import { startBot } from './telegram.js';
 import rewardsRoutes from './routes/rewards.js';
 import mockRoutes from './routes/mock.js';
+import levelExamRoutes from './routes/level-exam.js';
 import { assignments as assignmentRoutes, plan as planRoutes } from './routes/assignments.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -49,6 +50,7 @@ app.use('/api/rewards', rewardsRoutes);
 app.use('/api/assignments', assignmentRoutes);
 app.use('/api/plan', planRoutes);
 app.use('/api/mock', mockRoutes);
+app.use('/api/level-exam', levelExamRoutes);
 app.use('/api', schoolRoutes);
 
 // Ovozli javoblar — faqat egasi, uning o'qituvchisi va adminlar uchun

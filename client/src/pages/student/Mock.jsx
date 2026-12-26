@@ -1,4 +1,4 @@
-import { _t, _s } from '../../lib/i18n.js';
+import { _t } from '../../lib/i18n.js';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Award, Clock, Play, ChevronRight, Hourglass, ExternalLink } from 'lucide-react';
@@ -46,31 +46,30 @@ export default function Mock() {
           <span className="btn-primary shrink-0">{_t("Davom etish")}</span>
         </Link>
       )}
-      <div className="space-y-5">
+      <p className="mb-3 text-sm text-slate-500">{_t("To'liq testni boshlang yoki bitta bo'limni tanlang.")}</p>
+      <div className="grid gap-3 md:grid-cols-2">
         {data.tests.map((t) => {
           const total = ORDER.reduce((x, s) => x + t.minutes[s], 0);
+          const mine = past.filter((a) => a.test_id === t.id);
+          const top = Math.max(...mine.map((a) => a.overall ?? -1));
           return (
-            <div key={t.id} className="card overflow-hidden">
-              <div className={`p-5 text-white sm:p-7 ${t.kind === 'full' ? 'bg-gradient-to-br from-brand-700 to-violet-600' : 'bg-gradient-to-br from-sky-600 to-cyan-600'}`}>
-                <div className="flex flex-wrap items-center gap-2 text-sm font-semibold text-white/85"><Clock className="h-4 w-4" />{_t(" {0}{1} daqiqa", Math.floor(total / 60) > 0 && _t("{0} soat ", Math.floor(total / 60)), total % 60)}</div>
-                <h2 className="mt-1 text-2xl font-extrabold">{t.title}</h2>
-                <p className="mt-1 max-w-xl text-white/90">{_s(t.desc)}</p>
-                <button disabled={busy || !!open} onClick={() => start(t.id, ORDER)} className="btn mt-4 bg-white px-5 py-3 text-brand-700 hover:bg-white/90"><Play className="h-4 w-4" />{_t(" To'liq testni boshlash")}</button>
-              </div>
-              <div className="p-4 sm:p-5">
-                <div className="mb-3 text-sm font-semibold text-slate-500">{_t("Yoki bitta bo'limni ishlang")}</div>
-                <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                  {ORDER.map((s) => {
-                    const S = SECTIONS[s];
-                    return (
-                      <button key={s} disabled={busy || !!open} onClick={() => start(t.id, [s])} className="rounded-2xl border border-slate-200 p-3.5 text-left transition hover:border-brand-200 hover:shadow-md disabled:opacity-50">
-                        <span className={`mb-2 flex h-9 w-9 items-center justify-center rounded-xl ${S.soft}`}><S.icon className="h-5 w-5" /></span>
-                        <span className="block font-bold">{S.label}</span>
-                        <span className="text-xs text-slate-500">{_t("{0} · {1} daq", t.counts[s] ? _t("{0} savol", t.counts[s]) : _t("{0} qism", t[s]), t.minutes[s])}</span>
-                      </button>
-                    );
-                  })}
+            <div key={t.id} className="card flex flex-col gap-3 p-4">
+              <div className="flex items-start gap-3">
+                <div className="min-w-0 flex-1">
+                  <h2 className="font-extrabold">{t.title.replace('IELTS ', '')}</h2>
+                  <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-500"><span className="whitespace-nowrap"><Clock className="mr-1 inline h-3.5 w-3.5 align-[-2px]" />{_t(" {0}{1} daqiqa", Math.floor(total / 60) > 0 && _t("{0} soat ", Math.floor(total / 60)), total % 60)}</span>{mine.length > 0 && <Badge color="green">{top >= 0 ? fmtBand(top) : _t("ishlangan")}</Badge>}</div>
                 </div>
+                <button disabled={busy || !!open} onClick={() => start(t.id, ORDER)} className="btn-primary shrink-0 px-4 py-2 text-sm"><Play className="h-4 w-4" />{_t("Boshlash")}</button>
+              </div>
+              <div className="grid grid-cols-4 gap-1.5">
+                {ORDER.map((s) => {
+                  const S = SECTIONS[s];
+                  return (
+                    <button key={s} disabled={busy || !!open} title={_t("{0} daqiqa", t.minutes[s])} onClick={() => start(t.id, [s])} className="flex flex-col items-center gap-1 rounded-xl border border-slate-200 px-1 py-2 text-xs font-semibold transition hover:border-brand-200 hover:shadow-sm disabled:opacity-50">
+                      <span className={`flex h-7 w-7 items-center justify-center rounded-lg ${S.soft}`}><S.icon className="h-4 w-4" /></span>{S.label}
+                    </button>
+                  );
+                })}
               </div>
             </div>
           );

@@ -3,6 +3,8 @@ import bcrypt from 'bcryptjs';
 import { db, LEVELS } from '../db.js';
 import { requireAuth, requireRole, publicUser, ROLE_RANK, today } from '../auth.js';
 
+import { lastExam } from '../level-exam.js';
+
 const r = Router();
 r.use(requireAuth);
 
@@ -50,7 +52,7 @@ r.get('/my-students', requireRole('teacher', 'admin', 'superadmin'), (req, res) 
           )
           .all(req.user.id)
       : db.prepare(`SELECT u.*, g.name AS group_name FROM users u LEFT JOIN groups g ON g.id = u.group_id WHERE u.role = 'student' ORDER BY u.name`).all();
-  res.json(rows.map((u) => ({ ...publicUser(u), stats: studentStats(u.id) })));
+  res.json(rows.map((u) => ({ ...publicUser(u), stats: studentStats(u.id), exam: lastExam(u.id, u.level) })));
 });
 
 r.get('/:id', (req, res) => {
@@ -67,7 +69,7 @@ r.get('/:id', (req, res) => {
        WHERE p.user_id = ? ORDER BY p.updated_at DESC LIMIT 30`,
     )
     .all(u.id);
-  res.json({ ...publicUser(u), stats: studentStats(u.id), recent });
+  res.json({ ...publicUser(u), stats: studentStats(u.id), exam: lastExam(u.id, u.level), recent });
 });
 
 // ===== Yaratish / tahrirlash =====

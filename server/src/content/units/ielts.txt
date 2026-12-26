@@ -202,7 +202,7 @@ E. Critics have accompanied it from the beginning. An exam, they say, rewards th
 ? The author of the comic novel later became a minister. | Not Given | True | False
 ? What is the writer's view of exams? | imperfect but hard to replace | completely unfair | perfect | out of date
 L
-Presenter: Welcome to the information session. My name's Grace Holloway, and I run the test centre. The test will take place on Saturday the fourteenth. Some of you received an email saying the thirteenth; please ignore it. Doors open at a quarter to eight, and nobody will be admitted after half past eight. You must bring the passport you registered with. A driving licence is not acceptable, and nor is a photocopy. Water is allowed in a clear bottle with no label. Pens will be provided if you're taking the test on paper. Now, the speaking test. For most of you it'll be in the afternoon of the same day, but for candidates whose surname begins with S to Z, it'll be on Sunday morning, in room twelve. Results will be online after thirteen days for paper, and about five for computer. And one last piece of advice from me: eat breakfast. Nobody has ever got a band nine on an empty stomach. Well, not at this centre.
+Presenter: Welcome to the information session. My name's Grace Holloway, and I run the test centre. The test will take place on Saturday the fourteenth. Some of you received an email saying the thirteenth; please ignore it. Doors open at a quarter to eight, and nobody will be admitted after half past eight. You must bring the passport you registered with. A driving licence is not acceptable, and nor is a photocopy. Water is allowed in a clear bottle with no label. Pens will be provided if you've chosen to do the writing part on paper. Now, the speaking test. For most of you it'll be in the afternoon of the same day, but for candidates whose surname begins with S to Z, it'll be on Sunday morning, in room twelve. Results will be online in about five days. And one last piece of advice from me: eat breakfast. Nobody has ever got a band nine on an empty stomach. Well, not at this centre.
 ? When is the test? | Saturday 14th | Saturday 13th | Sunday 14th | Friday 13th
 ? When is the latest time to enter? | 8:30 | 7:45 | 8:15 | 9:00
 ? What identification is accepted? | the passport used for registration | a driving licence | a photocopy | a student card
@@ -510,11 +510,11 @@ Whether this is positive ___ on the individual. (depend) = depends
 Japan has an ageing ___. = population
 There are ___ main reasons for this trend. (2 ta) = two/2
 R A table for one
-In Stockholm more than half of all households consist of one person. In the United States the share has risen from about thirteen per cent in 1960 to nearly thirty today, and in South Korea it has passed a third. Never before in history have so many people gone to bed in an otherwise empty home.
+In Sweden more than four households in ten consist of one person. In the United States the share has risen from about thirteen per cent in 1960 to nearly thirty today, and in South Korea it has passed a third. Never before in history have so many people gone to bed in an otherwise empty home.
 The first explanation is simply that they can afford to. The sociologist Eric Klinenberg, who interviewed hundreds of people who live alone, contends that most human beings have always valued privacy, but that only modern wages, pensions and lifts have made it possible. The richer a society becomes, and the better its welfare system, the more its members spread out. Women who earn their own living are no longer obliged to stay in an unhappy marriage; the old, who are healthier than their parents were, prefer their own kitchen to a room at their daughter's.
 Is it to be regretted? Newspapers speak of an epidemic of loneliness, and there is solid evidence that isolation is as harmful as smoking. Yet living alone and being lonely are not the same thing. Klinenberg found that people on their own were more likely than married couples to eat out, take evening classes and see friends. Loneliness, he adds, can be extreme inside a marriage.
 The danger lies elsewhere. During the heatwave of July 1995 more than seven hundred people died in Chicago. Many of them were old, poor and alone, behind windows they were afraid to open. A few streets away, in an equally poor district with busy pavements and corner shops, far fewer died. What protected people, it seems, was not a companion on the sofa but somebody outside who would notice if the curtains stayed closed.
-? In Stockholm the majority of households have one person. | True | False | Not Given
+? Over a third of Swedish households consist of one person. | True | False | Not Given
 ? Klinenberg believes that living alone is a result of poverty. | False | True | Not Given
 ? Klinenberg lives alone himself. | Not Given | True | False
 ? What did he find about people who live alone? | They are often more socially active. | They are always lonely. | They eat badly. | They want to marry.
@@ -746,7 +746,7 @@ E The first thing that comes to mind is... | Up until then I'd always assumed th
 V
 come to mind = xayolga kelmoq = One example comes to mind.
 dawn on = birdan anglab yetmoq = It dawned on me that I was wrong.
-in hindsight view = keyin o'ylab qaraganda = In hindsight view, it was a gift.
+with the benefit of hindsight = keyin o'ylab qaraganda = With the benefit of hindsight, it was a gift.
 open-minded = ochiq fikrli = She's very open-minded.
 stubborn = qaysar = I was too stubborn to listen.
 eye-opener = ko'zni ochgan voqea = The trip was an eye-opener.
@@ -772,7 +772,7 @@ R The man who changed his mind
 In 1957 the American psychologist Leon Festinger published his theory of "cognitive dissonance". He had become interested in what happens to people when facts collide with beliefs. His most famous material came from a small religious group near Chicago whose leader had announced that the world would end in a flood on 21 December 1954. Festinger's students joined it secretly.
 Midnight came and went. The logical response would have been to admit the mistake. Instead, after some hours of silence, the leader received a new message: the group's faith had been so strong that the earth had been saved. Its members, who had previously avoided journalists, now telephoned them. Being wrong, it seemed, had made them more certain.
 We smile, but the pattern is familiar. Having paid too much for a car, we discover its hidden qualities. Having argued for something at dinner, we read only the articles that agree with us. To change one's mind is painful, partly because we feel that our beliefs are what we are.
-And yet it happens. When Freeman Dyson, a celebrated physicist, was asked near the end of his life about scientific errors, he answered cheerfully that he had enjoyed being proved wrong, since it meant that he had learned something. Researchers have found that people are more willing to reconsider when they are first asked to explain, step by step, how a policy or a machine actually works. In trying to do so they notice, without being told, how little they know.
+And yet it happens. When the psychologist Daniel Kahneman, a Nobel Prize winner, heard in a lecture that something he had long believed was mistaken, he was visibly delighted. To be proved wrong, he explained, was to have learned something. Researchers have found that people are more willing to reconsider when they are first asked to explain, step by step, how a policy or a machine actually works. In trying to do so they notice, without being told, how little they know.
 There may be a lesson in that for anyone who hopes to persuade. Facts thrown like stones make people close the windows. A question, asked with real curiosity, may bring them to the door.
 ? Festinger predicted that the world would end. | False | True | Not Given
 ? After the prophecy failed, the group sought publicity. | True | False | Not Given
@@ -865,7 +865,7 @@ We must address the ___ causes of crime. = root/underlying
 Many offenders ___ within two years. (qayta jinoyat qiladi) = reoffend
 Harsh punishment does little to ___ crime. (reduce) = reduce
 R A prison with a view
-A. On the Norwegian island of Bastøy men convicted of serious crimes, including murder, live in small wooden houses, look after sheep and chop their own firewood. There are no high walls. The governor used to be a psychologist. In summer the prisoners swim.
+A. On the Norwegian island of Bastøy men convicted of serious crimes, including murder, live in small wooden houses, look after sheep and chop their own firewood. There are no high walls. A former governor was a psychologist by training. In summer the prisoners swim.
 B. To many foreign visitors this looks like a holiday camp, and a scandal. Norwegians tend to answer with a number. About one in five people released from the country's prisons is convicted again within two years. In parts of the English-speaking world the figure is closer to one in two.
 C. The principle behind Bastøy is known as normality. According to Norwegian law the punishment is the loss of liberty and nothing else. Prisoners keep the right to vote, to study and to see a doctor. Almost all of them, it is argued, will one day be somebody's neighbour. The question is what kind of neighbour one would prefer.
 D. Comparisons need caution, however. Countries count reoffending in different ways, and Norway imprisons many people for minor offences such as dangerous driving, who might be unlikely to reoffend wherever they served their sentence. It is rich, relatively equal and small. A Norwegian guard trains for two years or more, in some American states for a few weeks. A place on Bastøy is said to be cheaper than one in an ordinary prison, but the system as a whole is among the most expensive in the world.
@@ -923,7 +923,7 @@ The city now faces a second decline. Since it was uncovered, salt rising from th
 ? Most researchers now believe the main cause was a lack of ___. | rain | bricks | leaders | trade
 ? Today the ruins are being damaged by ___. | salt | tourists | rain | wind
 L
-Lecturer: I'd like to tell you today about a city that drowned, or rather, was drowned. Old Moynaq is famous, but fewer people know of the villages that lie beneath the Tuyamuyun reservoir. When the dam was built in the 1970s, eleven villages were evacuated. People were given six weeks. What did they take? We interviewed forty-two of the former inhabitants, who are now mostly in their seventies. Almost all of them mentioned doors. Wood is scarce in that region, so families had carried their front doors with them. Many are still in use. The second thing they mentioned was graves. They could not move those. Some told us that every spring, when the water is low, they go in boats and drop bread above the place. Now, what does this tell us? Economists had calculated compensation for houses, land and trees. Nobody had thought to ask about doors, or bread. My argument is that such things are not decoration. They're how people remain the same people when everything else has changed.
+Lecturer: I'd like to tell you today about some villages that drowned, or rather, were drowned. Everybody has heard of the towns that lost their sea, but fewer people know of the villages that lie beneath our reservoirs. This is the story of one valley. When the dam was built in the 1970s, eleven villages were evacuated. People were given six weeks. What did they take? We interviewed forty-two of the former inhabitants, who are now mostly in their seventies. Almost all of them mentioned doors. Wood is scarce in that region, so families had carried their front doors with them. Many are still in use. The second thing they mentioned was graves. They could not move those. Some told us that every spring, when the water is low, they go in boats and drop bread above the place. Now, what does this tell us? Economists had calculated compensation for houses, land and trees. Nobody had thought to ask about doors, or bread. My argument is that such things are not decoration. They're how people remain the same people when everything else has changed.
 ? How many villages were evacuated? | 11 | 42 | 70 | 6
 ? What did families take with them? | front doors | furniture | trees | bread
 ? What do some former inhabitants do every spring? | go out in boats | rebuild houses | plant trees | meet economists
@@ -984,7 +984,7 @@ V
 inversion = inversiya = Inversion adds emphasis.
 hardly ... when = endigina ... edi, ... = Hardly had I sat down when the phone rang.
 no sooner than = ... ishi bilan = No sooner had we left than it rained.
-so that is = shunday ekan = So that is why it matters.
+that is why = shuning uchun = That is why it matters.
 cleft sentence = urg'uli ajratma gap = Use a cleft sentence for emphasis.
 subjunctive = subjunktiv mayl = "I suggest he be told" is a subjunctive.
 sophisticated = murakkab, mukammal = Use sophisticated structures.
@@ -1029,7 +1029,7 @@ P
 "He is able to lead." → his ___ to lead (able) = ability
 "They reduced costs." → a ___ in costs (reduce) = reduction
 R Zombie nouns
-In 2012 Helen Sword, a scholar in New Zealand, gave a name to something that had irritated readers for generations. She called them zombie nouns. Take a living verb, such as "decide", or a healthy adjective, such as "clear"; add a few letters, and it becomes "decision-making process" or "clarification". Such words, she wrote, cannibalise verbs, suck the lifeblood out of adjectives and replace human beings with abstractions.
+In 2012 Helen Sword, a scholar in New Zealand, gave a name to something that had irritated readers for generations. She called them zombie nouns. Take a living verb, such as "decide", or a healthy adjective, such as "clear"; add a few letters, and it becomes "decision-making process" or "clarification". Such words, she argued, swallow the living verbs and adjectives, and leave no room for the people who actually did something.
 Examples are easy to find. "The implementation of the reduction in services was the subject of a decision" means that somebody decided to cut something. We are not told who, and that is often the attraction. Official letters, company reports and announcements of bad news are full of nouns behind which nobody seems to be standing.
 Yet if zombie nouns were merely ugly, they would have died out. Linguists who have studied the history of scientific prose point to their usefulness. Michael Halliday showed how, from Newton onwards, writers learned to pack a whole event into a phrase and then to say something about it. "Water evaporates when it is heated." The next sentence can begin: "This evaporation..." The process has become a thing, and things can be measured, compared and argued about. Without that trick it is hard to imagine modern science.
 The advice to learners, therefore, cannot be simply "use more" or "use fewer". Beginners' essays tend to have too few, and read like a list of small events. Those of ambitious students frequently have too many, and read like a tax form.
@@ -1174,7 +1174,7 @@ There is a serious ___ in this argument. (nuqson) = flaw/problem/weakness
 R The case for being bored
 Few parents defend boredom. A bored child is assumed to be a neglected one, and there are entire industries, from summer camps to tablets, devoted to its cure. Granted, some of them are excellent. But it may be that something is lost along with the complaint.
 Consider what happens in the empty minutes. In a British experiment published in 2014, volunteers were asked to copy numbers from a telephone directory, a task of quite exceptional dullness. Afterwards they were given two plastic cups and told to think of as many uses for them as possible. They came up with more ideas than a group who had been allowed to start at once, and those who had merely read the numbers did better still. The mind, deprived of entertainment, apparently begins to make its own.
-Critics will object, reasonably enough, that one laboratory study with paper cups proves very little. Boredom has a darker side as well. It has been linked with overeating, gambling and dangerous driving. Prisoners know more about it than any psychologist, and few would recommend it. Much as one would like to celebrate it, boredom that one cannot escape is simply misery.
+Critics will object, reasonably enough, that one laboratory study with plastic cups proves very little. Boredom has a darker side as well. It has been linked with overeating, gambling and dangerous driving. Prisoners know more about it than any psychologist, and few would recommend it. Much as one would like to celebrate it, boredom that one cannot escape is simply misery.
 Be that as it may, there is a difference between a cell and a rainy Sunday. The boredom worth defending is mild, temporary and faintly uncomfortable, the sort from which one can escape by thinking of something. It is precisely this that has disappeared. In the queue, in the lift, at the red light, the hand goes to the pocket before the feeling has even arrived.
 Nobody need throw the telephone away. However attractive the gesture may be, most of us would only go back to look for it. It would be enough, now and then, to leave the hand where it is, and see who turns up.
 ? Volunteers who did a boring task first had fewer ideas. | False | True | Not Given
@@ -1279,7 +1279,7 @@ None of this means that one must always read every word. Skimming, defined as de
 ? What mainly makes people fast readers? | knowing many words well | silent reading | wide eyes | special courses
 ? Why does the writer quote the joke? | to show that speed reduces understanding | to praise Woody Allen | to recommend Tolstoy | to criticise Russia
 L
-Trainer: Right, let's talk about the reading paper. Sixty minutes, forty questions, and unlike in listening, no extra time to transfer your answers on paper. Who ran out of time in the last test? Student: I did. I had nine questions left. Trainer: What happened? Student: I spent twelve minutes on one matching headings task. Trainer: And how many marks was that worth? Student: Five. Trainer: The same as five easy ones in the next section. Rule number one: no question deserves more than ninety seconds on the first round. Put a star next to it and move on. Rule two: do the first passage in fifteen minutes. Not twenty. Student: What about words I don't know? Trainer: Ask yourself whether the question depends on that word. Usually it doesn't. In last week's text, everyone worried about "stalactite", and there wasn't a single question on it. Student: And if there are two minutes left and five blanks? Trainer: Guess. Nobody loses marks for a wrong answer. An empty line is the only answer that's certain to be wrong.
+Trainer: Right, let's talk about the reading paper. Sixty minutes, forty questions, and no extra time at the end. Who ran out of time in the last test? Student: I did. I had nine questions left. Trainer: What happened? Student: I spent twelve minutes on one matching headings task. Trainer: And how many marks was that worth? Student: Five. Trainer: The same as five easy ones in the next section. Rule number one: no question deserves more than ninety seconds on the first round. Put a star next to it and move on. Rule two: do the first passage in fifteen minutes. Not twenty. Student: What about words I don't know? Trainer: Ask yourself whether the question depends on that word. Usually it doesn't. In last week's text, everyone worried about "stalactite", and there wasn't a single question on it. Student: And if there are two minutes left and five blanks? Trainer: Guess. Nobody loses marks for a wrong answer. An empty line is the only answer that's certain to be wrong.
 ? How many questions did the student not finish? | 9 | 5 | 12 | 40
 ? What is the maximum time per question at first? | 90 seconds | 12 minutes | 2 minutes | 19 seconds
 ? How long should Passage 1 take? | 15 minutes | 20 minutes | 25 minutes | 10 minutes
@@ -1288,7 +1288,7 @@ W 250 | "People today read more than ever, but understand less." To what extent 
 S 120 | Part 3: reading. | Part 3: o'qish haqida. | Do people read less than in the past? | Will paper books disappear? | How can children be encouraged to read?
 @32 Every letter counts | Listening: numbers, spelling & accuracy | B2+
 G Spelling patterns, plural -s, numbers, dates
-N Listening'da imlo xatosi = 0 ball. Ko'p xato qilinadigan so'zlar: accommodation, environment, government, necessary, restaurant, library, February, Wednesday. Raqamlar: 13/30, 15/50; "double four", "oh"; 1,500 = fifteen hundred; 2.5 = two point five. Sana: 3rd May / 3 May — ikkalasi ham to'g'ri. Ko'plik -s ni eshiting. British va American imlosi ikkalasi ham qabul qilinadi. HAMMA HARF BILAN yozish mumkin.
+N Listening'da imlo xatosi = 0 ball. Ko'p xato qilinadigan so'zlar: accommodation, environment, government, necessary, restaurant, library, February, Wednesday. Raqamlar: 13/30, 15/50; "double four", "oh"; 1,500 = fifteen hundred; 2.5 = two point five. Sana: 3rd May / 3 May — ikkalasi ham to'g'ri. Ko'plik -s ni eshiting. British va American imlosi ikkalasi ham qabul qilinadi. Javobni BOSH HARFLAR bilan yozish ham mumkin.
 E thirTEEN – THIRty | £1.50 = one pound fifty | the 3rd of February | accommodation = cc + mm
 V
 transfer answers = javoblarni ko'chirmoq = Transfer your answers carefully.
@@ -1299,7 +1299,7 @@ misspell = xato yozmoq = Don't misspell the name.
 silent letter = o'qilmaydigan harf = "Knee" has a silent letter.
 plural ending = ko'plik qo'shimchasi = Listen for the plural ending.
 fifteen hundred = 1500 = It costs fifteen hundred dollars.
-dozen = o'nta-ikki (12 ta) = A dozen eggs, please.
+dozen = o'n ikkita (12 ta) = A dozen eggs, please.
 fortnight = ikki hafta = I'll be back in a fortnight.
 century = asr (100 yil) = It was built in the 12th century.
 decade = o'n yillik = Prices rose over the decade.

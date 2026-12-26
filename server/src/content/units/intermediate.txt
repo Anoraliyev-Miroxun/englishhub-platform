@@ -211,16 +211,16 @@ I ___ never seen snow before that winter. = had
 It ___ raining when we woke up. = was
 By the time help came, they had ___. (leave) = left
 R The village that turned back
-In the 1990s the mountain village of Sentob, in the Nurata hills, was slowly dying. Young people would leave for Russia or Tashkent as soon as they finished school. The old ones had got used to silence.
-Then a teacher called Rahima came up with an idea. While she was cleaning her grandmother's house, she had found a box of old embroidery, bread stamps and photographs. "I realised that strangers would travel a long way to see what we were used to seeing every day," she says.
+In the 1990s a small mountain village in the Nurata hills was slowly dying. Young people would leave for Russia or Tashkent as soon as they finished school. The old ones had got used to silence.
+Then a teacher called Oyniso came up with an idea. While she was cleaning her grandmother's house, she had found a box of old embroidery, bread stamps and photographs. "I realised that strangers would travel a long way to see what we were used to seeing every day," she says.
 She invited two French tourists to stay in her own home. The neighbours thought she had gone mad. "Who would pay to sleep on the floor?" they asked. Some looked down on the idea; one family even fell out with her over it.
-Since then guests from more than forty countries have slept on those floors. Eleven other houses have opened their doors, and nine young couples who had left have come home. The family who had stopped speaking to Rahima now runs the most popular guest house. "We made up," she smiles. "They've put a photo of me on the wall."
+Since then guests from more than forty countries have slept on those floors. Eleven other houses have opened their doors, and nine young couples who had left have come home. The family who had stopped speaking to Oyniso now runs the most popular guest house. "We made up," she smiles. "They've put a photo of me on the wall."
 She has been teaching the village children English for years. Their favourite sentence? "Please, sit down and eat."
 ? What was the village's problem? | Young people were leaving. | Tourists were noisy. | There was no water. | The school was closed.
-? What gave Rahima her idea? | old family things in a box | a French book | her neighbours | a film
+? What gave Oyniso her idea? | old family things in a box | a French book | her neighbours | a film
 ? How did the neighbours react at first? | They thought it was crazy. | They helped her. | They were jealous. | They left the village.
-? What has happened since? | Some families have returned. | The village has become a city. | Rahima has moved to France. | The school has closed.
-? What does the photo on the wall show? | The quarrel is over. | Rahima is famous in France. | The house is old. | The family is sad.
+? What has happened since? | Some families have returned. | The village has become a city. | Oyniso has moved to France. | The school has closed.
+? What does the photo on the wall show? | The quarrel is over. | Oyniso is famous in France. | The house is old. | The family is sad.
 L
 Presenter: On today's programme, long-distance friendships. Gulnoz in Fergana, you're on the air. Gulnoz: Hello! My best friend moved to Canada in 2016. We used to see each other every day, and at first it was awful. Presenter: Did you drift apart? Gulnoz: Nearly. We would call each other, but there was always something wrong with the time. When I was having breakfast, she was going to bed. Then she came up with a brilliant idea. We record voice messages while we're cooking. Presenter: Cooking? Gulnoz: Yes. I've been listening to her chop onions for seven years! Now I'm so used to it that I can't cook without her. Presenter: Have you visited her? Gulnoz: Last spring. We stood in her kitchen, side by side, and neither of us could say a word. We're used to talking to a phone!
 ? What was the main problem after 2016? | the time difference | the cost of calls | a quarrel | the language
@@ -263,7 +263,7 @@ It is six in the morning, station time. In the next twenty-four hours astronaut 
 From seven to eight she will be exercising. Without gravity, muscles become weak, so everyone on the International Space Station runs or cycles for about two hours a day. At nine she'll be growing lettuce, or rather, checking how it grows in space. If humans ever travel to Mars, they'll be eating what they plant.
 At lunch the crew will be floating around a small table and throwing pieces of bread to each other. No, not bread: tortillas. Crumbs are dangerous because they can fly into the machines.
 In the afternoon Mei will be repairing a toilet. "Nobody writes songs about that," she once said in an interview for schools.
-At half past nine in the evening she'll be calling her son, who will be having lunch in Singapore. And at eleven, while the rest of us are arguing about traffic, she'll be hanging in a sleeping bag on the wall, travelling at twenty-eight thousand kilometres an hour, fast asleep.
+At half past nine in the evening she'll be calling her son, who will be getting up for school in Singapore. And at eleven, while the rest of us are arguing about traffic, she'll be hanging in a sleeping bag on the wall, travelling at twenty-eight thousand kilometres an hour, fast asleep.
 ? How many sunrises happen in one day on the station? | 16 | 24 | 1 | 28
 ? Why must astronauts exercise? | Their muscles get weak. | They are bored. | It's cold. | They eat too much.
 ? Why is the lettuce experiment useful? | for long journeys to Mars | for restaurants | for making tortillas | for cleaning the air on Earth
@@ -354,7 +354,7 @@ You're bound ___ enjoy this film. = to
 It's highly ___ that he'll win the lottery. = unlikely
 R Do you share a birthday?
 You are at a party with twenty-three people. How likely is it that two of them have the same birthday? Most people guess about five per cent. The correct answer is just over fifty. With fifty guests you're almost bound to find a pair: the probability is ninety-seven per cent.
-Our brains, it seems, are bad at probability. We are afraid of sharks, which kill about ten people a year, but not of stairs. We buy lottery tickets although we are far more likely to be hit by lightning. After five "heads" in a row, we feel sure that the coin is bound to land on "tails". It isn't. The coin has no memory.
+Our brains, it seems, are bad at probability. We are afraid of sharks, which kill about six people a year, but not of stairs. We buy lottery tickets although we are far more likely to be hit by lightning. After five "heads" in a row, we feel sure that the coin is bound to land on "tails". It isn't. The coin has no memory.
 Why is this? For most of human history nobody needed statistics. If your cousin was eaten by a tiger near the river, you avoided the river. One dramatic story was worth more than a hundred quiet facts, and today's news works in exactly the same way.
 Does it matter? Yes. We are likely to worry about the wrong things and unlikely to notice the real risks: sitting too much, sleeping too little, texting while driving. So the next time you feel frightened, ask a boring question: how often does this actually happen? You're sure to feel better. Probably.
 ? What is surprising about birthdays? | Pairs are more common than we think. | Nobody shares a birthday. | You need 365 people. | Parties are small.
@@ -538,7 +538,7 @@ R The ship that should have had more boats
 On the night of 14 April 1912 the largest ship in the world was crossing the Atlantic. Six ice warnings had arrived that day. The captain should have slowed down. He didn't, because in those days hardly anyone did.
 At 11:40 the lookout saw a dark shape. With binoculars he might have seen it earlier. There was a pair on board, but the key to the cupboard was in the pocket of an officer who had left the ship before it sailed.
 The Titanic carried twenty lifeboats for more than 2,200 people. The law at that time didn't require more, but somebody must have noticed that there was a problem. In the first hour many boats left half empty. Passengers couldn't believe that the great ship was in danger, and nobody had explained. Hundreds more could have been saved.
-Another ship, the Californian, was so close that its crew saw white rockets in the sky. They should have woken the radio operator. They thought it can't have been anything serious.
+Another ship, the Californian, was so close that its crew saw white rockets in the sky. They should have woken the radio operator. They thought it couldn't have been anything serious.
 About 1,500 people died. But something did change: ships now carry enough boats for everybody, radios are never switched off, and an ice patrol watches the North Atlantic. We can't change what people should have done. We can only change what we do next.
 ? What should the captain have done? | reduced speed | changed ships | called home | stopped the music
 ? Why weren't the binoculars used? | They were locked away. | They were broken. | It was too dark. | There weren't any.
@@ -604,7 +604,7 @@ If she had taken the medicine, she would ___ better today. (feel) = feel
 If I ___ English, I would have understood him. (speak) = spoke
 R A wrong turn in Sarajevo
 On 28 June 1914 a driver in Sarajevo took a wrong turn. In his open car sat Archduke Franz Ferdinand of Austria-Hungary and his wife Sophie. That morning somebody had already thrown a bomb at them, and the route had been changed. Nobody had told the driver.
-He stopped to turn round. By chance, a nineteen-year-old called Gavrilo Princip was standing on that very corner. He had been part of the failed plan and he had almost given up. He fired twice. Six weeks later Europe was at war.
+He stopped to turn round. By chance, a nineteen-year-old called Gavrilo Princip was standing on that very corner. He had been part of the failed plan and he had almost given up. He fired twice. Within six weeks Europe was at war.
 Historians love the question "What if?" If the driver had gone straight on, would the First World War have started? Many think so. The great powers were ready to fight, and if it hadn't been Sarajevo, it would have been somewhere else. Others disagree. A year later, they say, things might have calmed down.
 And if there had been no war? Four empires might still exist. Millions of families would have different names, different homes, different languages. You, reading this, probably wouldn't be here: your great-grandparents might never have met.
 It is a dizzy thought. Every one of us is the result of a thousand wrong turns. If just one person had been five minutes late, the world would be full of strangers.

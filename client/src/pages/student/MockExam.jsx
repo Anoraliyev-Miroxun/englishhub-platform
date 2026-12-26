@@ -49,6 +49,7 @@ function AudioBar({ id, parts, onPart }) {
   const ended = (part) => { setPlaying(false); setProgress(0); put({ part: part + 1, pos: 0 }); };
   const playFile = (part, from, my) => {
     const a = audio.current;
+    if (!parts[part].file) { setPlaying(false); return setErr(_t("Brauzeringiz ovozli o'qishni qo'llab-quvvatlamaydi. Chrome yoki Edge'dan foydalaning.")); }
     a.src = parts[part].file;
     a.onloadedmetadata = () => { if (from) a.currentTime = Math.min(from, a.duration - 1); };
     a.ontimeupdate = () => { if (my !== run.current || !a.duration) return; setProgress(a.currentTime / a.duration); localStorage.setItem(store, JSON.stringify({ part, pos: a.currentTime, file: true })); };
@@ -60,7 +61,7 @@ function AudioBar({ id, parts, onPart }) {
   const start = async () => {
     const my = ++run.current; const { part, pos, file } = at;
     setErr(''); setPlaying(true); onPart(part);
-    const voices = file ? [] : await englishVoices();
+    const voices = file || parts[part].ready ? [] : await englishVoices();
     if (my !== run.current) return;
     if (!voices.length) return playFile(part, file ? pos : 0, my);
     const cast = castVoices(voices); const lines = toLines(parts[part].script);

@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { Search, MessageCircle, TrendingUp, Users, NotebookPen } from 'lucide-react';
 import { api } from '../../lib/api.js';
 import { useApi, timeAgo } from '../../lib/hooks.js';
-import { LEVELS, SKILL_NAMES } from '../../lib/levels.js';
+import { LEVELS, SKILL_NAMES, levelOf } from '../../lib/levels.js';
 import { PageHeader, PageLoader, Avatar, LevelBadge, Modal, Badge, Empty } from '../../components/ui.jsx';
 
 function StudentModal({ id, onClose, onChanged }) {
@@ -27,6 +27,13 @@ function StudentModal({ id, onClose, onChanged }) {
             <div className="rounded-xl bg-slate-50 p-3"><div className="text-xl font-extrabold">{data.stats.avgScore}%</div><div className="text-xs text-slate-500">{_t("o'rtacha natija")}</div></div>
             <div className="rounded-xl bg-slate-50 p-3"><div className="text-xl font-extrabold">{data.stats.pending}</div><div className="text-xs text-slate-500">{_t("tekshiruvda")}</div></div>
           </div>
+          {data.exam && (
+            <div className={`flex flex-wrap items-center gap-3 rounded-xl p-4 ${data.exam.passed ? 'bg-emerald-50' : 'bg-amber-50'}`}>
+              <span className="flex-1 text-sm font-semibold">{_t("Daraja imtihoni: {0}%", data.exam.percent)} · {data.exam.passed ? _t("o'tdi") : _t("o'tmadi")}</span>
+              <Link to={`/level-exam/${data.exam.id}`} className="btn-outline py-1.5 text-sm">{_t("Javoblarini ko'rish")}</Link>
+              {data.exam.passed && <button className="btn-primary py-1.5 text-sm" onClick={async () => { await api(`/users/${id}/level`, { method: 'POST', body: { level: data.exam.next } }); setLevel(''); reload(); onChanged(); }}>{_t("{0} darajasiga o'tkazish", levelOf(data.exam.next).name)}</button>}
+            </div>
+          )}
           <div className="flex flex-col gap-2 rounded-xl border border-slate-100 p-4 sm:flex-row sm:items-center">
             <TrendingUp className="h-5 w-5 text-brand-600" />
             <span className="flex-1 text-sm font-semibold">{_t("Darajani o'zgartirish (yangi darajada darslar 1-kundan boshlanadi)")}</span>
@@ -78,7 +85,7 @@ export default function Students() {
                 <tr key={s.id} className="cursor-pointer hover:bg-slate-50" onClick={() => setSel(s.id)}>
                   <td className="p-4"><div className="flex items-center gap-3"><Avatar name={s.name} size={34} /><div><div className="font-semibold">{s.name}</div><div className="text-xs text-slate-400">@{s.username}</div></div></div></td>
                   <td className="p-4 text-slate-600">{s.group_name}</td>
-                  <td className="p-4"><LevelBadge level={s.level} /></td>
+                  <td className="p-4"><LevelBadge level={s.level} />{s.exam?.passed && <Badge color="green" className="ml-2">{_t("Imtihondan o'tdi")}</Badge>}</td>
                   <td className="p-4 font-semibold">{s.stats.lessonsDone}{s.stats.pending > 0 && <Badge color="amber" className="ml-2">{s.stats.pending}</Badge>}</td>
                   <td className="p-4 font-semibold">{s.stats.avgScore}%</td>
                   <td className="p-4">⭐ {s.xp} · 🔥 {s.streak}</td>

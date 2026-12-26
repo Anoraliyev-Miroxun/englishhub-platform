@@ -681,7 +681,7 @@ together = birga = We play together.
 because = chunki = I'm happy because it's Friday.
 P
 ___ do you live? — In Andijan. = Where
-___ do you get up? — At seven. = When
+___ do you get up? — At seven. = When/What time
 ___ is that man? — He's my uncle. = Who
 ___ do you like summer? — Because I love swimming. = Why
 How ___ do you play tennis? — Every week. = often
@@ -835,7 +835,7 @@ P
 Look! It ___ raining. = is/'s
 I ___ tea every morning. (drink) = drink
 She is ___ a postcard now. (write) = writing
-He usually ___ to work. (walk) = walk/walks
+He usually ___ to work. (walk) = walks
 They are ___ in the park now. (sit) = sitting
 I ___ some water. (want) = want
 What are you ___ now? (do) = doing
@@ -930,10 +930,10 @@ Three ___ people are here. (hundred) = hundred
 Can I pay ___ card? = by
 100 — a ___. = hundred
 R Shopping at Chorsu
-Chorsu is a famous market in Tashkent. It is under a big blue roof. You can buy fruit, bread, clothes, hats and beautiful cups there. How much are the apples? They are about fifteen thousand sum a kilo, but in autumn they are cheap. A hot bread costs five thousand sum. Hats cost from thirty thousand to one hundred thousand. Tourists love the market because the sellers are friendly and you can try the fruit for free. A good idea: ask "How much is it?", smile, and ask for a better price! Don't forget cash. Some sellers don't take cards.
+Chorsu is a famous market in Tashkent. It is under a big blue roof. You can buy fruit, bread, clothes, hats and beautiful cups there. How much are the apples? They are about fifteen thousand sum a kilo, but in autumn they are cheap. A hot loaf of bread costs five thousand sum. Hats cost from thirty thousand to one hundred thousand. Tourists love the market because the sellers are friendly and you can try the fruit for free. A good idea: ask "How much is it?", smile, and ask for a better price! Don't forget cash. Some sellers don't take cards.
 ? What colour is the roof? | blue | green | red | white
 ? When are apples cheap? | in autumn | in winter | in spring | on Sunday
-? How much is a bread? | 5,000 sum | 15,000 sum | 30,000 sum | 50,000 sum
+? How much is a loaf of bread? | 5,000 sum | 15,000 sum | 30,000 sum | 50,000 sum
 ? What is free at the market? | trying the fruit | hats | cups | tea
 ? Why do you need cash? | Some sellers don't take cards. | Cards are expensive. | It's far. | The bank is closed.
 L
@@ -1377,7 +1377,7 @@ I ___ to her in English. (speak) = spoke
 R From zero to one hundred words a week
 Three months ago Mavluda couldn't say a sentence in English. She is thirty-four, she has two children and she works in a bakery in Kokand. "I went to my first lesson in September," she says. "I was scared! There were fifteen people and they were all young. The teacher asked, 'What's your name?' and I didn't understand."
 But Mavluda didn't stop. She learned ten new words every day. She wrote them on small papers and put them on the fridge, on the door and in the bathroom. Her children helped her. She listened to English songs on the bus.
-Now she can talk about her family, order food and tell a story about her weekend. Last week two tourists came to the bakery and she spoke to them! "They bought six breads and said my English was good," she laughs. What is she going to do next? "I'm going to start the Elementary course on Monday. And would you like some bread?"
+Now she can talk about her family, order food and tell a story about her weekend. Last week two tourists came to the bakery and she spoke to them! "They bought six loaves of bread and said my English was good," she laughs. What is she going to do next? "I'm going to start the Elementary course on Monday. And would you like some bread?"
 ? Where does Mavluda work? | in a bakery | in a bank | in a school | in a hotel
 ? Why was she scared at the first lesson? | The other students were young. | The teacher was angry. | She was late. | It was dark.
 ? Where did she put the new words? | on the fridge and the door | in a phone | in a dictionary | on the bus

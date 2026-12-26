@@ -10,6 +10,7 @@ import { useApi, speak, stopSpeaking, countWords } from '../../lib/hooks.js';
 import { useAuth } from '../../lib/auth.jsx';
 import { PageLoader, Toast, ProgressRing } from '../../components/ui.jsx';
 import { levelOf } from '../../lib/levels.js';
+import AudioPlayer from '../../components/AudioPlayer.jsx';
 
 function Feedback({ p }) {
   if (!p) return null;
@@ -245,6 +246,7 @@ function ListeningSection({ lesson, progress, onSubmit, preview }) {
   const [rate, setRate] = useState(0.9);
   const [plays, setPlays] = useState(0);
   const [showScript, setShowScript] = useState(preview);
+  const [broken, setBroken] = useState(false);
   const L = lesson.listening;
   useEffect(() => () => stopSpeaking(), []);
   const play = () => {
@@ -255,7 +257,7 @@ function ListeningSection({ lesson, progress, onSubmit, preview }) {
   };
   return (
     <div className="space-y-5">
-      <div className="flex flex-col items-center gap-4 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 p-6 text-white sm:flex-row">
+      {L.audio && !broken ? <AudioPlayer src={L.audio} title={L.title} onBroken={() => setBroken(true)} /> : <div className="flex flex-col items-center gap-4 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 p-6 text-white sm:flex-row">
         <button onClick={play} className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-white text-emerald-600 shadow-lg transition hover:scale-105">
           {playing ? <Pause className="h-7 w-7" /> : <Play className="ml-1 h-7 w-7" />}
         </button>
@@ -268,7 +270,7 @@ function ListeningSection({ lesson, progress, onSubmit, preview }) {
             <button key={r} onClick={() => setRate(r)} className={`rounded-lg px-3 py-1.5 text-xs font-bold ${rate === r ? 'bg-white text-emerald-700' : 'text-white'}`}>{r === 0.75 ? _t("Sekin") : r === 0.9 ? _t("O'rtacha") : _t("Tabiiy")}</button>
           ))}
         </div>
-      </div>
+      </div>}
       {(progress || preview) && (
         <button className="btn-ghost text-sm" onClick={() => setShowScript((s) => !s)}><Eye className="h-4 w-4" /> {showScript ? _t("Matnni yashirish") : _t("Matnni (transcript) ko'rish")}</button>
       )}
@@ -544,6 +546,12 @@ export default function LessonPage() {
                 <ExternalLink className="h-4 w-4 text-slate-400" />
               </a>
             ))}
+            {lesson.facts?.length > 0 && (
+              <div>
+                <div className="mb-2 font-bold">{_t("Matndagi haqiqiy faktlar haqida")}</div>
+                {lesson.facts.map((e) => <a key={e.url} href={e.url} target="_blank" rel="noreferrer" className="flex items-center gap-2 py-1 text-sm font-medium text-brand-600 hover:underline"><ExternalLink className="h-3.5 w-3.5 shrink-0" />{e.title}</a>)}
+              </div>
+            )}
             {lesson.sourceNote && <div className="rounded-xl border border-slate-100 p-4 text-sm"><b>{_t("O'qituvchi izohi:")}</b> {lesson.sourceNote}</div>}
             {lesson.extra?.length > 0 && (
               <div>
